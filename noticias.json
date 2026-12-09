@@ -1,11 +1,8 @@
 {
- "atualizado": "2026-12-09T12:00:00.000Z",
+ "atualizado": "2026-12-09T18:29:37.673Z",
  "calor": {
-  "Dividendos": 2,
-  "Herança": 1,
   "Juros e Copom": 2,
   "Pacote fiscal": 1,
-  "Tributação": 1,
   "Commodities": 1
  },
  "itens": [
@@ -17,17 +14,17 @@
    "analise": true
   },
   {
-   "titulo": "Pacote fiscal de R$ 297,8 bi até 2030 trava gastos e eleva CSLL de bancos",
-   "link": "https://oespecialista.safra.com.br/pacote-fiscal-trava-gastos-csll-bancos/",
-   "data": "Mon, 07 Dec 2026 20:46:39 +0000",
-   "tema": "Pacote fiscal",
+   "titulo": "INSS divulga calendário de pagamentos de benefícios de 2027",
+   "link": "https://oespecialista.safra.com.br/inss-calendario-pagamentos-2027/",
+   "data": "Wed, 09 Dec 2026 18:27:11 +0000",
+   "tema": null,
    "analise": false
   },
   {
-   "titulo": "Previdência privada e inventário: o que acontece com o beneficiário",
-   "link": "https://oespecialista.safra.com.br/previdencia-privada-inventario-beneficiario/",
-   "data": "Tue, 08 Dec 2026 14:32:19 +0000",
-   "tema": "Herança",
+   "titulo": "União Europeia mantém veto ao frango e mel do Brasil",
+   "link": "https://oespecialista.safra.com.br/uniao-europeia-frango-mel-brasil/",
+   "data": "Wed, 09 Dec 2026 17:38:17 +0000",
+   "tema": null,
    "analise": false
   }
  ]
