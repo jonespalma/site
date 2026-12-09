@@ -21,7 +21,14 @@ async function feed(url) {
   }));
 }
 
-const safra = await feed('https://oespecialista.safra.com.br/feed/');
+// O feed só traz as 10 últimas; guardamos as dos últimos 10 dias para não perder boas matérias
+let pool = [];
+try { pool = JSON.parse(readFileSync('scripts/safra-pool.json', 'utf8')); } catch {}
+const novos = await feed('https://oespecialista.safra.com.br/feed/');
+const vistos = new Set(novos.map(a => a.l));
+const safra = [...novos, ...pool.filter(a => !vistos.has(a.l))]
+  .filter(a => (Date.now() - new Date(a.d)) / 864e5 <= 10);
+writeFileSync('scripts/safra-pool.json', JSON.stringify(safra, null, 1) + '\n');
 
 // Termômetro do mercado: só as manchetes, usadas para medir os temas (não aparecem no site)
 const mercado = [];
