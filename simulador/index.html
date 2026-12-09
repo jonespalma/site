@@ -402,7 +402,7 @@ function nomeOk(v){const p=v.trim().split(/\s+/).filter(x=>x.length>=2);return p
     n.addEventListener("blur",()=>{n.value=n.value.trim().replace(/\s+/g," ")});}
 })();
 // Leads vão para a planilha "Leads do site" (Google Apps Script). Preencher LEAD_URL após publicar o script.
-const LEAD_URL="";
+const LEAD_URL="https://script.google.com/macros/s/AKfycbzSgyNKKMiu04vcIZBeF5gtIZBM3ug4h-gzJwlGyz3Xjc6txU_nptl-_7AuQY4ngp3j/exec";
 function enviarLead(){
   const txt=id=>{const e=$(id);return e&&e.selectedIndex>0?e.options[e.selectedIndex].text:""};
   const m=mods(), q=new URLSearchParams(location.search);
