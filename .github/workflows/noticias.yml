@@ -1,0 +1,22 @@
+name: Leituras do dia
+on:
+  schedule:
+    - cron: '0 11 * * 1-5'   # 08h de Brasília, dias úteis
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/atualizar-noticias.mjs
+      - name: Publicar se mudou
+        run: |
+          git config user.name "leituras-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add noticias.json
+          git diff --cached --quiet || (git commit -m "Leituras do dia $(date -u +%F)" && git push)

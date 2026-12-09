@@ -1,0 +1,34 @@
+{
+ "atualizado": "2026-12-09T12:00:00.000Z",
+ "calor": {
+  "Dividendos": 2,
+  "Herança": 1,
+  "Juros e Copom": 2,
+  "Pacote fiscal": 1,
+  "Tributação": 1,
+  "Commodities": 1
+ },
+ "itens": [
+  {
+   "titulo": "Crédito restritivo e juros derrubam vendas do varejo",
+   "link": "https://oespecialista.safra.com.br/varejo-ampliado-credito-juros/",
+   "data": "Tue, 08 Dec 2026 15:21:21 +0000",
+   "tema": "Juros e Copom",
+   "analise": true
+  },
+  {
+   "titulo": "Pacote fiscal de R$ 297,8 bi até 2030 trava gastos e eleva CSLL de bancos",
+   "link": "https://oespecialista.safra.com.br/pacote-fiscal-trava-gastos-csll-bancos/",
+   "data": "Mon, 07 Dec 2026 20:46:39 +0000",
+   "tema": "Pacote fiscal",
+   "analise": false
+  },
+  {
+   "titulo": "Previdência privada e inventário: o que acontece com o beneficiário",
+   "link": "https://oespecialista.safra.com.br/previdencia-privada-inventario-beneficiario/",
+   "data": "Tue, 08 Dec 2026 14:32:19 +0000",
+   "tema": "Herança",
+   "analise": false
+  }
+ ]
+}

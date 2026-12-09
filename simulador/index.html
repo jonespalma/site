@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diagnóstico gratuito · João Victor Palma · Evyan</title>
+<meta name="theme-color" content="#09151d">
+<link rel="canonical" href="https://joaovictorpalma.com.br/simulador/">
+<meta name="description" content="Descubra em 3 minutos se você paga mais imposto do que precisa e quanto um inventário custaria à sua família hoje.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#09151d;--bg2:#0c1b24;--card:#15222d;--line:#2a3a48;--line2:#1c2b37;--tx:#eef2f4;--mut:#9aa8b3;--dim:#6f7f8b;--teal:#2ebfa5;--amber:#e0a952;--red:#e5736a}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:Poppins,system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{color:#5fd6c0}
+.wrap{max-width:880px;margin:0 auto;padding:0 24px}
+header{border-bottom:1px solid var(--line2);background:rgba(9,21,29,.92);position:sticky;top:0;z-index:5}
+header .wrap{max-width:1100px;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px;flex-wrap:wrap}
+.brand{display:flex;flex-direction:column;line-height:1.2;color:var(--tx)}
+.brand b{font-weight:600;font-size:17px}.brand span{font-size:12px;color:var(--mut)}
+.back{font-size:14px;color:var(--mut)}
+.hero{padding:56px 0 24px}
+.eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);font-weight:500;margin:0 0 12px}
+h1{font-size:clamp(30px,4.4vw,44px);font-weight:400;line-height:1.15;margin:0 0 14px}
+.lead{color:var(--mut);font-size:16px;line-height:1.7;margin:0}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin:32px 0 28px;padding:0;list-style:none}
+.steps li{font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:7px 12px;border-radius:999px;border:1px solid var(--line);color:var(--dim)}
+.steps li.done{color:var(--mut);border-color:#2f4352}
+.steps li.on{color:#06221d;background:var(--teal);border-color:var(--teal);font-weight:500}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:36px}
+.panel h2{font-size:26px;font-weight:400;margin:0 0 6px}
+.panel .sub{color:var(--mut);margin:0 0 28px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px 24px}
+.f{display:flex;flex-direction:column;gap:8px}
+.f.full{grid-column:1/-1}
+label.l{font-size:14px;font-weight:500}
+.hint{font-size:12.5px;color:var(--dim);line-height:1.5}
+.err{font-size:12.5px;color:var(--red);display:none}
+.f.bad .err{display:block}.f.bad input,.f.bad select{border-color:var(--red)}
+input[type=text],select{width:100%;min-height:48px;background:#0e1b24;border:1px solid var(--line);border-radius:10px;color:var(--tx);font:inherit;font-size:15px;padding:0 14px;outline:none}
+input[type=text]:focus,select:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(46,191,165,.18)}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(135deg,var(--mut) 50%,transparent 50%);background-position:calc(100% - 20px) 21px,calc(100% - 15px) 21px;background-size:5px 5px;background-repeat:no-repeat}
+.money{position:relative}.money span{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--dim);font-size:14px}.money input{padding-left:42px}
+.f.bad .err,.opt.bad .err{display:block}.opt.bad{border-color:var(--red)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.opt{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:16px;cursor:pointer;background:#0e1b24;min-height:44px}
+.opt input{accent-color:var(--teal);width:18px;height:18px;margin:2px 0 0;flex:none}
+.opt b{display:block;font-weight:500;font-size:15px;margin-bottom:3px}.opt small{color:var(--mut);font-size:13px;line-height:1.5}
+.opt:has(input:checked){border-color:var(--teal);background:rgba(46,191,165,.07)}
+details{grid-column:1/-1;border-top:1px solid var(--line);padding-top:16px}
+summary{cursor:pointer;color:var(--teal);font-size:14px;font-weight:500;min-height:32px}
+details .grid{margin-top:16px}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:32px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;border-radius:999px;font:inherit;font-weight:500;font-size:15px;cursor:pointer;border:1px solid transparent}
+.btn.pri{background:var(--teal);color:#06221d}.btn.pri:hover{background:#45cdb5}
+.btn.sec{background:transparent;color:var(--tx);border-color:var(--line)}.btn.sec:hover{border-color:#3d5263}
+.btn.amb{background:var(--amber);color:#2a1d05}
+.disc{font-size:12px;color:var(--dim);line-height:1.7;margin:28px 0 64px;text-align:center}
+.score{display:flex;flex-wrap:wrap;gap:28px;align-items:center;margin-bottom:28px}
+.ring{width:140px;height:140px;border-radius:50%;display:grid;place-items:center;flex:none}
+.ring div{width:112px;height:112px;border-radius:50%;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring b{font-size:40px;font-weight:500;line-height:1}.ring small{font-size:11px;color:var(--dim);letter-spacing:.12em;margin-top:4px}
+.tag{display:inline-block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:5px 10px;border-radius:999px;font-weight:500}
+.t-ok{color:var(--teal);background:rgba(46,191,165,.12)}.t-at{color:var(--amber);background:rgba(224,169,82,.12)}.t-cr{color:var(--red);background:rgba(229,115,106,.12)}
+.pillar{border:1px solid var(--line);border-radius:14px;padding:24px;background:#0f1d27;margin-top:16px}
+.pillar h3{font-size:18px;font-weight:500;margin:10px 0 6px}.pillar p{color:var(--mut);font-size:14.5px;line-height:1.65;margin:0}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:18px}
+.kv div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.kv small{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:4px}
+.kv b{font-size:17px;font-weight:500}
+table{width:100%;border-collapse:collapse;margin-top:18px;font-size:14px}
+.tbl{overflow-x:auto}
+th,td{text-align:right;padding:10px 12px;border-bottom:1px solid var(--line2);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);font-weight:500}
+tr.best td{color:var(--teal)}tr.cur td:first-child::after{content:" · atual";color:var(--dim);font-size:12px}
+.prem{font-size:12px;color:var(--dim);line-height:1.6;margin-top:14px}
+.cta{margin-top:28px;border:1px solid var(--teal);border-radius:16px;padding:28px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+.cta h3{font-size:22px;font-weight:400;margin:0 0 6px}.cta p{color:var(--mut);margin:0;font-size:14.5px}
+.hide{display:none}
+@media(max-width:560px){.panel{padding:24px 20px}}
+</style>
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"></head>
+<body>
+<header><div class="wrap">
+<a class="brand" href="/" style="display:flex;flex-direction:row;align-items:center;gap:12px"><img src="/assets/jvp-mark.svg" alt="" width="40" height="40" style="display:block;border-radius:9px"><span style="display:flex;flex-direction:column"><b>João Victor Palma</b><span>Evyan Investimentos · Safra Invest</span></span></a>
+<a class="back" href="/">← Voltar ao site</a>
+</div></header>
+
+<main class="wrap">
+<section class="hero">
+<p class="eyebrow">Diagnóstico gratuito · uso educativo</p>
+<h1>Quanto a sua estrutura atual está custando?</h1>
+<p class="lead">Em cerca de 3 minutos, descubra se você paga mais imposto do que precisa e quanto a sua família perderia em um inventário hoje.</p>
+</section>
+
+<ol class="steps" id="steps"></ol>
+
+<form id="form" class="panel" novalidate>
+
+<div class="step" data-step="perfil">
+<h2>Primeiro, sobre você</h2>
+<p class="sub">Quatro perguntas rápidas.</p>
+<div class="grid">
+<div class="f"><label class="l" for="atuacao">Atuação profissional</label>
+<select id="atuacao" required><option value="">Selecione</option><option value="MEDICO">Médico(a)</option><option value="EXECUTIVO">Diretor(a) ou executivo(a)</option><option value="EMPRESARIO">Empresário(a) ou sócio(a)</option><option value="LIBERAL">Outro profissional liberal</option><option value="OUTRA">Outra atividade</option></select>
+<span class="err">Selecione uma opção.</span></div>
+<div class="f"><label class="l" for="idade">Idade</label><input type="text" id="idade" inputmode="numeric" data-type="int" data-min="18" data-max="90" required><span class="err">Informe uma idade entre 18 e 90.</span></div>
+<div class="f"><label class="l" for="uf">Estado de residência</label><select id="uf" required><option value="">Selecione</option></select><span class="err">Selecione o estado.</span></div>
+<div class="f"><label class="l" for="faixa">Faixa de patrimônio</label><select id="faixa" required><option value="">Selecione</option><option>Até R$ 1 milhão</option><option>De R$ 1 milhão a R$ 3 milhões</option><option>De R$ 3 milhões a R$ 10 milhões</option><option>Acima de R$ 10 milhões</option></select><span class="err">Selecione uma faixa.</span></div>
+</div>
+<div style="margin-top:28px"><span style="font-size:14px;font-weight:500">O que você quer descobrir?</span>
+<div class="opts" id="mods" style="margin-top:10px">
+<label class="opt"><input type="checkbox" value="trib" checked><span><b>Imposto sobre a minha renda</b><small>Pessoa física ou empresa: qual estrutura deixa mais dinheiro com você.</small></span></label>
+<label class="opt"><input type="checkbox" value="suc" checked><span><b>Custo de sucessão</b><small>Quanto um inventário custaria hoje, com e sem organização sucessória.</small></span></label>
+</div><p class="err" id="modsErr" style="margin-top:10px">Escolha pelo menos uma opção.</p></div>
+</div>
+
+<div class="step hide" data-step="trib">
+<h2>Como você recebe hoje?</h2>
+<p class="sub">Comparamos a sua estrutura com as alternativas.</p>
+<div class="grid">
+<div class="f"><label class="l" for="ativ">Atividade</label><select id="ativ" required><option value="">Selecione</option><option value="MED">Serviços médicos (consultório ou clínica)</option><option value="MEDH">Serviços médicos com equiparação hospitalar</option><option value="CONS">Consultoria, gestão e serviços intelectuais</option><option value="III">Outros serviços</option><option value="IV">Advocacia e serviços do Anexo IV</option></select><span class="err">Selecione a atividade.</span></div>
+<div class="f"><label class="l" for="atual">Forma de recebimento</label><select id="atual" required><option value="">Selecione</option><option value="PF">Como pessoa física (autônomo, carnê-leão)</option><option value="SN">Empresa no Simples Nacional</option><option value="LP">Empresa no Lucro Presumido</option><option value="LR">Empresa no Lucro Real</option></select><span class="err">Selecione uma opção.</span></div>
+<div class="f"><label class="l" for="fat">Faturamento bruto mensal</label><div class="money"><span>R$</span><input type="text" id="fat" inputmode="decimal" data-type="money" placeholder="40.000,00" required></div><span class="hint">O que você recebe de pacientes ou clientes, antes de impostos.</span><span class="err">Informe um valor, por exemplo 40.000,00.</span></div>
+<div class="f"><label class="l" for="desp">Despesas mensais da atividade</label><div class="money"><span>R$</span><input type="text" id="desp" inputmode="decimal" data-type="money" placeholder="Opcional"></div><span class="hint">Aluguel, equipe, materiais. Em branco, zero.</span><span class="err">Valor inválido.</span></div>
+</div>
+</div>
+
+<div class="step hide" data-step="suc">
+<h2>E o seu patrimônio?</h2>
+<p class="sub">Uma estimativa do que a sua família enfrentaria em um inventário hoje.</p>
+<div class="grid">
+<div class="f"><label class="l" for="pat">Patrimônio total aproximado</label><div class="money"><span>R$</span><input type="text" id="pat" inputmode="decimal" data-type="money" placeholder="3.000.000,00" required></div><span class="hint">Imóveis, investimentos e empresas, descontadas as dívidas.</span><span class="err">Informe um valor.</span></div>
+<div class="f"><label class="l" for="patPrev">Quanto disso está em PGBL ou VGBL?</label><div class="money"><span>R$</span><input type="text" id="patPrev" inputmode="decimal" data-type="money" placeholder="Opcional"></div><span class="hint">Em branco, zero.</span><span class="err">Valor inválido.</span></div>
+<div class="f full"><span style="font-size:14px;font-weight:500">Estado civil e regime de bens</span>
+<div class="opts" style="margin-top:2px"><label class="opt"><input type="radio" name="meacao" value="0" checked><span><b>Sem meação</b><small>Solteiro(a), viúvo(a) ou separação total de bens.</small></span></label><label class="opt"><input type="radio" name="meacao" value="1"><span><b>Com meação</b><small>Casado(a) ou união estável com comunhão de bens.</small></span></label></div></div>
+</div>
+</div>
+
+<div class="step hide" data-step="previa" id="previa"></div>
+
+<div class="step hide" data-step="contato">
+<h2>Quase lá: de quem é este diagnóstico?</h2>
+<p class="sub">Você vê os valores na hora, e eu recebo o resultado para preparar a sua reunião de diagnóstico, se você quiser marcar.</p>
+<div class="grid">
+<div class="f"><label class="l" for="nome">Nome completo</label><input type="text" id="nome" name="nome" autocomplete="name" data-type="nome" maxlength="80" required><span class="err">Informe nome e sobrenome.</span></div>
+<div class="f"><label class="l" for="whats">WhatsApp</label><input type="text" id="whats" name="whatsapp" inputmode="numeric" autocomplete="tel-national" placeholder="(19) 99999-9999" data-type="tel" maxlength="15" required><span class="err">Informe um celular válido com DDD. Ex.: (19) 99999-9999</span></div>
+<div class="f full"><label class="l" for="email">E-mail</label><input type="text" id="email" name="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="nome@email.com" data-type="email" maxlength="100" required><span class="err" id="emailErr">Informe um e-mail válido. Ex.: nome@email.com</span><span class="hint" id="emailHint" style="display:none;font-size:12.5px;color:var(--amber);margin-top:6px;cursor:pointer"></span></div>
+<label class="opt f full" style="flex-direction:row" id="lgpdBox"><input type="checkbox" id="lgpd"><span><small style="font-size:13px">Autorizo João Victor Palma e a Evyan Investimentos a tratar os dados informados nesta simulação para gerar o meu relatório e entrar em contato comigo sobre soluções de investimento e proteção patrimonial. Posso revogar este consentimento a qualquer momento. <a href="/privacidade.html">Política de privacidade</a>.</small><span class="err" style="margin-top:6px">É preciso autorizar para liberar o relatório.</span></span></label>
+</div>
+</div>
+
+<div class="step hide" data-step="relatorio" id="relatorio"></div>
+
+<div class="nav" id="nav">
+<button type="button" class="btn sec" id="prev">Voltar</button>
+<button type="submit" class="btn pri" id="next">Continuar</button>
+</div>
+</form>
+
+<form name="lead" data-netlify="true" netlify-honeypot="bot" hidden><input name="nome"><input name="whatsapp"><input name="email"><input name="resumo"><input name="bot"></form>
+
+<p class="disc">Simulação educacional, com premissas simplificadas. Não constitui recomendação de investimento nem aconselhamento tributário, contábil ou jurídico, e não substitui contador ou advogado. Os valores reais dependem dos fatos, documentos e da legislação vigente na data do cálculo.</p>
+</main>
+
+<script>
+{
+/* ============ PREMISSAS (revisar periodicamente) ============ */
+const P = {
+  salMin: 1621.00, tetoINSS: 8475.55,
+  irTab: [[2428.80,0,0],[2826.65,.075,182.16],[3751.05,.15,394.16],[4664.68,.225,675.49],[Infinity,.275,908.73]],
+  descSimplMes: 607.20, depMes: 189.59, issPadrao: 5,
+  dividLimiteMes: 50000, dividAliq: .10, irpfmIni: 600000, irpfmFim: 1200000, irpfmMax: .10,
+  honorMin: .05, honorMax: .10, custas: .02, custoPlan: .02,
+  itcmdUF: {SP:4, MG:5, RJ:8, PR:4, ES:4, AM:2, AL:4, RO:4, RR:4, AP:4, AC:4, TO:8, SC:8, RS:6, GO:8, BA:8, PE:8, CE:8, PB:8, RN:6, SE:8, PI:6, MA:7, PA:6, MT:8, MS:6, DF:6},
+  whats: "5519982563476"
+};
+const UFS = Object.keys(P.itcmdUF).sort();
+
+/* ============ utilidades ============ */
+const $ = id => document.getElementById(id);
+const brl = v => "R$ "+Math.round(v).toLocaleString("pt-BR");
+function mil(v){ const a=Math.abs(v); if(a>=1e6){ const n=v/1e6; return "R$ "+n.toLocaleString("pt-BR",{maximumFractionDigits:1})+(Math.abs(n)>=2?" milhões":" milhão"); } if(a>=1e3) return "R$ "+Math.round(v/1e3).toLocaleString("pt-BR")+" mil"; return brl(v); }
+function nice(v){ const a=Math.abs(v), step = a>=1e6?50e3 : a>=2e5?10e3 : a>=5e4?5e3 : a>=1e4?1e3 : 500; return Math.round(v/step)*step; }
+function faixa(lo,hi){ lo=nice(lo); hi=nice(hi); if(lo===hi) hi=lo+ (lo>=1e6?50e3:lo>=2e5?10e3:lo>=5e4?5e3:1e3); return `entre ${mil(lo)} e ${mil(hi)}`; }
+const pct = (v,d=0) => (v*100).toLocaleString("pt-BR",{minimumFractionDigits:d,maximumFractionDigits:d})+"%";
+function num(id){ const e=$(id); if(!e) return NaN; let s=(e.value||"").trim(); if(!s) return NaN; s=s.replace(/[^\d,.-]/g,""); if(s.includes(",")) s=s.replace(/\./g,"").replace(",","."); const n=parseFloat(s); return isNaN(n)?NaN:n; }
+const val = (id,def=0) => { const n=num(id); return isNaN(n)?def:n; };
+const radio = n => (document.querySelector(`input[name=${n}]:checked`)||{}).value;
+const fmt = v => v.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
+const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const LOCK = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex:none"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>';
+
+/* ============ IR ============ */
+function irMensal(base){ if(base<=0) return 0; for(const [lim,a,d] of P.irTab) if(base<=lim) return Math.max(0,base*a-d); }
+function redutor2026(rendaTrib, ir){ // Lei 15.270/2025 (redução mensal)
+  if(rendaTrib<=5000) return ir;
+  if(rendaTrib<=7350) return Math.min(ir, Math.max(0, 978.62 - 0.133145*rendaTrib));
+  return 0;
+}
+function irComRedutor(rendaTrib, base){ const ir=irMensal(base); return Math.max(0, ir - redutor2026(rendaTrib, ir)); }
+function irpfmExtra(rendaAnualTotal, irPagoAnual){
+  if(rendaAnualTotal<=P.irpfmIni) return 0;
+  const a = rendaAnualTotal>=P.irpfmFim ? P.irpfmMax : P.irpfmMax*(rendaAnualTotal-P.irpfmIni)/(P.irpfmFim-P.irpfmIni);
+  return Math.max(0, a*rendaAnualTotal - irPagoAnual);
+}
+
+/* ============ Simples ============ */
+const AN = {
+ III:[[180e3,.06,0],[360e3,.112,9360],[720e3,.135,17640],[1.8e6,.16,35640],[3.6e6,.21,125640],[4.8e6,.33,648000]],
+ IV:[[180e3,.045,0],[360e3,.09,8100],[720e3,.102,12420],[1.8e6,.14,39780],[3.6e6,.22,183780],[4.8e6,.33,828000]],
+ V:[[180e3,.155,0],[360e3,.18,4500],[720e3,.195,9900],[1.8e6,.205,17100],[3.6e6,.23,62100],[4.8e6,.305,540000]]
+};
+function aliqEf(anexo, rbt12){ for(const [lim,a,d] of AN[anexo]) if(rbt12<=lim) return (rbt12*a-d)/rbt12; return null; }
+
+/* ============ Tributação ============ */
+function proLaboreTax(pl){ const inss=Math.min(pl,P.tetoINSS)*.11; const ir=irComRedutor(pl, pl-inss); return {inss, ir}; }
+function pessoaJuridica(fat, desp, regime, ativ, plUser, issPct, credPis, dep){
+  const rbt12 = fat*12, iss=fat*issPct/100;
+  let pl, imp=0, patronal=0, det={}, anexo=null, ok=true, motivo="";
+  if(regime==="SN"){
+    if(rbt12>4.8e6){ ok=false; motivo="Faturamento acima do limite do Simples."; }
+    if(ativ==="IV"){ anexo="IV"; pl = plUser ?? P.salMin; patronal = pl*.20; }
+    else if(ativ==="III"){ anexo="III"; pl = plUser ?? P.salMin; }
+    else { pl = plUser ?? Math.max(P.salMin, fat*.28); anexo = (pl/fat)>=.28 ? "III" : "V"; }
+    const a = ok ? aliqEf(anexo, Math.max(rbt12,1)) : 0;
+    imp = fat*(a||0); det = {anexo, aliq:a};
+  } else if(regime==="LP"){
+    if(rbt12>78e6){ ok=false; motivo="Faturamento acima do limite do Lucro Presumido."; }
+    pl = plUser ?? P.salMin; patronal = pl*.20;
+    const presIR = ativ==="MEDH" ? .08 : .32, presCS = ativ==="MEDH" ? .12 : .32;
+    const baseIR = fat*presIR, irpj = baseIR*.15 + Math.max(0,baseIR-20000)*.10, csll=fat*presCS*.09, pc=fat*.0365;
+    imp = irpj+csll+pc+iss; det={irpj,csll,pc,iss};
+  } else { // LR
+    pl = plUser ?? P.salMin; patronal = pl*.20;
+    const pc = Math.max(0, fat*.0925 - (credPis||0)*.0925);
+    const lucro = fat - desp - pc - iss - pl - patronal;
+    const irpj = Math.max(0,lucro)*.15 + Math.max(0,lucro-20000)*.10, csll=Math.max(0,lucro)*.09;
+    imp = irpj+csll+pc+iss; det={irpj,csll,pc,iss};
+  }
+  const t = proLaboreTax(pl);
+  const divid = Math.max(0, fat - desp - imp - pl - patronal);
+  const irDiv = divid>P.dividLimiteMes ? divid*P.dividAliq : 0;
+  const rendaAnual = (pl+divid)*12, irPago=(t.ir+irDiv)*12;
+  const extra = irpfmExtra(rendaAnual, irPago)/12;
+  const liquido = pl - t.inss - t.ir + divid - irDiv - extra;
+  const carga = imp + patronal + t.inss + t.ir + irDiv + extra;
+  return {ok, motivo, pl, imp, patronal, inss:t.inss, ir:t.ir, divid, irDiv, extra, liquido, carga, det};
+}
+function pessoaFisica(fat, desp, dep){
+  const inss = Math.min(fat-desp, P.tetoINSS)*.20;
+  const renda = Math.max(0, fat - desp);
+  const baseComp = renda - inss - dep*P.depMes;
+  const baseSimp = renda - Math.min(P.descSimplMes, renda*.25);
+  const base = Math.min(baseComp, baseSimp);
+  const ir = irComRedutor(renda, base);
+  const extra = irpfmExtra(renda*12, ir*12)/12;
+  const liquido = renda - inss - ir - extra;
+  return {ok:true, inss, ir, extra, liquido, carga: inss+ir+extra, imp:0, patronal:0, divid:0, irDiv:0, pl:0};
+}
+
+
+
+/* ============ análises ============ */
+function anaTrib(){
+  const fat=val("fat"), desp=val("desp"), ativ=$("ativ").value, atual=$("atual").value;
+  const regs = [["PF","Pessoa física"],["SN","Simples Nacional"],["LP","Lucro Presumido"],["LR","Lucro Real"]];
+  const res = regs.map(([k,n])=>({k,n,r: k==="PF" ? pessoaFisica(fat,desp,0) : pessoaJuridica(fat,desp,k,ativ,null,P.issPadrao,0,0)})).filter(x=>x.r.ok);
+  res.sort((a,b)=>b.r.liquido-a.r.liquido);
+  const best=res[0], now=res.find(x=>x.k===atual) || res[res.length-1];
+  const ganhoAno = Math.max(0,(best.r.liquido-now.r.liquido)*12);
+  const rel = now.r.liquido>0 ? ganhoAno/12/now.r.liquido : 0;
+  const score = ganhoAno<=0 ? 90 : rel<.05 ? 75 : rel<.15 ? 55 : 35;
+  const head = ganhoAno>1000 ? `Você pode estar deixando ${faixa(ganhoAno*.85, ganhoAno*1.15)} por ano na mesa.` : "A sua estrutura atual está entre as mais eficientes para o seu caso.";
+  return {score, head, best, now, res, ganhoAno, nome:"Imposto sobre a renda"};
+}
+function anaSuc(){
+  const pat=val("pat"), prev=Math.min(val("patPrev"),pat), mea=radio("meacao")==="1", uf=$("uf").value, it=(P.itcmdUF[uf]||8)/100;
+  const herd=(pat-prev)*(mea?.5:1);
+  const lo = herd*(it+P.honorMin+P.custas), hi = herd*(it+P.honorMax+P.custas), plan = herd*(it+P.custoPlan);
+  const mid=(lo+hi)/2, rel = pat? mid/pat : 0;
+  const score = rel<.05 ? 80 : rel<.10 ? 55 : 35;
+  const head = herd>0 ? `Um inventário hoje custaria ${faixa(lo,hi)} à sua família.` : "Pelo informado, quase nada do patrimônio passaria por inventário.";
+  return {score, head, lo, hi, plan, herd, it, mea, uf, prev, nome:"Custo de sucessão"};
+}
+
+/* ============ fluxo ============ */
+const LABEL = {perfil:"Perfil",trib:"Renda",suc:"Patrimônio",previa:"Prévia",contato:"Relatório",relatorio:"Resultado"};
+let flow=["perfil","trib","suc","previa","contato","relatorio"], cur=0, A={};
+const mods = () => [...document.querySelectorAll("#mods input:checked")].map(i=>i.value);
+function buildFlow(){ flow=["perfil",...["trib","suc"].filter(m=>mods().includes(m)),"previa","contato","relatorio"]; }
+const st = s => s>=75 ? ["Em bom nível","t-ok"] : s>=50 ? ["Ponto de atenção","t-at"] : ["Ponto crítico","t-cr"];
+
+function render(){
+  const s=flow[cur];
+  document.querySelectorAll(".step").forEach(el=>el.classList.toggle("hide", el.dataset.step!==s));
+  const vis = flow.filter(k=>k!=="relatorio");
+  $("steps").innerHTML = vis.map((k,i)=>`<li class="${i<cur?'done':i===cur?'on':''}">${LABEL[k]}</li>`).join("");
+  $("steps").classList.toggle("hide", s==="relatorio");
+  $("prev").style.visibility = cur===0 ? "hidden" : "visible";
+  const n = $("next");
+  n.textContent = s==="previa" ? "Liberar relatório completo" : s==="contato" ? "Ver meu relatório" : flow[cur+1]==="previa" ? "Ver resultado" : "Continuar";
+  $("nav").classList.toggle("hide", s==="relatorio");
+  if(window.__simReady){const tg=document.querySelector(".steps")||document.querySelector(".hero");window.scrollTo({top: Math.max(0,tg.getBoundingClientRect().top+scrollY-90), behavior:"smooth"})} window.__simReady=true;
+}
+function validate(stepEl){
+  let ok=true;
+  stepEl.querySelectorAll(".f").forEach(f=>{
+    const el=f.querySelector("input[type=text],select"); if(!el) return;
+    let bad=false; const t=el.dataset.type, v=el.value.trim();
+    if(el.required && !v) bad=true;
+    else if(v && ["money","int"].includes(t)){ const x=num(el.id); if(isNaN(x)||x<0) bad=true; if(!bad&&el.dataset.min&&x<+el.dataset.min) bad=true; if(!bad&&el.dataset.max&&x>+el.dataset.max) bad=true; }
+    else if(v && t==="tel" && !telOk(v)) bad=true;
+    else if(v && t==="email" && !mailOk(v)) bad=true;
+    else if(v && t==="nome" && !nomeOk(v)) bad=true;
+    if(el.id==="fat" && !bad && !(num("fat")>0)) bad=true;
+    if(el.id==="pat" && !bad && !(num("pat")>0)) bad=true;
+    f.classList.toggle("bad",bad); if(bad) ok=false;
+  });
+  if(stepEl.dataset.step==="perfil"){ const m=mods().length>0; $("modsErr").style.display=m?"none":"block"; ok=ok&&m; }
+  if(stepEl.dataset.step==="contato"){ const c=$("lgpd").checked; $("lgpdBox").classList.toggle("bad",!c); ok=ok&&c; }
+  return ok;
+}
+function prefill(s){ if(s==="trib" && !$("ativ").value && $("atuacao").value==="MEDICO") $("ativ").value="MED"; }
+
+$("form").addEventListener("submit", e=>{
+  e.preventDefault();
+  const s=flow[cur], el=document.querySelector(`.step[data-step="${s}"]`);
+  if(s!=="previa" && !validate(el)){ const b=el.querySelector(".bad input,.bad select"); if(b) b.focus(); return; }
+  if(s==="perfil") buildFlow();
+  cur++;
+  prefill(flow[cur]);
+  if(flow[cur]==="previa") previa();
+  if(flow[cur]==="relatorio"){ enviarLead(); relatorio(); }
+  render();
+});
+$("prev").addEventListener("click",()=>{ if(cur>0){ cur--; render(); } });
+document.querySelectorAll('input[data-type="money"]').forEach(i=>i.addEventListener("blur",()=>{ const n=num(i.id); if(!isNaN(n)) i.value=fmt(n); }));
+document.querySelectorAll("input,select").forEach(i=>i.addEventListener("input",()=>{ const f=i.closest(".f"); if(f) f.classList.remove("bad"); }));
+$("uf").innerHTML='<option value="">Selecione</option>'+UFS.map(u=>`<option>${u}</option>`).join("");
+
+/* ============ prévia (grátis) ============ */
+function scoreBlock(score, titulo){
+  const [lab,cls]=st(score), color=score>=75?"var(--teal)":score>=50?"var(--amber)":"var(--red)";
+  return `<div class="score"><div class="ring" style="background:conic-gradient(${color} ${score*3.6}deg,#22323f 0)"><div><b>${score}</b><small>DE 100</small></div></div>
+  <div style="flex:1 1 280px"><p class="eyebrow" style="margin-bottom:8px">${titulo}</p><span class="tag ${cls}">${lab}</span>
+  <p style="color:var(--mut);margin:12px 0 0;line-height:1.65">${score>=75?"A sua estrutura está eficiente nos pontos avaliados.":score>=50?"Há espaço para melhorar a eficiência da sua estrutura.":"Há pontos que estão custando caro e merecem atenção."}</p></div></div>`;
+}
+function previa(){
+  A={}; const m=mods();
+  if(m.includes("trib")) A.trib=anaTrib();
+  if(m.includes("suc")) A.suc=anaSuc();
+  const L=Object.values(A), score=Math.round(L.reduce((a,b)=>a+b.score,0)/L.length);
+  A.score=score;
+  const locked = {trib:["Comparação entre pessoa física, Simples, Presumido e Real","Renda líquida mensal em cada estrutura","Qual estrutura faz mais sentido para o seu caso"], suc:["Custo detalhado: ITCMD, honorários e custas","Quanto uma organização sucessória economizaria","O que já fica fora do inventário"]};
+  $("previa").innerHTML = `<h2>Sua prévia está pronta</h2><p class="sub">Veja o que encontramos. O detalhamento fica no relatório completo.</p>
+  ${scoreBlock(score,"Eficiência patrimonial")}
+  ${Object.entries(A).filter(([k])=>k!=="score").map(([k,a])=>{ const [l,c]=st(a.score); return `<div class="pillar"><span class="tag ${c}">${l}</span><h3>${a.nome}</h3><p style="color:var(--tx);font-size:16px">${a.head}</p>
+    <ul style="list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:8px">${locked[k].map(t=>`<li style="display:flex;gap:10px;align-items:center;color:var(--dim);font-size:14px">${LOCK}${t}</li>`).join("")}</ul></div>`; }).join("")}`;
+}
+
+/* ============ relatório (após contato) ============ */
+function resumoTexto(){
+  const linhas=[`Score de eficiência: ${A.score}/100`];
+  if(A.trib) linhas.push(`Renda: ${A.trib.head}`);
+  if(A.suc) linhas.push(`Sucessão: ${A.suc.head}`);
+  return linhas.join("\n");
+}
+function relatorio(){
+  const nome=$("nome").value.trim().split(" ")[0];
+  let h=`<h2>${esc(nome)}, aqui está o seu relatório</h2><p class="sub">Valores aproximados, em ordem de grandeza.</p>${scoreBlock(A.score,"Eficiência patrimonial")}`;
+  if(A.trib){ const t=A.trib, top=t.res[0].r.liquido;
+    h+=`<div class="pillar"><span class="tag ${st(t.score)[1]}">${st(t.score)[0]}</span><h3>Imposto sobre a renda</h3><p style="color:var(--tx);font-size:16px">${t.head}</p>
+    <div style="display:flex;flex-direction:column;gap:12px;margin-top:20px">${t.res.map(x=>`<div><div style="display:flex;justify-content:space-between;gap:12px;font-size:14px;margin-bottom:6px"><span>${x.n}${x.k===t.now.k?' <span style="color:var(--dim)">· sua estrutura</span>':''}</span><span style="color:${x===t.res[0]?'var(--teal)':'var(--mut)'}">~${mil(nice(x.r.liquido))}/mês líquidos</span></div><div style="height:8px;border-radius:99px;background:#22323f"><div style="height:100%;width:${Math.max(4,x.r.liquido/top*100)}%;border-radius:99px;background:${x===t.res[0]?'var(--teal)':x.k===t.now.k?'var(--amber)':'#3a4b58'}"></div></div></div>`).join("")}</div>
+    <p class="prem">Considera IRPF 2026 com a Lei 15.270/2025, pró-labore pela regra de cada regime, ISS de 5% e a tributação de dividendos acima de R$ 50 mil por mês. A escolha da estrutura depende também de custos de contabilidade, da sua atividade e de validação com um contador.</p></div>`; }
+  if(A.suc){ const s=A.suc;
+    h+=`<div class="pillar"><span class="tag ${st(s.score)[1]}">${st(s.score)[0]}</span><h3>Custo de sucessão</h3><p style="color:var(--tx);font-size:16px">${s.head}</p>
+    <div class="kv"><div><small>Sem organização sucessória</small><b>${faixa(s.lo,s.hi).replace("entre ","")}</b></div><div><small>Com organização sucessória</small><b>~${mil(nice(s.plan))}</b></div><div><small>Economia possível</small><b>${faixa(s.lo-s.plan,s.hi-s.plan).replace("entre ","")}</b></div></div>
+    <p class="prem">ITCMD de referência de ${pct(s.it)} (${esc(s.uf)}), honorários entre 5% e 10% e custas de cerca de 2%${s.mea?", com 50% do patrimônio como meação":""}. Previdência privada fica fora do inventário. Além do custo, um inventário pode levar anos, com os bens bloqueados.</p></div>`; }
+  const msg=`Olá, João Victor! Sou ${$("nome").value.trim()} e fiz o diagnóstico gratuito no seu site. Quero agendar o diagnóstico no Legado.\n\n${resumoTexto()}`;
+  h+=`<div class="cta" style="display:block"><p class="eyebrow" style="color:var(--amber)">Próximo passo</p><h3>Isto é só o começo da conversa.</h3>
+  <p style="margin-bottom:18px">Na reunião de diagnóstico, montamos no Legado, a plataforma exclusiva da Evyan, o que um diagnóstico rápido não alcança:</p>
+  <ul style="margin:0 0 24px;padding-left:18px;color:var(--mut);line-height:1.9;font-size:14.5px"><li>A sua meta de independência financeira, ano a ano</li><li>Proteção da família: seguros, reserva e lacunas</li><li>A carteira comparada ao alvo do seu perfil</li><li>A estrutura sucessória detalhada para o seu caso</li></ul>
+  <a class="btn pri" target="_blank" rel="noopener" href="https://wa.me/${P.whats}?text=${encodeURIComponent(msg)}">Agendar diagnóstico gratuito</a>
+  <p style="font-size:12.5px;color:var(--dim);margin-top:14px">Conversa de 60 minutos, sem custo e sem compromisso.</p></div>`;
+  $("relatorio").innerHTML=h;
+}
+
+/* ============ contato: máscaras e validação ============ */
+function telOk(v){const d=v.replace(/\D/g,"");if(d.length!==11)return false;const ddd=+d.slice(0,2);if(ddd<11||ddd>99||d[1]==="0")return false;return d[2]==="9";}
+function mailOk(v){return /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}(\.[a-z]{2})?$/i.test(v.trim())&&!/\.\./.test(v);}
+function nomeOk(v){const p=v.trim().split(/\s+/).filter(x=>x.length>=2);return p.length>=2&&/^[A-Za-zÀ-ÿ'´`^~\s.-]+$/.test(v.trim());}
+(function(){
+  const w=$("whats"),e=$("email"),n=$("nome"),hint=$("emailHint");
+  if(w){w.addEventListener("input",()=>{let d=w.value.replace(/\D/g,"");if(d.startsWith("55")&&d.length>11)d=d.slice(2);d=d.slice(0,11);let o=d;if(d.length>2)o="("+d.slice(0,2)+") "+d.slice(2);if(d.length>6&&d.length<=10)o="("+d.slice(0,2)+") "+d.slice(2,6)+"-"+d.slice(6);if(d.length===11)o="("+d.slice(0,2)+") "+d.slice(2,7)+"-"+d.slice(7);w.value=o;w.closest(".f").classList.remove("bad")});}
+  const fix={"gmial.com":"gmail.com","gmai.com":"gmail.com","gmail.co":"gmail.com","gmail.con":"gmail.com","gamil.com":"gmail.com","hotmial.com":"hotmail.com","hotmail.con":"hotmail.com","hotmal.com":"hotmail.com","outlok.com":"outlook.com","outlook.con":"outlook.com","yahoo.con":"yahoo.com","yaho.com":"yahoo.com","icloud.con":"icloud.com","uol.com":"uol.com.br","bol.com":"bol.com.br"};
+  if(e){e.addEventListener("input",()=>{e.value=e.value.replace(/\s/g,"");e.closest(".f").classList.remove("bad")});
+    e.addEventListener("blur",()=>{e.value=e.value.trim().toLowerCase();const dom=(e.value.split("@")[1]||"");if(fix[dom]){const sug=e.value.split("@")[0]+"@"+fix[dom];hint.textContent="Você quis dizer "+sug+"? Toque para corrigir.";hint.style.display="block";hint.onclick=()=>{e.value=sug;hint.style.display="none"};}else hint.style.display="none";});}
+  if(n){n.addEventListener("input",()=>{n.value=n.value.replace(/[0-9@#$%&*_=+<>{}\[\]|\\/]/g,"");n.closest(".f").classList.remove("bad")});
+    n.addEventListener("blur",()=>{n.value=n.value.trim().replace(/\s+/g," ")});}
+})();
+function enviarLead(){
+  const body=new URLSearchParams({"form-name":"lead", nome:$("nome").value.trim(), whatsapp:$("whats").value.trim(), email:$("email").value.trim(), resumo:resumoTexto()});
+  try{ fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:body.toString()}).catch(()=>{}); }catch(_){}
+}
+render();
+
+}
+</script>
+</body>
+</html>
