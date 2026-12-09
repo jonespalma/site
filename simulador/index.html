@@ -160,7 +160,7 @@ tr.best td{color:var(--teal)}tr.cur td:first-child::after{content:" · atual";co
 </div>
 </form>
 
-<form name="lead" data-netlify="true" netlify-honeypot="bot" hidden><input name="nome"><input name="whatsapp"><input name="email"><input name="resumo"><input name="bot"></form>
+
 
 <p class="disc">Simulação educacional, com premissas simplificadas. Não constitui recomendação de investimento nem aconselhamento tributário, contábil ou jurídico, e não substitui contador ou advogado. Os valores reais dependem dos fatos, documentos e da legislação vigente na data do cálculo.</p>
 </main>
@@ -401,9 +401,25 @@ function nomeOk(v){const p=v.trim().split(/\s+/).filter(x=>x.length>=2);return p
   if(n){n.addEventListener("input",()=>{n.value=n.value.replace(/[0-9@#$%&*_=+<>{}\[\]|\\/]/g,"");n.closest(".f").classList.remove("bad")});
     n.addEventListener("blur",()=>{n.value=n.value.trim().replace(/\s+/g," ")});}
 })();
+// Leads vão para a planilha "Leads do site" (Google Apps Script). Preencher LEAD_URL após publicar o script.
+const LEAD_URL="";
 function enviarLead(){
-  const body=new URLSearchParams({"form-name":"lead", nome:$("nome").value.trim(), whatsapp:$("whats").value.trim(), email:$("email").value.trim(), resumo:resumoTexto()});
-  try{ fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:body.toString()}).catch(()=>{}); }catch(_){}
+  const txt=id=>{const e=$(id);return e&&e.selectedIndex>0?e.options[e.selectedIndex].text:""};
+  const m=mods(), q=new URLSearchParams(location.search);
+  const p={
+    nome:$("nome").value.trim(), whatsapp:$("whats").value.trim(), email:$("email").value.trim(),
+    idade:val("idade",""), atuacao:txt("atuacao"), faixa:txt("faixa"), uf:$("uf")?$("uf").value:"",
+    diagnosticos:[m.includes("trib")?"Renda":"",m.includes("suc")?"Sucessão":""].filter(Boolean).join(" + "),
+    faturamento:m.includes("trib")?val("fat",""):"", despesas:m.includes("trib")?val("desp",""):"",
+    atividade:m.includes("trib")?txt("ativ"):"", recebimento:m.includes("trib")?txt("atual"):"",
+    patrimonio:m.includes("suc")?val("pat",""):"", previdencia:m.includes("suc")?val("patPrev",""):"",
+    regime:m.includes("suc")?(radio("meacao")==="1"?"Com meação":"Sem meação"):"",
+    score:A.score, renda:A.trib?A.trib.head:"", sucessao:A.suc?A.suc.head:"",
+    origem:q.get("utm_source")||(document.referrer?new URL(document.referrer).hostname:"Direto"),
+    bot:""
+  };
+  if(!LEAD_URL) return;
+  try{ fetch(LEAD_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(p)}).catch(()=>{}); }catch(_){}
 }
 render();
 
