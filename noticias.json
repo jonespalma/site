@@ -1,17 +1,21 @@
 {
- "atualizado": "2026-12-09T18:30:55.374Z",
+ "atualizado": "2026-12-10T11:31:12.268Z",
  "calor": {
-  "Juros e Copom": 2,
-  "Pacote fiscal": 1,
-  "Commodities": 1
+  "Juros e Copom": 4,
+  "Dólar e câmbio": 3,
+  "Dividendos": 1,
+  "Tributação": 2,
+  "Crédito e consumo": 1,
+  "Pacote fiscal": 2,
+  "Inflação": 1
  },
  "itens": [
   {
-   "titulo": "Crédito restritivo e juros derrubam vendas do varejo",
-   "link": "https://oespecialista.safra.com.br/varejo-ampliado-credito-juros/",
-   "data": "Tue, 08 Dec 2026 15:21:21 +0000",
+   "titulo": "Copom mantém juros em 13,75% para Natal e início de 2027",
+   "link": "https://oespecialista.safra.com.br/juros-natal-2026-selic-1375-cenario-2027/",
+   "data": "Wed, 09 Dec 2026 22:00:49 +0000",
    "tema": "Juros e Copom",
-   "analise": true
+   "analise": false
   },
   {
    "titulo": "Pacote fiscal de R$ 297,8 bi até 2030 trava gastos e eleva CSLL de bancos",
@@ -21,9 +25,9 @@
    "analise": false
   },
   {
-   "titulo": "INSS divulga calendário de pagamentos de benefícios de 2027",
-   "link": "https://oespecialista.safra.com.br/inss-calendario-pagamentos-2027/",
-   "data": "Wed, 09 Dec 2026 18:27:11 +0000",
+   "titulo": "Aporte mensal ou único na previdência privada: como decidir",
+   "link": "https://oespecialista.safra.com.br/aporte-mensal-ou-unico-previdencia-privada/",
+   "data": "Wed, 09 Dec 2026 19:06:30 +0000",
    "tema": null,
    "analise": false
   }
