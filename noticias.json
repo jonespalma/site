@@ -1,37 +1,33 @@
 {
- "atualizado": "2026-12-11T04:15:53.994Z",
+ "atualizado": "2026-12-12T04:01:00.890Z",
  "calor": {
-  "Tributação": 4,
-  "Previdência": 1,
-  "Herança": 2,
-  "Pacote fiscal": 4,
   "Juros e Copom": 1,
-  "Crédito e consumo": 2,
-  "Commodities": 2,
-  "Dividendos": 2,
-  "Dólar e câmbio": 1,
-  "China": 2
+  "China": 1,
+  "Pacote fiscal": 1,
+  "Commodities": 1,
+  "Crédito e consumo": 1,
+  "Inflação": 3
  },
  "itens": [
-  {
-   "titulo": "Câmara aprova cobrança de IR sobre LCI e LCA e eleva CSLL dos bancos para 25%",
-   "link": "https://oespecialista.safra.com.br/camara-aprova-ir-lci-lca-csll-bancos/",
-   "data": "Thu, 10 Dec 2026 18:53:58 +0000",
-   "tema": "Pacote fiscal",
-   "analise": false
-  },
-  {
-   "titulo": "PGBL permite deduzir até 12% da renda bruta no IR de 2027",
-   "link": "https://oespecialista.safra.com.br/pgbl-deducao-ir-2027/",
-   "data": "Thu, 10 Dec 2026 19:26:06 +0000",
-   "tema": "Tributação",
-   "analise": false
-  },
   {
    "titulo": "Copom mantém juros em 13,75% para Natal e início de 2027",
    "link": "https://oespecialista.safra.com.br/juros-natal-2026-selic-1375-cenario-2027/",
    "data": "Wed, 09 Dec 2026 22:00:49 +0000",
    "tema": "Juros e Copom",
+   "analise": false
+  },
+  {
+   "titulo": "Inflação desconfortável: o que esperar do IPCA em 2027",
+   "link": "https://oespecialista.safra.com.br/inflacao-desconfortavel-ipca-novembro-o-que-esperar/",
+   "data": "Fri, 11 Dec 2026 16:59:51 +0000",
+   "tema": "Inflação",
+   "analise": true
+  },
+  {
+   "titulo": "Pacote fiscal de R$ 297,8 bi até 2030 trava gastos e eleva CSLL de bancos",
+   "link": "https://oespecialista.safra.com.br/pacote-fiscal-trava-gastos-csll-bancos/",
+   "data": "Mon, 07 Dec 2026 20:46:39 +0000",
+   "tema": "Pacote fiscal",
    "analise": false
   }
  ]
