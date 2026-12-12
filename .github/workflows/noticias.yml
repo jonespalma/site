@@ -1,7 +1,7 @@
 name: Leituras do dia
 on:
   schedule:
-    - cron: '0 11 * * *'   # 08h de Brasília, todos os dias
+    - cron: '37 10 * * *'   # 07h37 de Brasília (fora da hora cheia, quando o GitHub atrasa menos)
   workflow_dispatch: {}
 permissions:
   contents: write
