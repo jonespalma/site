@@ -4037,6 +4037,27 @@ a:not(.btn):hover {
   .sp-fichario__tagline{font-size:18px}
 }
 @media (prefers-reduced-motion:reduce){.sp-fichario *,.sp-fichario *::before,.sp-fichario *::after{transition:none !important}}
+/* Para quem - cards Hoje x Comigo (opcao A: folha que sobe) */
+.sp-perfis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;font-family:'IBM Plex Sans',system-ui,sans-serif}
+.sp-perfis *,.sp-perfis *::before,.sp-perfis *::after{box-sizing:border-box}
+.sp-perfis .sp-perfis__card{position:relative;overflow:hidden;height:400px;padding:28px;margin:0;border-radius:10px;background:#0f2131;border:1px solid #1f3a52;color:#e8f0f8;font:inherit;text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;transition:border-color .3s;translate:none !important;scale:none !important;transform:none !important}
+.sp-perfis .sp-perfis__card:hover{border-color:#2b5577}
+.sp-perfis .sp-perfis__card:focus-visible{outline:2px solid #4ea8f0;outline-offset:2px}
+.sp-perfis__head{display:flex;flex-direction:column;gap:18px}
+.sp-perfis__top{display:flex;justify-content:space-between;align-items:flex-start}
+.sp-perfis__ic{width:40px;height:40px;fill:none;stroke:#4ea8f0;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.sp-perfis__lbl{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.08em;color:#8fa3b5}
+.sp-perfis__title{font-size:22px;font-weight:500;line-height:1.25;color:#e8f0f8}
+.sp-perfis__hoje{display:flex;flex-direction:column;gap:10px}
+.sp-perfis__hoje-txt{font-size:16px;line-height:1.55;color:#b7c6d3}
+.sp-perfis__sheet{position:absolute;left:0;right:0;bottom:0;height:232px;padding:24px 28px;background:#d6e8f7;color:#0c1a24;display:flex;flex-direction:column;gap:12px;transform:translateY(101%);transition:transform .6s cubic-bezier(.65,0,.25,1)}
+.sp-perfis__card.is-on .sp-perfis__sheet{transform:none}
+.sp-perfis__sheet .sp-perfis__lbl{color:#3d566c}
+.sp-perfis__comigo{font-size:17px;line-height:1.5;color:#0c1a24}
+@media (max-width:1100px){.sp-perfis .sp-perfis__card{height:430px}.sp-perfis__sheet{height:250px}}
+@media (max-width:900px){.sp-perfis{grid-template-columns:minmax(0,1fr);max-width:480px;margin:0 auto}.sp-perfis .sp-perfis__card{height:380px}.sp-perfis__sheet{height:220px}}
+@media (prefers-reduced-motion:reduce){.sp-perfis__sheet,.sp-perfis .sp-perfis__card{transition:none}}
+
 </style>
 </head>
 <body>
@@ -4094,10 +4115,10 @@ a:not(.btn):hover {
 <div class="sp-fichario__tabs" role="tablist" aria-label="Frentes" data-sp-tabs></div>
 </div>
 </div>
-<div class="grid" style="row-gap: 24px">
-<div class="card flipc" tabindex="0" role="button" aria-pressed="false"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3b93d6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></div><h3>Profissionais liberais e executivos</h3><div class="seg" aria-hidden="true"><span>Hoje</span><span>Comigo</span></div><div class="fview"><p>Renda alta, agenda cheia e pouco tempo para cuidar do próprio dinheiro.</p><p>Uma estratégia clara para o seu dinheiro — e alguém que acompanha tudo de perto com você.</p></div></div>
-<div class="card flipc" tabindex="0" role="button" aria-pressed="false"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3b93d6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg></div><h3>Empresários</h3><div class="seg" aria-hidden="true"><span>Hoje</span><span>Comigo</span></div><div class="fview"><p>Patrimônio da empresa e da família misturados, e a tributação pesando mais do que deveria.</p><p>Pessoa física, empresa, liquidez e sucessão analisadas em conjunto, com o apoio de contadores e advogados parceiros.</p></div></div>
-<div class="card flipc" tabindex="0" role="button" aria-pressed="false"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3b93d6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="10" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M15 20c0-2 1-3.5 2-4"/></svg></div><h3>Famílias</h3><div class="seg" aria-hidden="true"><span>Hoje</span><span>Comigo</span></div><div class="fview"><p>Um patrimônio construído com esforço, que precisa atravessar gerações sem se perder no caminho.</p><p>Proteção e sucessão organizadas antes de virarem urgência — com a família sabendo o que fazer.</p></div></div>
+<div class="sp-perfis" data-sp-perfis>
+<button class="sp-perfis__card" type="button" aria-pressed="false"><span class="sp-perfis__head"><span class="sp-perfis__top"><svg class="sp-perfis__ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18v12H3zM8 8V5.5A1.5 1.5 0 0 1 9.5 4h5A1.5 1.5 0 0 1 16 5.5V8"/></svg><span class="sp-perfis__lbl" aria-hidden="true">01</span></span><span class="sp-perfis__title">Profissionais liberais e executivos</span></span><span class="sp-perfis__hoje"><span class="sp-perfis__lbl">HOJE</span><span class="sp-perfis__hoje-txt">Renda alta, agenda cheia e pouco tempo para cuidar do próprio dinheiro.</span></span><span class="sp-perfis__sheet"><span class="sp-perfis__lbl">COMIGO</span><span class="sp-perfis__comigo">Uma estratégia clara para o seu dinheiro — e alguém que acompanha tudo de perto com você.</span></span></button>
+<button class="sp-perfis__card" type="button" aria-pressed="false"><span class="sp-perfis__head"><span class="sp-perfis__top"><svg class="sp-perfis__ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg><span class="sp-perfis__lbl" aria-hidden="true">02</span></span><span class="sp-perfis__title">Empresários</span></span><span class="sp-perfis__hoje"><span class="sp-perfis__lbl">HOJE</span><span class="sp-perfis__hoje-txt">Patrimônio da empresa e da família misturados, e a tributação pesando mais do que deveria.</span></span><span class="sp-perfis__sheet"><span class="sp-perfis__lbl">COMIGO</span><span class="sp-perfis__comigo">Pessoa física, empresa, liquidez e sucessão analisadas em conjunto, com o apoio de contadores e advogados parceiros.</span></span></button>
+<button class="sp-perfis__card" type="button" aria-pressed="false"><span class="sp-perfis__head"><span class="sp-perfis__top"><svg class="sp-perfis__ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3 3 0 1 0 0-6a3 3 0 1 0 0 6zM3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M17 12.5a2.5 2.5 0 1 0 0-5a2.5 2.5 0 1 0 0 5zM15 20c0-2 1-3.5 2-4"/></svg><span class="sp-perfis__lbl" aria-hidden="true">03</span></span><span class="sp-perfis__title">Famílias</span></span><span class="sp-perfis__hoje"><span class="sp-perfis__lbl">HOJE</span><span class="sp-perfis__hoje-txt">Um patrimônio construído com esforço, que precisa atravessar gerações sem se perder no caminho.</span></span><span class="sp-perfis__sheet"><span class="sp-perfis__lbl">COMIGO</span><span class="sp-perfis__comigo">Proteção e sucessão organizadas antes de virarem urgência — com a família sabendo o que fazer.</span></span></button>
 </div>
 <p class="pq-tip">Passe o mouse ou toque em cada perfil para ver o que muda.</p>
 </div>
@@ -7359,6 +7380,33 @@ const FX_CONFIG = {
       glider.classList.add('no-anim'); moveGlider();
       requestAnimationFrame(function () { glider.classList.remove('no-anim'); });
     });
+  });
+})();
+</script>
+<script>
+/* Para quem - cards Hoje x Comigo (opcao A) */
+(function () {
+  document.querySelectorAll('[data-sp-perfis]').forEach(function (root) {
+    var cards = Array.prototype.slice.call(root.querySelectorAll('.sp-perfis__card'));
+    var active = -1, paused = false;
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function show(i) {
+      if (i === active) return;
+      active = i;
+      cards.forEach(function (c, k) {
+        c.classList.toggle('is-on', k === i);
+        c.setAttribute('aria-pressed', k === i ? 'true' : 'false');
+      });
+    }
+    cards.forEach(function (c, i) {
+      c.addEventListener('mouseenter', function () { paused = true; show(i); });
+      c.addEventListener('focus', function () { paused = true; show(i); });
+      c.addEventListener('click', function () { paused = true; show(i); });
+    });
+    root.addEventListener('mouseleave', function () { paused = false; });
+    root.addEventListener('focusout', function (e) { if (!root.contains(e.relatedTarget)) paused = false; });
+    show(0);
+    if (!reduce) setInterval(function () { if (!paused && !document.hidden) show((active + 1) % cards.length); }, 2800);
   });
 })();
 </script>
