@@ -4083,6 +4083,24 @@ html body #hdr .btn:hover,html.fx-cta-onscreen body #hdr .btn:hover{background:v
 .sp-perfis .sp-perfis__sheet{height:176px;padding:20px 24px;gap:10px}
 @media (max-width:1100px){.sp-perfis .sp-perfis__card{height:370px}.sp-perfis .sp-perfis__sheet{height:200px}}
 @media (max-width:900px){.sp-perfis .sp-perfis__card{height:330px}.sp-perfis .sp-perfis__sheet{height:180px}}
+/* Fichario: foto de fundo por frente (Banco segue com a folha clara) */
+.sp-fichario .sp-fichario__sheet{position:relative;overflow:hidden;isolation:isolate;transition:border-radius .5s var(--sp-ease),background-color .6s ease,color .6s ease}
+.sp-fichario__photos{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.sp-fichario__photo{position:absolute;inset:0;background-size:cover;background-position:center 30%;opacity:0;transform:scale(1.04);transition:opacity .7s ease,transform 2.4s cubic-bezier(.2,.7,.2,1)}
+.sp-fichario__photo.is-on{opacity:1;transform:none}
+.sp-fichario__photos::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,26,36,.62) 0%,rgba(12,26,36,.18) 30%,rgba(12,26,36,.30) 55%,rgba(12,26,36,.92) 100%);opacity:0;transition:opacity .6s ease}
+.sp-fichario__sheet.has-photo{background-color:#0c1a24}
+.sp-fichario__sheet.has-photo .sp-fichario__photos::after{opacity:1}
+.sp-fichario__meta,.sp-fichario__label,.sp-fichario__tagline,.sp-fichario__tagline strong{transition:color .6s ease}
+.sp-fichario__icon{transition:stroke .6s ease}
+.sp-fichario__sheet.has-photo .sp-fichario__meta{color:rgba(232,240,248,.78)}
+.sp-fichario__sheet.has-photo .sp-fichario__label{color:#fff;text-shadow:0 2px 18px rgba(12,26,36,.45)}
+.sp-fichario__sheet.has-photo .sp-fichario__icon{stroke:#fff}
+.sp-fichario__sheet.has-photo .sp-fichario__tagline{color:#e8f0f8}
+.sp-fichario__sheet.has-photo .sp-fichario__tagline strong{color:#7cc0f5}
+.sp-fichario__sheet.has-photo .sp-fichario__progress span{background:rgba(232,240,248,.28)}
+.sp-fichario__sheet.has-photo .sp-fichario__progress span.is-on{background:#fff}
+@media (prefers-reduced-motion:reduce){.sp-fichario__photo,.sp-fichario__photos::after{transition:none}}
 
 
 
@@ -7444,6 +7462,38 @@ const FX_CONFIG = {
   function run() { root.querySelectorAll('.fx-lg-row-sub').forEach(wrap); }
   run();
   new MutationObserver(run).observe(root, { childList: true, subtree: true });
+})();
+</script>
+<script>
+/* Fichario: fotos de fundo por frente */
+(function () {
+  var BASE = '/assets/fichario/' + encodeURIComponent('WhatsApp Image 2026-12-16 at ');
+  var PHOTOS = [null, '15.31.14', '15.32.16', '15.32.52', '15.33.28', '15.34.12', '15.34.51', '15.35.25'];
+  document.querySelectorAll('[data-sp-fichario]').forEach(function (root) {
+    var sheet = root.querySelector('.sp-fichario__sheet');
+    var countEl = root.querySelector('[data-sp-count]');
+    if (!sheet || !countEl) return;
+    var wrap = document.createElement('div');
+    wrap.className = 'sp-fichario__photos';
+    wrap.setAttribute('aria-hidden', 'true');
+    var layers = PHOTOS.map(function (p) {
+      if (!p) return null;
+      var d = document.createElement('div');
+      d.className = 'sp-fichario__photo';
+      d.style.backgroundImage = 'url("' + BASE + encodeURIComponent(p) + '.jpeg")';
+      wrap.appendChild(d);
+      return d;
+    });
+    sheet.insertBefore(wrap, sheet.firstChild);
+    function sync() {
+      var i = parseInt(countEl.textContent, 10) - 1;
+      if (isNaN(i)) return;
+      layers.forEach(function (l, k) { if (l) l.classList.toggle('is-on', k === i); });
+      sheet.classList.toggle('has-photo', !!layers[i]);
+    }
+    sync();
+    new MutationObserver(sync).observe(countEl, { childList: true, characterData: true, subtree: true });
+  });
 })();
 </script>
 </body>
