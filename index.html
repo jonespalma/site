@@ -3953,6 +3953,88 @@ a:not(.btn):hover {
 }
 /* === FUNDO DECORATIVO: fim === */
 </style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap">
+<style id="sp-fichario-css">
+/* Seu plano - Fichario 9b (secao Para quem) */
+.sp-fichario{
+  --sp-ground:#0c1a24; --sp-line:#1d3344; --sp-sheet:#d6e8f7;
+  --sp-tab:#0f2131; --sp-tab-line:#1f3a52; --sp-tab-hover:#132a3e;
+  --sp-ink:#0c1a24; --sp-ink-soft:#3d566c; --sp-accent:#1f6fb2; --sp-accent-2:#4ea8f0;
+  --sp-track:#a9c6de; --sp-text:#e8f0f8; --sp-muted:#8fa3b5;
+  --sp-r:10px;
+  --sp-ease:cubic-bezier(.65,0,.25,1); --sp-ease-out:cubic-bezier(.2,.8,.2,1);
+  box-sizing:border-box; width:100%; max-width:576px;
+  display:grid; grid-template-columns:minmax(0,1fr) 150px;
+  color:var(--sp-text); font-family:'IBM Plex Sans',system-ui,sans-serif;
+}
+.pq-head > .sp-fichario{justify-self:center}
+.sp-fichario *,.sp-fichario *::before,.sp-fichario *::after{box-sizing:border-box}
+.sp-fichario__sheet{
+  display:flex; flex-direction:column; justify-content:space-between; gap:24px;
+  padding:28px 32px; border-radius:var(--sp-r); background:var(--sp-sheet); color:var(--sp-ink);
+  transition:border-radius .5s var(--sp-ease);
+}
+.sp-fichario[data-active="0"] .sp-fichario__sheet{border-top-right-radius:0}
+.sp-fichario[data-active="last"] .sp-fichario__sheet{border-bottom-right-radius:0}
+.sp-fichario__meta{display:flex; justify-content:space-between; font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:.06em; color:var(--sp-ink-soft)}
+.sp-fichario__current{display:flex; flex-direction:column; gap:18px; transition:opacity .38s ease, transform .5s var(--sp-ease-out), filter .38s ease}
+.sp-fichario__current.is-out{opacity:0; transform:translateY(-8px); filter:blur(2px); transition:opacity .16s ease, transform .16s ease, filter .16s ease}
+.sp-fichario__current.is-in{opacity:0; transform:translateY(12px); filter:blur(2px); transition:none}
+.sp-fichario__icon{width:44px; height:44px; fill:none; stroke:var(--sp-accent); stroke-width:1.3; stroke-linecap:round; stroke-linejoin:round}
+.sp-fichario__label{margin:0; font-size:52px; font-weight:300; line-height:1; letter-spacing:-.02em; color:var(--sp-ink)}
+.sp-fichario__foot{display:flex; flex-direction:column; gap:16px}
+.sp-fichario__tagline{margin:0; font-size:22px; font-weight:300; color:var(--sp-ink)}
+.sp-fichario__tagline strong{font-weight:600; color:var(--sp-accent)}
+.sp-fichario__progress{display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); gap:4px}
+.sp-fichario__progress span{height:4px; background:var(--sp-track); transition:background .5s var(--sp-ease)}
+.sp-fichario__progress span.is-on{background:var(--sp-accent)}
+.sp-fichario__tabs{position:relative; display:flex; flex-direction:column; gap:4px; min-height:460px}
+.sp-fichario__tab{
+  position:relative; font:inherit; font-size:15px; font-weight:500; flex:1 0 54px; margin-left:var(--sp-r);
+  display:flex; align-items:center; gap:10px; padding:0 16px; text-align:left; cursor:pointer;
+  background:none; border:0; color:var(--sp-muted); transition:color .4s var(--sp-ease);
+}
+.sp-fichario__tab::before{
+  content:""; position:absolute; inset:0; z-index:0;
+  background:var(--sp-tab); border:1px solid var(--sp-tab-line); border-left:0; border-radius:0 var(--sp-r) var(--sp-r) 0;
+  transition:background .25s ease;
+}
+.sp-fichario__tab > span{position:relative; z-index:2}
+.sp-fichario__tab:hover{color:var(--sp-text)}
+.sp-fichario__tab:hover::before{background:var(--sp-tab-hover)}
+.sp-fichario__tab:focus-visible{outline:2px solid var(--sp-accent-2); outline-offset:-2px}
+.sp-fichario__tab[aria-selected="true"]{color:var(--sp-ink)}
+.sp-fichario__num{font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--sp-muted); transition:color .4s var(--sp-ease)}
+.sp-fichario__tab[aria-selected="true"] .sp-fichario__num{color:var(--sp-ink-soft)}
+.sp-fichario__glider{
+  position:absolute; left:0; right:0; top:0; height:54px; z-index:1; pointer-events:none;
+  background:var(--sp-sheet); border-radius:0 var(--sp-r) var(--sp-r) 0;
+  transition:transform .5s var(--sp-ease), height .5s var(--sp-ease);
+}
+.sp-fichario__glider.no-anim{transition:none}
+.sp-fichario__glider::before,
+.sp-fichario__glider::after{
+  content:""; position:absolute; left:0; width:var(--sp-r); height:var(--sp-r); transition:opacity .3s ease;
+}
+.sp-fichario__glider::before{bottom:100%; background:radial-gradient(circle at 100% 0, transparent calc(var(--sp-r) - .5px), var(--sp-sheet) var(--sp-r))}
+.sp-fichario__glider::after{top:100%; background:radial-gradient(circle at 100% 100%, transparent calc(var(--sp-r) - .5px), var(--sp-sheet) var(--sp-r))}
+.sp-fichario[data-active="0"] .sp-fichario__glider::before,
+.sp-fichario[data-active="last"] .sp-fichario__glider::after{opacity:0}
+@media (max-width:600px){
+  .sp-fichario{grid-template-columns:1fr}
+  .sp-fichario__tabs{order:-1; flex-direction:row; overflow-x:auto; gap:4px; min-height:0; scrollbar-width:none}
+  .sp-fichario__tab{flex:none; height:48px; margin:0; padding:0 16px}
+  .sp-fichario__tab::before{border:1px solid var(--sp-tab-line); border-bottom:0; border-radius:var(--sp-r) var(--sp-r) 0 0}
+  .sp-fichario__tab[aria-selected="true"]::before{background:var(--sp-sheet); border-color:var(--sp-sheet)}
+  .sp-fichario__glider{display:none}
+  .sp-fichario__sheet,
+  .sp-fichario[data-active] .sp-fichario__sheet{min-height:360px; border-radius:0 var(--sp-r) var(--sp-r) var(--sp-r); padding:22px 20px}
+  .sp-fichario__label{font-size:40px}
+  .sp-fichario__tagline{font-size:18px}
+}
+@media (prefers-reduced-motion:reduce){.sp-fichario *,.sp-fichario *::before,.sp-fichario *::after{transition:none !important}}
+</style>
 </head>
 <body>
 <div class="ambient" aria-hidden="true"><span class="o1"></span><span class="o2"></span><span class="o3"></span><span class="grain"></span></div>
@@ -3994,10 +4076,19 @@ a:not(.btn):hover {
 <h2 class="h2">Você já construiu. Agora é hora de organizar.</h2>
 <p class="lead">Investimento num banco, seguro em outro, a empresa de um lado e a família do outro. Cada decisão faz sentido sozinha — o problema é que ninguém olha para o conjunto. <span style="color: #eef2f4">É aí que eu entro.</span></p>
 </div>
-<div class="pieces" id="pieces" role="img" aria-label="Peças do patrimônio espalhadas que se juntam em um só plano">
-<svg aria-hidden="true"></svg><span class="pc"><svg viewBox="0 0 24 24" fill="none" stroke="#3b93d6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-6 9 6"/><path d="M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18"/></svg>Banco</span><span class="pc"><svg viewBox="0 0 24 24" fill="none" stroke="#3b93d6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h16"/><path d="M6 15l4-4 3 3 5-6"/></svg>Corretora</span><span class="pc"><svg viewBox="0 0 24 24" fill="none" stroke="#3b93d6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>Seguros</span><span class="pc"><svg viewBox="0 0 24 24" fill="none" stroke="#3b93d6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Empresa</span><span class="pc"><svg viewBox="0 0 24 24" fill="none" stroke="#3b93d6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg>Imóveis</span><span class="pc"><svg viewBox="0 0 24 24" fill="none" stroke="#3b93d6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>Exterior</span><span class="pc"><svg viewBox="0 0 24 24" fill="none" stroke="#3b93d6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg>Previdência</span><span class="pc"><svg viewBox="0 0 24 24" fill="none" stroke="#3b93d6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="10" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M15 20c0-2 1-3.5 2-4"/></svg>Família</span>
-<div class="core"><div><b>Seu plano</b>um só</div></div>
-<span class="hint">toque para ver de novo</span>
+<div class="sp-fichario" data-sp-fichario aria-label="Seu plano: frentes do planejamento">
+<div class="sp-fichario__sheet" role="tabpanel" id="sp-fichario-panel">
+<div class="sp-fichario__meta"><span>SEU PLANO</span><span data-sp-count>01 / 08</span></div>
+<div class="sp-fichario__current" data-sp-current>
+<svg class="sp-fichario__icon" viewBox="0 0 24 24" aria-hidden="true"><path data-sp-icon d=""></path></svg>
+<p class="sp-fichario__label" data-sp-label></p>
+</div>
+<div class="sp-fichario__foot">
+<p class="sp-fichario__tagline">Cada frente numa aba. <strong>Um só plano.</strong></p>
+<div class="sp-fichario__progress" data-sp-progress aria-hidden="true"></div>
+</div>
+</div>
+<div class="sp-fichario__tabs" role="tablist" aria-label="Frentes" data-sp-tabs></div>
 </div>
 </div>
 <div class="grid" style="row-gap: 24px">
@@ -7152,6 +7243,130 @@ const FX_CONFIG = {
       console.warn('[FX Motion Engine] Fallback ativado:', err);
     }
   }
+})();
+</script>
+<script>
+/* Seu plano - Fichario 9b (secao Para quem) */
+(function () {
+  var ITEMS = [
+    { label: 'Banco',       d: 'M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18' },
+    { label: 'Corretora',   d: 'M3 17l5-5 4 3 7-8M15 7h4v4' },
+    { label: 'Seguros',     d: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z' },
+    { label: 'Empresa',     d: 'M3 8h18v11H3zM9 8V5h6v3M3 13h18' },
+    { label: 'Imóveis',     d: 'M3 11l9-7 9 7M5 10v10h14V10M10 20v-5h4v5' },
+    { label: 'Exterior',    d: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM3 12h18M12 3c3.5 3.5 3.5 14.5 0 18M12 3c-3.5 3.5-3.5 14.5 0 18' },
+    { label: 'Previdência', d: 'M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6' },
+    { label: 'Família',     d: 'M9 11a3 3 0 1 0 0-6a3 3 0 1 0 0 6zM3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M16 5.5a2.5 2.5 0 0 1 0 5M17 14c2.4.3 4 2.4 4 5' }
+  ];
+  var INTERVAL = 1900;
+
+  document.querySelectorAll('[data-sp-fichario]').forEach(function (root) {
+    var tabsEl = root.querySelector('[data-sp-tabs]');
+    var progEl = root.querySelector('[data-sp-progress]');
+    var current = root.querySelector('[data-sp-current]');
+    var iconEl = root.querySelector('[data-sp-icon]');
+    var labelEl = root.querySelector('[data-sp-label]');
+    var countEl = root.querySelector('[data-sp-count]');
+    var active = -1, paused = false, timer = null;
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var tabs = [], bars = [];
+    var hoverTimer = null, swapTimer = null, shown = -1;
+
+    var glider = document.createElement('span');
+    glider.className = 'sp-fichario__glider no-anim';
+    glider.setAttribute('aria-hidden', 'true');
+    tabsEl.appendChild(glider);
+
+    ITEMS.forEach(function (item, i) {
+      var num = String(i + 1).padStart(2, '0');
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'sp-fichario__tab';
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-controls', 'sp-fichario-panel');
+      b.innerHTML = '<span class="sp-fichario__num">' + num + '</span><span>' + item.label + '</span>';
+      b.addEventListener('mouseenter', function () {
+        paused = true; clearTimeout(hoverTimer);
+        hoverTimer = setTimeout(function () { show(i); }, 70);
+      });
+      b.addEventListener('mouseleave', function () { clearTimeout(hoverTimer); });
+      b.addEventListener('focus', function () { paused = true; show(i); });
+      b.addEventListener('click', function () { paused = true; show(i); });
+      tabsEl.appendChild(b); tabs.push(b);
+      var s = document.createElement('span'); progEl.appendChild(s); bars.push(s);
+    });
+
+    tabsEl.addEventListener('mouseleave', function () { paused = false; });
+    tabsEl.addEventListener('focusout', function (e) { if (!tabsEl.contains(e.relatedTarget)) paused = false; });
+
+    function show(i) {
+      if (i === active) return;
+      active = i;
+      tabs.forEach(function (t, k) {
+        t.setAttribute('aria-selected', k === i ? 'true' : 'false');
+        t.tabIndex = k === i ? 0 : -1;
+      });
+      bars.forEach(function (b, k) { b.classList.toggle('is-on', k === i); });
+      root.setAttribute('data-active', i === 0 ? '0' : (i === ITEMS.length - 1 ? 'last' : 'mid'));
+      countEl.textContent = String(i + 1).padStart(2, '0') + ' / ' + String(ITEMS.length).padStart(2, '0');
+      moveGlider();
+      swapContent();
+      if (tabsEl.scrollWidth > tabsEl.clientWidth) {
+        var t = tabs[i];
+        tabsEl.scrollTo({ left: t.offsetLeft - (tabsEl.clientWidth - t.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' });
+      }
+    }
+
+    function moveGlider() {
+      var t = tabs[active];
+      glider.style.height = t.offsetHeight + 'px';
+      glider.style.transform = 'translateY(' + t.offsetTop + 'px)';
+    }
+
+    function swapContent() {
+      if (shown === -1 || reduce) { render(); return; }
+      if (swapTimer) return;
+      current.classList.add('is-out');
+      swapTimer = setTimeout(function () {
+        swapTimer = null;
+        render();
+        current.classList.remove('is-out');
+        current.classList.add('is-in');
+        void current.offsetWidth;
+        current.classList.remove('is-in');
+      }, 160);
+    }
+    function render() {
+      shown = active;
+      iconEl.setAttribute('d', ITEMS[active].d);
+      labelEl.textContent = ITEMS[active].label;
+    }
+
+    window.addEventListener('resize', function () {
+      glider.classList.add('no-anim'); moveGlider();
+      requestAnimationFrame(function () { glider.classList.remove('no-anim'); });
+    });
+
+    tabsEl.addEventListener('keydown', function (e) {
+      var d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+      if (!d) return;
+      e.preventDefault();
+      tabs[(active + d + ITEMS.length) % ITEMS.length].focus();
+    });
+
+    function start() {
+      clearInterval(timer);
+      if (reduce) return;
+      timer = setInterval(function () { if (!paused && !document.hidden) show((active + 1) % ITEMS.length); }, INTERVAL);
+    }
+
+    show(0); start();
+    requestAnimationFrame(function () { requestAnimationFrame(function () { glider.classList.remove('no-anim'); }); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () {
+      glider.classList.add('no-anim'); moveGlider();
+      requestAnimationFrame(function () { glider.classList.remove('no-anim'); });
+    });
+  });
 })();
 </script>
 </body>
