@@ -4103,6 +4103,8 @@ html body #hdr .btn:hover,html.fx-cta-onscreen body #hdr .btn:hover{background:v
 @media (prefers-reduced-motion:reduce){.sp-fichario__photo,.sp-fichario__photos::after{transition:none}}
 /* Topo: sem o brilho que acompanha o mouse */
 html body #topo #spot{display:none !important}
+/* Legado: protecao e sucessao no mesmo card */
+#legado .fx-lg-suc-block{margin-top:22px;padding-top:20px;border-top:1px solid #1f3a52}
 .sp-fichario .sp-fichario__sheet{touch-action:pan-y}
 
 
@@ -6225,8 +6227,7 @@ const FX_CONFIG = {
       { id: 'geral', label: 'Visão geral' },
       { id: 'projecao', label: 'Projeção' },
       { id: 'carteira', label: 'Carteira' },
-      { id: 'protecao', label: 'Proteção' },
-      { id: 'sucessao', label: 'Sucessão' }
+      { id: 'protecao', label: 'Proteção e sucessão' }
     ];
 
     let activeTab = 'geral';
@@ -6547,6 +6548,27 @@ const FX_CONFIG = {
           );
         }).join('');
 
+        const sucItcmd = st.p * itcmdRate;
+        const sucLegal = st.p * 0.06;
+        const sucTotalPct = Math.round((itcmdRate + 0.06) * 100);
+        const sucVida = Boolean(st.protList[0] && st.protList[0].on);
+        const sucHtml =
+          '<div class="fx-lg-suc-block">' +
+            '<div class="fx-lg-head">' +
+              '<div><h4>Sucessão e liquidez</h4><p>Impacto ilustrativo de inventário sobre ' + brl(st.p) + ' hoje (EC nº 132/2023)</p></div>' +
+              '<div class="fx-lg-seg" role="group" aria-label="Alíquota ilustrativa de ITCMD">' +
+                '<button type="button" class="fx-lg-seg-btn fx-seg-gold" data-fx-itcmd="0.04" aria-pressed="' + (itcmdRate === 0.04 ? 'true' : 'false') + '">SP atual · 4%</button>' +
+                '<button type="button" class="fx-lg-seg-btn fx-seg-gold" data-fx-itcmd="0.08" aria-pressed="' + (itcmdRate === 0.08 ? 'true' : 'false') + '">Teto progressivo · 8%</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="fx-lg-suc-grid">' +
+              '<div class="fx-lg-suc-kpi"><small>ITCMD estimado (' + Math.round(itcmdRate * 100) + '%)</small><strong>' + brl(sucItcmd) + '</strong></div>' +
+              '<div class="fx-lg-suc-kpi"><small>Custas e honorários (~6%)</small><strong>' + brl(sucLegal) + '</strong></div>' +
+              '<div class="fx-lg-suc-kpi fx-gold-kpi"><small>Liquidez p/ inventário (' + sucTotalPct + '%)</small><strong>' + brl(sucItcmd + sucLegal) + '</strong></div>' +
+            '</div>' +
+            '<p class="fx-lg-note" style="margin-top:12px">' + (sucVida ? 'Seguro de vida ativo ajuda a prover liquidez rápida fora do inventário.' : 'Sem seguro de vida: herdeiros podem precisar vender bens para custear o inventário.') + ' Estimativa educativa, avaliada com advogados e contadores parceiros.</p>' +
+          '</div>';
+
         viewEl.innerHTML =
           '<div class="fx-lg-card">' +
             '<div class="fx-lg-prot-top">' +
@@ -6565,9 +6587,8 @@ const FX_CONFIG = {
                 '<p class="fx-lg-note">Para manter o padrão de <b style="color:var(--fx-ink)">' + fullBrl(st.rd) + '/mês</b>: reserva recomendada de 6 meses em <b style="color:var(--fx-teal-bright)">' + brl(res6) + '</b> (ou <b style="color:var(--fx-ink)">' + brl(res12) + '</b> para 12 meses de autonomia).</p>' +
               '</div>' +
             '</div>' +
-          '</div>' +
-          '<div class="fx-lg-card">' +
-            '<div class="fx-lg-prot-grid">' + cards + '</div>' +
+            '<div class="fx-lg-prot-grid" style="margin-top:18px">' + cards + '</div>' +
+            sucHtml +
           '</div>';
 
         viewEl.querySelectorAll('[data-fx-prot-idx]').forEach((btn) => {
@@ -6578,6 +6599,13 @@ const FX_CONFIG = {
               panelChips[idx].click();
               scheduleViewRender();
             }
+          });
+        });
+        viewEl.querySelectorAll('[data-fx-itcmd]').forEach((b) => {
+          b.addEventListener('click', () => {
+            const raw = b.getAttribute('data-fx-itcmd');
+            itcmdRate = Number(raw) || 0.04;
+            renderActiveView('[data-fx-itcmd="' + raw + '"]');
           });
         });
         restoreFocusInView(focusSel);
