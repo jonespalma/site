@@ -4078,6 +4078,11 @@ a:not(.btn):hover {
 /* Botao "Agendar conversa" do topo: sempre dourado (o site trocava para azul-marinho) */
 html body #hdr .btn,html.fx-cta-onscreen body #hdr .btn{background:var(--fx-gold) !important;color:var(--fx-gold-ink) !important;border:1px solid transparent !important}
 html body #hdr .btn:hover,html.fx-cta-onscreen body #hdr .btn:hover{background:var(--fx-gold-bright) !important;color:var(--fx-gold-ink) !important;border-color:transparent !important}
+/* Cards Para quem: mais baixos, proporcionais ao texto */
+.sp-perfis .sp-perfis__card{height:330px;padding:24px}
+.sp-perfis .sp-perfis__sheet{height:176px;padding:20px 24px;gap:10px}
+@media (max-width:1100px){.sp-perfis .sp-perfis__card{height:370px}.sp-perfis .sp-perfis__sheet{height:200px}}
+@media (max-width:900px){.sp-perfis .sp-perfis__card{height:330px}.sp-perfis .sp-perfis__sheet{height:180px}}
 
 
 
