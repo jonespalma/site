@@ -4109,7 +4109,86 @@ html body #topo #spot{display:none !important}
 
 
 
+/* Abertura: cortina com o monograma JV (copiada da versao Netlify; logo maior e 1s a mais) */
+html.pt-entering{background:#050c12 !important}
+html.pt-entering:not(.pt-mounted) body{opacity:0 !important}
+html.pt-owns-opening #fx-curtain{display:none !important}
+.jv-pt{position:fixed;inset:0;z-index:99999;pointer-events:none;overflow:hidden;contain:layout style paint}
+html.pt-entering .jv-pt{pointer-events:auto}
+html.pt-reveal .jv-pt{pointer-events:none}
+.jv-pt-panel{position:absolute;left:0;right:0;height:50.8%;will-change:transform;backface-visibility:hidden}
+.jv-pt-top{top:0;background:linear-gradient(180deg,#040a10 0%,#07121b 100%);transform:translate3d(0,-104%,0)}
+.jv-pt-bot{bottom:0;background:linear-gradient(0deg,#040a10 0%,#07121b 100%);transform:translate3d(0,104%,0)}
+.jv-pt-line{position:absolute;left:6%;right:6%;top:50%;height:1px;margin-top:-.5px;background:linear-gradient(90deg,transparent 0%,rgba(59,147,214,.55) 26%,rgba(102,179,239,.92) 50%,rgba(59,147,214,.55) 74%,transparent 100%);box-shadow:0 0 18px rgba(59,147,214,.35);transform-origin:center;transform:scaleX(0);opacity:0;will-change:transform,opacity}
+.jv-pt-center{position:absolute;left:50%;top:50%;transform:translate3d(-50%,-50%,0);display:flex;flex-direction:column;align-items:center;z-index:2;opacity:0;will-change:transform,opacity}
+.jv-pt-mark{box-sizing:border-box;width:96px;height:96px;padding:14px;border:1px solid #fff;border-radius:4px;background:#07121b url(/assets/jv-logo.png) no-repeat center/contain;background-origin:content-box;background-clip:border-box;box-shadow:0 18px 44px rgba(0,0,0,.55);display:block}
+@media (max-width:600px){.jv-pt-mark{width:84px;height:84px;padding:12px}}
+html.pt-entering .jv-pt-top,html.pt-entering .jv-pt-bot{transform:translate3d(0,0,0)}
+html.pt-entering.pt-intro-play:not(.pt-reveal) .jv-pt-line{animation:jv-pt-line-in 480ms cubic-bezier(.22,1,.36,1) both}
+html.pt-entering.pt-intro-play:not(.pt-reveal) .jv-pt-center{animation:jv-pt-center-in 450ms cubic-bezier(.22,1,.36,1) 180ms both}
+html.pt-entering.pt-reveal .jv-pt-center{animation:jv-pt-center-out 280ms cubic-bezier(.4,0,1,1) both}
+html.pt-entering.pt-reveal .jv-pt-line{animation:jv-pt-line-out 340ms cubic-bezier(.22,1,.36,1) 40ms both}
+html.pt-entering.pt-reveal .jv-pt-top{animation:jv-pt-open-top 950ms cubic-bezier(.22,1,.36,1) 260ms both}
+html.pt-entering.pt-reveal .jv-pt-bot{animation:jv-pt-open-bot 950ms cubic-bezier(.22,1,.36,1) 260ms both}
+html.pt-entering.pt-reveal #topo{animation:jv-pt-content-in 900ms cubic-bezier(.22,1,.36,1) 280ms both}
+@keyframes jv-pt-line-in{from{transform:scaleX(0);opacity:0}to{transform:scaleX(1);opacity:1}}
+@keyframes jv-pt-center-in{from{opacity:0}to{opacity:1}}
+@keyframes jv-pt-center-out{from{opacity:1}to{opacity:0}}
+@keyframes jv-pt-line-out{from{transform:scaleX(1);opacity:1}to{transform:scaleX(1.08);opacity:0}}
+@keyframes jv-pt-open-top{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,-104%,0)}}
+@keyframes jv-pt-open-bot{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,104%,0)}}
+@keyframes jv-pt-content-in{from{opacity:.35;transform:translate3d(0,14px,0)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.jv-pt-line{display:none}.jv-pt-center{opacity:1}html.pt-entering.pt-reveal .jv-pt{animation:jv-pt-center-out 400ms ease-out 60ms forwards}html.pt-entering.pt-reveal .jv-pt *,html.pt-entering.pt-reveal #topo{animation:none !important}}
 </style>
+<script>
+/* Abertura: cortina com o monograma JV */
+(function () {
+  var root = document.documentElement;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var HOLD = reduce ? 600 : 1960; /* logo parado na tela (1s a mais que a versao original) */
+  var mounted = false, revealed = false, t1 = 0, t2 = 0;
+  root.classList.add('pt-owns-opening', 'pt-entering', 'pt-intro');
+  try { var pre = new Image(); pre.src = '/assets/jv-logo.png'; } catch (e) {}
+  function cleanup() {
+    clearTimeout(t1); clearTimeout(t2);
+    root.classList.remove('pt-entering', 'pt-intro', 'pt-intro-play', 'pt-mounted', 'pt-reveal');
+    var el = document.getElementById('jv-pt');
+    if (el && el.parentNode) el.parentNode.removeChild(el);
+  }
+  function mount() {
+    if (mounted || !document.body) return false;
+    mounted = true;
+    var el = document.createElement('div');
+    el.id = 'jv-pt'; el.className = 'jv-pt'; el.setAttribute('aria-hidden', 'true');
+    el.innerHTML = '<div class="jv-pt-panel jv-pt-top"></div><div class="jv-pt-panel jv-pt-bot"></div><div class="jv-pt-line"></div><div class="jv-pt-center"><span class="jv-pt-mark"></span></div>';
+    document.body.insertBefore(el, document.body.firstChild);
+    root.classList.add('pt-mounted');
+    return true;
+  }
+  function reveal() {
+    if (revealed) return;
+    revealed = true;
+    mount();
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        root.classList.add('pt-intro-play');
+        t1 = setTimeout(function () {
+          root.classList.remove('pt-intro-play');
+          root.classList.add('pt-reveal');
+          t2 = setTimeout(cleanup, 1350);
+        }, HOLD);
+      });
+    });
+  }
+  if (!mount() && typeof MutationObserver !== 'undefined') {
+    var obs = new MutationObserver(function () { if (mount()) obs.disconnect(); });
+    obs.observe(root, { childList: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', reveal, { once: true });
+  else reveal();
+  setTimeout(cleanup, 6000); /* seguranca: nunca deixa a pagina coberta */
+})();
+</script>
 </head>
 <body>
 <div class="ambient" aria-hidden="true"><span class="o1"></span><span class="o2"></span><span class="o3"></span><span class="grain"></span></div>
