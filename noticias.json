@@ -1,32 +1,32 @@
 {
- "atualizado": "2026-12-16T04:50:53.891Z",
+ "atualizado": "2026-12-16T20:00:47.534Z",
  "calor": {
-  "China": 1,
-  "Dividendos": 3,
+  "Tributação": 3,
   "Juros e Copom": 3,
-  "Dólar e câmbio": 1,
-  "Tributação": 1
+  "Dólar e câmbio": 2,
+  "Dividendos": 2,
+  "Crédito e consumo": 1
  },
  "itens": [
   {
-   "titulo": "Estrangeiros tiram R$ 4,2 bi da Bolsa no início de dezembro",
-   "link": "https://oespecialista.safra.com.br/estrangeiros-saem-da-bolsa-no-inicio-de-dezembro/",
-   "data": "Mon, 14 Dec 2026 19:05:31 +0000",
+   "titulo": "Serviços recuam e reforçam cenário de atividade contida",
+   "link": "https://oespecialista.safra.com.br/servicos-pms-outubro-2026-queda/",
+   "data": "Thu, 10 Dec 2026 15:28:32 +0000",
    "tema": "Juros e Copom",
-   "analise": false
+   "analise": true
   },
   {
-   "titulo": "Empresas da bolsa anunciam cerca de R$ 3,5 bilhões em proventos nesta semana",
-   "link": "https://oespecialista.safra.com.br/proventos-empresas-bolsa-jcp-dividendos/",
-   "data": "Tue, 15 Dec 2026 18:03:32 +0000",
-   "tema": "Dividendos",
-   "analise": false
-  },
-  {
-   "titulo": "O que é patrimônio líquido e como calcular o patrimônio pessoal",
-   "link": "https://oespecialista.safra.com.br/patrimonio-liquido-pessoal-como-calcular/",
-   "data": "Tue, 15 Dec 2026 19:31:07 +0000",
+   "titulo": "Advogado autônomo precisa ter CNPJ e pagar CBS sobre honorários a partir de 2027",
+   "link": "https://oespecialista.safra.com.br/advogado-autonomo-cnpj-cbs-2027-oab-sp/",
+   "data": "Wed, 16 Dec 2026 19:56:37 +0000",
    "tema": "Tributação",
+   "analise": false
+  },
+  {
+   "titulo": "Como contratar consignado com desconto na aposentadoria",
+   "link": "https://oespecialista.safra.com.br/quem-pode-contratar-consignado-aposentados-pensionistas/",
+   "data": "Wed, 16 Dec 2026 18:53:07 +0000",
+   "tema": "Crédito e consumo",
    "analise": false
   }
  ]
