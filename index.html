@@ -4061,6 +4061,13 @@ a:not(.btn):hover {
 #legado .fx-lg-row-top strong,#legado .fx-lg-ms strong,#legado .fx-lg-ms span,#legado .fx-lg-alloc-val strong,#legado .fx-lg-ring strong,#legado .fx-lg-suc-kpi strong,#legado .fx-lg-prot-top .fx-lg-note b:not(:first-of-type),#legado .sp-oculto{display:inline-block;filter:blur(6px);-webkit-user-select:none;user-select:none}
 #legado .fx-lg-alloc-val span{display:none}
 #legado .fx-lg-alloc-item small{display:none}
+/* Legado: diagnostico gratuito dentro do painel (substitui a protecao da familia e a secao separada) */
+#legado .sp-diag{margin-top:6px;padding-top:18px;border-top:1px solid #22323f;display:flex;flex-direction:column;gap:10px}
+#legado .sp-diag__eyebrow{margin:0;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#e0a952}
+#legado .sp-diag__title{margin:0;font-size:15px;line-height:1.45;color:#eef2f4}
+#legado .sp-diag .sp-diag__btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;box-sizing:border-box;min-height:44px;padding:10px 14px;font-size:14px;text-align:center;white-space:normal;line-height:1.3}
+#legado .sp-diag__note{margin:0;font-size:12px;color:#8fa3b5}
+
 
 
 </style>
@@ -4213,7 +4220,13 @@ a:not(.btn):hover {
 <div class="ctl"><label><span>Aporte mensal</span><input class="cv" id="oApo" type="text" inputmode="numeric" autocomplete="off" aria-label="Aporte mensal (digite o valor)"></label><input type="range" id="iApo" min="0" max="60000" step="500" value="12000"></div>
 <div class="ctl"><label><span>Independência aos</span><input class="cv" id="oMeta" type="text" inputmode="numeric" autocomplete="off" aria-label="Independência aos (digite o valor)"></label><input type="range" id="iMeta" min="45" max="75" step="1" value="60"></div>
 <div class="ctl"><label><span>Renda desejada</span><input class="cv" id="oRen" type="text" inputmode="numeric" autocomplete="off" aria-label="Renda desejada (digite o valor)"></label><input type="range" id="iRen" min="5000" max="100000" step="1000" value="25000"></div>
-<div class="ctl" style="margin-bottom:0"><label>Proteção da família <output id="oProt"></output></label><div class="chips"><button class="chip on">Seguro de vida</button><button class="chip on">Invalidez</button><button class="chip">Doenças graves</button><button class="chip on">Reserva de 6 meses</button></div></div>
+<div class="ctl" style="display:none"><label>Proteção da família <output id="oProt"></output></label><div class="chips"><button class="chip on">Seguro de vida</button><button class="chip on">Invalidez</button><button class="chip">Doenças graves</button><button class="chip on">Reserva de 6 meses</button></div></div>
+<div class="sp-diag" id="diagnostico">
+<p class="sp-diag__eyebrow">Diagnóstico gratuito · 3 min</p>
+<p class="sp-diag__title">Descubra onde o seu patrimônio pode estar perdendo eficiência.</p>
+<a class="btn diag-btn sp-diag__btn" href="https://joaovictorpalma.com.br/simulador/">Acessar meu diagnóstico <span aria-hidden="true">→</span></a>
+<p class="sp-diag__note">Sem custo e sem compromisso.</p>
+</div>
 </div>
 <div class="lg-main">
 <div class="st ok" id="st"><span class="dot"></span><div><b id="stT">—</b><span id="stS">—</span></div></div>
@@ -4265,30 +4278,6 @@ a:not(.btn):hover {
 </div>
 </section>
 
-<section id="diagnostico" class="sec" style="padding-top: 0">
-<div class="wrap">
-<div class="diag">
-<div class="diag-txt">
-<p class="eyebrow" style="color:#e0a952">Diagnóstico gratuito · 3 minutos</p>
-<h3>Descubra onde o seu patrimônio pode estar perdendo eficiência.</h3>
-<ul class="diag-list">
-<li><i>✓</i>Você paga mais imposto do que precisa?</li>
-<li><i>✓</i>Quanto um inventário custaria à sua família hoje?</li>
-<li><i>✓</i>Relatório personalizado na hora, na sua tela</li>
-</ul>
-<a class="btn diag-btn" href="https://joaovictorpalma.com.br/simulador/">Clique aqui e acesse seu diagnóstico completo <span aria-hidden="true">→</span></a>
-<p class="diag-note">Sem custo e sem compromisso. Uso educativo.</p>
-</div>
-<div class="diag-card" aria-hidden="true">
-<div class="dc-top"><span>Seu diagnóstico</span><b>Pronto em 3 min</b></div>
-<div class="dc-row"><small>Imposto sobre a sua renda</small><em>R$ ••• mil/ano</em><div class="dc-bar"><i style="--w:72%"></i></div></div>
-<div class="dc-row"><small>Custo estimado de sucessão</small><em>R$ ••• mil</em><div class="dc-bar o"><i style="--w:58%"></i></div></div>
-<div class="dc-row"><small>Economia possível</small><em>R$ ••• mil</em><div class="dc-bar g"><i style="--w:44%"></i></div></div>
-<div class="dc-lock"><span>🔒</span>Responda algumas perguntas e desbloqueie os seus números</div>
-</div>
-</div>
-</div>
-</section>
 
 
 
