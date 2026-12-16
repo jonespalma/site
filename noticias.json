@@ -1,32 +1,32 @@
 {
- "atualizado": "2026-12-15T07:54:53.334Z",
+ "atualizado": "2026-12-16T04:50:53.891Z",
  "calor": {
-  "Pacote fiscal": 1,
-  "Juros e Copom": 4,
+  "China": 1,
+  "Dividendos": 3,
+  "Juros e Copom": 3,
   "Dólar e câmbio": 1,
-  "Dividendos": 1,
   "Tributação": 1
  },
  "itens": [
   {
-   "titulo": "Copom mantém juros em 13,75% para Natal e início de 2027",
-   "link": "https://oespecialista.safra.com.br/juros-natal-2026-selic-1375-cenario-2027/",
-   "data": "Wed, 09 Dec 2026 22:00:49 +0000",
+   "titulo": "Estrangeiros tiram R$ 4,2 bi da Bolsa no início de dezembro",
+   "link": "https://oespecialista.safra.com.br/estrangeiros-saem-da-bolsa-no-inicio-de-dezembro/",
+   "data": "Mon, 14 Dec 2026 19:05:31 +0000",
    "tema": "Juros e Copom",
    "analise": false
   },
   {
-   "titulo": "LCI e LCA: o que muda com o IR de 5% nas novas emissões",
-   "link": "https://oespecialista.safra.com.br/pl-6155-tributacao-5-lci-lca-cri-cra-lig/",
-   "data": "Fri, 11 Dec 2026 19:28:03 +0000",
-   "tema": "Tributação",
+   "titulo": "Empresas da bolsa anunciam cerca de R$ 3,5 bilhões em proventos nesta semana",
+   "link": "https://oespecialista.safra.com.br/proventos-empresas-bolsa-jcp-dividendos/",
+   "data": "Tue, 15 Dec 2026 18:03:32 +0000",
+   "tema": "Dividendos",
    "analise": false
   },
   {
-   "titulo": "Câmara aprova cobrança de IR sobre LCI e LCA e eleva CSLL dos bancos para 25%",
-   "link": "https://oespecialista.safra.com.br/camara-aprova-ir-lci-lca-csll-bancos/",
-   "data": "Thu, 10 Dec 2026 18:53:58 +0000",
-   "tema": "Pacote fiscal",
+   "titulo": "O que é patrimônio líquido e como calcular o patrimônio pessoal",
+   "link": "https://oespecialista.safra.com.br/patrimonio-liquido-pessoal-como-calcular/",
+   "data": "Tue, 15 Dec 2026 19:31:07 +0000",
+   "tema": "Tributação",
    "analise": false
   }
  ]
