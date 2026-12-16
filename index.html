@@ -7468,7 +7468,7 @@ const FX_CONFIG = {
 /* Fichario: fotos de fundo por frente */
 (function () {
   var BASE = '/assets/fichario/' + encodeURIComponent('WhatsApp Image 2026-12-16 at ');
-  var PHOTOS = [null, '15.31.14', '15.32.16', '15.32.52', '15.33.28', '15.34.12', '15.34.51', '15.35.25'];
+  var PHOTOS = ['/assets/fichario/fichario-banco.jpg', '15.31.14', '15.32.16', '15.32.52', '15.33.28', '15.34.12', '15.34.51', '15.35.25'];
   document.querySelectorAll('[data-sp-fichario]').forEach(function (root) {
     var sheet = root.querySelector('.sp-fichario__sheet');
     var countEl = root.querySelector('[data-sp-count]');
@@ -7480,7 +7480,7 @@ const FX_CONFIG = {
       if (!p) return null;
       var d = document.createElement('div');
       d.className = 'sp-fichario__photo';
-      d.style.backgroundImage = 'url("' + BASE + encodeURIComponent(p) + '.jpeg")';
+      d.style.backgroundImage = 'url("' + (p.charAt(0) === '/' ? p : BASE + encodeURIComponent(p) + '.jpeg') + '")';
       wrap.appendChild(d);
       return d;
     });
