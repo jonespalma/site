@@ -4057,6 +4057,10 @@ a:not(.btn):hover {
 @media (max-width:1100px){.sp-perfis .sp-perfis__card{height:430px}.sp-perfis__sheet{height:250px}}
 @media (max-width:900px){.sp-perfis{grid-template-columns:minmax(0,1fr);max-width:480px;margin:0 auto}.sp-perfis .sp-perfis__card{height:380px}.sp-perfis__sheet{height:220px}}
 @media (prefers-reduced-motion:reduce){.sp-perfis__sheet,.sp-perfis .sp-perfis__card{transition:none}}
+/* Legado: resultados esfumacados (ficam no relatorio do diagnostico) */
+#legado .fx-lg-row-top strong,#legado .fx-lg-ms strong,#legado .fx-lg-ms span,#legado .fx-lg-alloc-val strong,#legado .fx-lg-ring strong,#legado .fx-lg-suc-kpi strong,#legado .fx-lg-prot-top .fx-lg-note b:not(:first-of-type),#legado .sp-oculto{display:inline-block;filter:blur(6px);-webkit-user-select:none;user-select:none}
+#legado .fx-lg-alloc-val span{display:none}
+
 
 </style>
 </head>
@@ -7408,6 +7412,35 @@ const FX_CONFIG = {
     show(0);
     if (!reduce) setInterval(function () { if (!paused && !document.hidden) show((active + 1) % cards.length); }, 2800);
   });
+})();
+</script>
+<script>
+/* Legado: esfumaca idades e valores dentro das linhas de apoio */
+(function () {
+  var root = document.getElementById('legado');
+  if (!root) return;
+  var RE = /\+?R\$\s?[\d.,]+(?:\s?(?:M|mil))?(?:\/mês)?|\d{2}(?=\s?anos)/g;
+  function wrap(el) {
+    if (el.querySelector('.sp-oculto')) return;
+    var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [], n;
+    while ((n = w.nextNode())) nodes.push(n);
+    nodes.forEach(function (t) {
+      var s = t.nodeValue; RE.lastIndex = 0;
+      if (!RE.test(s)) return;
+      RE.lastIndex = 0;
+      var f = document.createDocumentFragment(), last = 0, m;
+      while ((m = RE.exec(s))) {
+        f.appendChild(document.createTextNode(s.slice(last, m.index)));
+        var sp = document.createElement('span'); sp.className = 'sp-oculto'; sp.textContent = m[0];
+        f.appendChild(sp); last = m.index + m[0].length;
+      }
+      f.appendChild(document.createTextNode(s.slice(last)));
+      t.parentNode.replaceChild(f, t);
+    });
+  }
+  function run() { root.querySelectorAll('.fx-lg-row-sub').forEach(wrap); }
+  run();
+  new MutationObserver(run).observe(root, { childList: true, subtree: true });
 })();
 </script>
 </body>
