@@ -4001,6 +4001,9 @@ a:not(.btn):hover {
   transition:background .25s ease;
 }
 .sp-fichario__tab > span{position:relative; z-index:2}
+/* o efeito fx-btn do site cria uma camada propria no botao e esconde o texto da aba ativa */
+.sp-fichario .sp-fichario__tab{translate:none !important; scale:none !important; transform:none !important; overflow:visible}
+.sp-fichario .sp-fichario__tab[aria-selected="true"]{color:var(--sp-ink)}
 .sp-fichario__tab:hover{color:var(--sp-text)}
 .sp-fichario__tab:hover::before{background:var(--sp-tab-hover)}
 .sp-fichario__tab:focus-visible{outline:2px solid var(--sp-accent-2); outline-offset:-2px}
