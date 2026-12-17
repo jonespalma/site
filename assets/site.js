@@ -3406,18 +3406,36 @@ const FX_CONFIG = {
 
   /* 3. Topo some ao rolar para baixo e volta ao rolar para cima */
   (function () {
-    var lastY = window.scrollY || 0, hidden = false, navLock = 0, ticking = false;
-    function set(h) { if (h !== hidden) { hidden = h; root.classList.toggle('t-hdr-hide', h); } }
+    var lastY = window.scrollY || 0, hidden = false, navLock = 0, ticking = false, settle = 0;
+    var hdr = document.getElementById('hdr');
+    function measure() {
+      if (!hdr || hidden) return;
+      var nav = hdr.querySelector('.nav');
+      if (!nav) return;
+      var cut = Math.round(hdr.getBoundingClientRect().bottom - nav.getBoundingClientRect().top);
+      if (cut > 0 && cut < hdr.offsetHeight) root.style.setProperty('--t-navh', cut + 'px');
+    }
+    function set(h) {
+      if (h === hidden) return;
+      if (h) measure();
+      hidden = h; root.classList.toggle('t-hdr-hide', h);
+      settle = Date.now() + 320; /* espera a animacao antes de decidir de novo */
+    }
     document.addEventListener('click', function (e) {
       if (e.target.closest && e.target.closest('a[href^="#"]')) { navLock = Date.now() + 1600; set(false); }
     }, true);
     function upd() {
       ticking = false;
       var y = window.scrollY || 0, dy = y - lastY;
+      var maxY = document.documentElement.scrollHeight - window.innerHeight;
       if (!mob.matches || y < 140 || Date.now() < navLock) { set(false); lastY = y; return; }
-      if (dy > 8) set(true); else if (dy < -8) set(false);
-      if (Math.abs(dy) > 8) lastY = y;
+      /* quique do iPhone no topo/fim da pagina: ignora */
+      if (y < 0 || y > maxY - 2) { lastY = Math.min(Math.max(y, 0), maxY); return; }
+      if (Date.now() < settle) { lastY = y; return; }
+      if (dy > 12) set(true); else if (dy < -12) set(false);
+      if (Math.abs(dy) > 12) lastY = y;
     }
+    window.addEventListener('resize', function () { if (!hidden) measure(); });
     window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(upd); } }, { passive: true });
   })();
 
