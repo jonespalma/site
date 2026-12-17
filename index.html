@@ -4149,6 +4149,9 @@ html body .cta-night .btn[href*="wa.me"]:hover{background:var(--fx-gold-bright) 
   .mob-dots i.on{width:18px;background:#4ea8f0}
   #atuacao{padding-top:110px !important;padding-bottom:80px !important}
   #paraquem .pq-tip,#atuacao .pq-tip{display:none}
+  .sp-fichario .sp-fichario__sheet{-webkit-clip-path:inset(0 round 10px);clip-path:inset(0 round 10px)}
+  .sp-fichario{grid-template-columns:minmax(0,1fr) !important}
+  .sp-fichario .sp-fichario__sheet{min-width:0;max-width:100%}
 }
 @media (min-width:761px){.mob-dots{display:none}}
 
@@ -7645,60 +7648,75 @@ const FX_CONFIG = {
 })();
 </script>
 <script>
-/* Fichario: deslizar o dedo no quadro grande troca a frente (celular), acompanhando o dedo */
+/* Fichario no celular: o quadro e a foto ficam parados; so o icone e o titulo acompanham o dedo, e a proxima frente entra pelo outro lado */
 (function () {
   document.querySelectorAll('[data-sp-fichario]').forEach(function (root) {
     var sheet = root.querySelector('.sp-fichario__sheet');
     var countEl = root.querySelector('[data-sp-count]');
-    if (!sheet || !countEl) return;
+    var cur = root.querySelector('[data-sp-current]');
+    if (!sheet || !countEl || !cur) return;
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var x0 = 0, y0 = 0, dx = 0, t0 = 0, axis = null, active = false, busy = false, w = 1;
+    var x0 = 0, y0 = 0, dx = 0, t0 = 0, axis = null, active = false, w = 1, timers = [];
     function tabs() { return root.querySelectorAll('.sp-fichario__tab'); }
     function idx() { return parseInt(countEl.textContent, 10) - 1; }
+    function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
     function place(x, op, tr) {
-      sheet.style.transition = tr || 'none';
-      sheet.style.translate = x ? x + 'px 0' : '';
-      sheet.style.opacity = op == null || op >= 1 ? '' : String(op);
+      cur.style.transition = tr || 'none';
+      cur.style.translate = x ? x + 'px 0' : '';
+      cur.style.opacity = op == null || op >= 1 ? '' : String(op);
     }
+    function reset() {
+      timers.forEach(clearTimeout); timers = [];
+      cur.style.transition = ''; cur.style.translate = ''; cur.style.opacity = ''; cur.style.willChange = '';
+      sheet.style.translate = ''; sheet.style.opacity = ''; sheet.style.transition = ''; sheet.style.willChange = '';
+    }
+    reset();
     sheet.addEventListener('touchstart', function (e) {
-      if (e.touches.length !== 1 || busy) return;
+      if (e.touches.length !== 1) return;
+      reset();
       x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; dx = 0; axis = null; active = true;
       t0 = performance.now(); w = sheet.offsetWidth || 1;
-      sheet.style.willChange = 'translate, opacity';
-      var cur = tabs()[idx()];
-      if (cur) cur.dispatchEvent(new Event('mouseenter'));
+      cur.style.willChange = 'translate, opacity';
+      var c = tabs()[idx()];
+      if (c) c.dispatchEvent(new Event('mouseenter'));
     }, { passive: true });
     sheet.addEventListener('touchmove', function (e) {
       if (!active) return;
       var mx = e.touches[0].clientX - x0, my = e.touches[0].clientY - y0;
       if (!axis) { if (Math.abs(mx) < 6 && Math.abs(my) < 6) return; axis = Math.abs(mx) > Math.abs(my) ? 'x' : 'y'; }
-      if (axis !== 'x') { active = false; return; }
+      if (axis !== 'x') { active = false; reset(); return; }
       if (e.cancelable) e.preventDefault();
       dx = mx;
       if (reduce) return;
       var i = idx(), n = tabs().length;
       var edge = (dx > 0 && i === 0) || (dx < 0 && i === n - 1);
-      /* o quadro so cede um pouco com o dedo (efeito elastico), sem sair do lugar */
-      var lim = edge ? 14 : 28, x = lim * Math.tanh(dx / (lim * 3));
-      place(Math.round(x), 1);
+      var x = edge ? dx * 0.22 : Math.max(-w * 0.45, Math.min(w * 0.45, dx * 0.7));
+      place(Math.round(x), edge ? 1 : 1 - Math.min(0.7, Math.abs(x) / w * 1.6));
     }, { passive: false });
     function end() {
       if (!active) return;
       active = false;
-      if (axis !== 'x') { sheet.style.willChange = ''; return; }
+      if (axis !== 'x') { reset(); return; }
       var i = idx(), list = tabs(), n = list.length, go = i;
       var speed = Math.abs(dx) / Math.max(1, performance.now() - t0);
       var trig = Math.abs(dx) >= 40 || (Math.abs(dx) >= 16 && speed > 0.3);
       if (trig && dx < 0 && i < n - 1) go = i + 1;
       else if (trig && dx > 0 && i > 0) go = i - 1;
-      if (go === i) { place(0, 1, 'translate .32s cubic-bezier(.2,.8,.2,1), opacity .25s'); setTimeout(function () { sheet.style.willChange = ''; }, 340); return; }
-      /* troca a frente com a transicao do proprio fichario e o quadro volta ao lugar */
+      if (go === i) { place(0, 1, 'translate .3s cubic-bezier(.2,.8,.2,1), opacity .25s ease'); later(reset, 340); return; }
+      if (reduce) { list[go].click(); reset(); return; }
+      var dir = go > i ? -1 : 1;
+      place(dir * Math.round(w * 0.4), 0, 'translate .16s ease-in, opacity .16s ease-in');
       list[go].click();
-      place(0, 1, reduce ? 'none' : 'translate .38s cubic-bezier(.2,.8,.2,1)');
-      setTimeout(function () { sheet.style.transition = ''; sheet.style.willChange = ''; }, 400);
+      later(function () {
+        place(-dir * 40, 0, 'none');
+        void cur.offsetWidth;
+        place(0, 1, 'translate .45s cubic-bezier(.2,.8,.2,1), opacity .32s ease');
+      }, 175);
+      later(reset, 680);
     }
     sheet.addEventListener('touchend', end);
     sheet.addEventListener('touchcancel', end);
+    document.addEventListener('visibilitychange', function () { if (document.hidden) { active = false; reset(); } });
   });
 })();
 /* Celular: bolinhas de posicao nas fileiras de deslizar */
@@ -7720,30 +7738,64 @@ const FX_CONFIG = {
     upd();
   });
 })();
-/* Celular: as fileiras de cards passam sozinhas quando estao na tela; param ao toque e voltam depois */
+/* Celular: cada fileira passa sozinha, na ordem: o card chega, a folha COMIGO sobe, tempo de leitura, proximo card */
 (function () {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!('IntersectionObserver' in window)) return;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var mq = window.matchMedia('(max-width:760px)');
-  ['#paraquem .sp-perfis', '#atuacao .sp-perfis--at', '#leituras .nw-grid'].forEach(function (q, qi) {
+  ['#paraquem .sp-perfis', '#atuacao .sp-perfis--at', '#leituras .nw-grid'].forEach(function (q) {
     var row = document.querySelector(q);
-    if (!row || row.children.length < 2 || !('IntersectionObserver' in window)) return;
-    var vis = false, hold = 0;
-    function pause(ms) { hold = Date.now() + ms; }
-    ['touchstart', 'pointerdown', 'wheel'].forEach(function (ev) {
-      row.addEventListener(ev, function () { pause(7000); }, { passive: true });
-    });
+    if (!row || row.children.length < 2) return;
+    var cards = Array.prototype.slice.call(row.children);
+    var flip = !!row.querySelector('.sp-perfis__sheet');
+    var vis = false, touching = false, extra = 0, tReveal = null, tNext = null, tSettle = null;
+    function idx() {
+      var w = cards[0].offsetWidth + 12;
+      return Math.max(0, Math.min(cards.length - 1, Math.round(row.scrollLeft / (w || 1))));
+    }
+    function setOn(i) {
+      if (!flip) return;
+      cards.forEach(function (c, k) { c.classList.toggle('is-on', k === i); c.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
+    }
+    function clear() { clearTimeout(tReveal); clearTimeout(tNext); tNext = null; }
+    function plan() {
+      clear();
+      if (!mq.matches || !vis || touching) return;
+      var i = idx();
+      if (flip && !cards[i].classList.contains('is-on')) tReveal = setTimeout(function () { setOn(i); }, 600);
+      if (reduce) return;
+      var wait = (flip ? 4600 : 3800) + extra; extra = 0;
+      tNext = setTimeout(next, wait);
+    }
+    function next() {
+      tNext = null;
+      if (!mq.matches || !vis || touching) return;
+      if (document.hidden) { tNext = setTimeout(next, 1500); return; }
+      var to = idx() + 1 >= cards.length ? 0 : idx() + 1;
+      var left = cards[to].offsetLeft - cards[0].offsetLeft;
+      try { row.scrollTo({ left: left, behavior: 'smooth' }); } catch (e) { row.scrollLeft = left; }
+      tSettle = setTimeout(plan, 900);
+    }
+    if (flip && mq.matches) {
+      /* no celular esta sequencia comanda os cards: o rodizio proprio dos cards fica parado */
+      cards[0].dispatchEvent(new Event('mouseenter'));
+      setOn(-1);
+      ['mouseleave', 'focusout'].forEach(function (ev) {
+        document.addEventListener(ev, function (e) { if (e.target === row && mq.matches) e.stopImmediatePropagation(); }, true);
+      });
+    }
+    row.addEventListener('scroll', function () {
+      clearTimeout(tSettle);
+      tSettle = setTimeout(plan, 160);
+    }, { passive: true });
+    row.addEventListener('touchstart', function () { touching = true; clear(); }, { passive: true });
+    function release() { touching = false; extra = 2500; clearTimeout(tSettle); tSettle = setTimeout(plan, 260); }
+    row.addEventListener('touchend', release, { passive: true });
+    row.addEventListener('touchcancel', release, { passive: true });
     new IntersectionObserver(function (es) {
       var was = vis; vis = es[0].isIntersecting;
-      if (vis && !was) hold = Math.max(hold, Date.now() + 2200);
-    }, { threshold: 0.55 }).observe(row);
-    function step() {
-      if (!mq.matches || !vis || document.hidden || Date.now() < hold) return;
-      var w = row.children[0].offsetWidth + 12, max = row.scrollWidth - row.clientWidth;
-      if (max < 8 || w < 20) return;
-      var next = row.scrollLeft >= max - 6 ? 0 : Math.min(max, (Math.round(row.scrollLeft / w) + 1) * w);
-      try { row.scrollTo({ left: next, behavior: 'smooth' }); } catch (e) { row.scrollLeft = next; }
-    }
-    setTimeout(function () { setInterval(step, 4600); }, qi * 700);
+      if (vis && !was) plan(); else if (!vis) clear();
+    }, { threshold: 0.5 }).observe(row);
   });
 })();
 </script>
