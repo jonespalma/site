@@ -4158,6 +4158,9 @@ html body .cta-night .btn[href*="wa.me"]:hover{background:var(--fx-gold-bright) 
   html,body{overflow-x:clip}
 }
 @supports not (overflow:clip){@media (max-width:760px){html{overflow-x:hidden}}}
+/* Cards Hoje x Comigo: aviso de que da para voltar */
+.sp-perfis__sheet .sp-perfis__lbl{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sp-perfis__sheet .sp-perfis__lbl::after{content:"↺ voltar";opacity:.75;white-space:nowrap}
 @media (min-width:761px){.mob-dots{display:none}}
 
 
@@ -7767,7 +7770,8 @@ const FX_CONFIG = {
       clear();
       if (!mq.matches || !vis || touching) return;
       var i = idx();
-      if (flip && !cards[i].classList.contains('is-on')) tReveal = setTimeout(function () { setOn(i); }, 600);
+      cards.forEach(function (c, k) { if (k !== i) delete c.dataset.fechado; });
+      if (flip && !cards[i].classList.contains('is-on') && !cards[i].dataset.fechado) tReveal = setTimeout(function () { setOn(i); }, 600);
       if (reduce) return;
       var wait = (flip ? 4600 : 3800) + extra; extra = 0;
       tNext = setTimeout(next, wait);
@@ -7801,6 +7805,28 @@ const FX_CONFIG = {
       var was = vis; vis = es[0].isIntersecting;
       if (vis && !was) plan(); else if (!vis) clear();
     }, { threshold: 0.5 }).observe(row);
+  });
+})();
+/* Cards Hoje x Comigo: tocar no card aberto volta para o conteudo anterior (ida e volta) */
+(function () {
+  document.querySelectorAll('.sp-perfis').forEach(function (group) {
+    if (!group.querySelector('.sp-perfis__sheet')) return;
+    var cards = Array.prototype.slice.call(group.querySelectorAll('.sp-perfis__card'));
+    function cardOf(e) { var c = e.target.closest ? e.target.closest('.sp-perfis__card') : null; return c && group.contains(c) ? c : null; }
+    /* guarda o estado antes do toque, porque o toque tambem dispara o "passar o mouse" que abre o card */
+    group.addEventListener('pointerdown', function (e) { var c = cardOf(e); if (c) { c._downOn = c.classList.contains('is-on'); c._downAt = Date.now(); } }, true);
+    group.addEventListener('click', function (e) { var c = cardOf(e); if (c) c._clickOn = c.classList.contains('is-on'); }, true);
+    group.addEventListener('click', function (e) {
+      var c = cardOf(e); if (!c) return;
+      var wasOn = c._downAt && Date.now() - c._downAt < 1500 ? c._downOn : c._clickOn;
+      c._downAt = 0;
+      if (wasOn) {
+        c.classList.remove('is-on'); c.setAttribute('aria-pressed', 'false'); c.dataset.fechado = '1';
+      } else {
+        delete c.dataset.fechado;
+        cards.forEach(function (k) { var on = k === c; k.classList.toggle('is-on', on); k.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+      }
+    });
   });
 })();
 </script>
