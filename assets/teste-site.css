@@ -4161,6 +4161,7 @@ section.quote:not(.t-near) .bg{background-image:none !important}
    ===================================================================== */
 
 /* 8. Texto legal recolhido (computador: aberto pelo script) */
+.t-swipe{display:none}
 .t-legal{margin:0}
 .t-legal>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;font-size:13px;font-weight:500;color:#cfd8de;letter-spacing:.01em}
 .t-legal>summary::-webkit-details-marker{display:none}
