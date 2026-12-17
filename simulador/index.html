@@ -439,12 +439,6 @@ function previa(){
 }
 
 /* ============ relatório (após contato) ============ */
-function resumoTexto(){
-  const linhas=[`Score de eficiência: ${A.score}/100`];
-  if(A.trib) linhas.push(`Renda: ${A.trib.head}`);
-  if(A.suc) linhas.push(`Sucessão: ${A.suc.head}`);
-  return linhas.join("\n");
-}
 function relatorio(){
   const nome=$("nome").value.trim().split(" ")[0];
   let h=`<h2>${esc(nome)}, aqui está o seu relatório</h2><p class="sub">Valores aproximados, em ordem de grandeza.</p>${scoreBlock(A.score,"Eficiência patrimonial")}`;
@@ -456,7 +450,7 @@ function relatorio(){
     h+=`<div class="pillar"><span class="tag ${st(s.score)[1]}">${st(s.score)[0]}</span><h3>Custo de sucessão</h3><p style="color:var(--tx);font-size:16px">${s.head}</p>
     <div class="kv"><div><small>Sem organização sucessória</small><b>${faixa(s.lo,s.hi).replace("entre ","")}</b></div><div><small>Com organização sucessória</small><b>~${mil(nice(s.plan))}</b></div><div><small>Economia possível</small><b>${faixa(s.lo-s.plan,s.hi-s.plan).replace("entre ","")}</b></div></div>
     <p class="prem">ITCMD de referência de ${pct(s.it)} (${esc(s.uf)}), honorários entre 5% e 10% e custas de cerca de 2%${s.mea?", com 50% do patrimônio como meação":""}. Previdência privada fica fora do inventário. Além do custo, um inventário pode levar anos, com os bens bloqueados.</p></div>`; }
-  const msg=`Olá, João Victor! Sou ${$("nome").value.trim()} e fiz o diagnóstico gratuito no seu site. Quero agendar o diagnóstico no Legado.\n\n${resumoTexto()}`;
+  const msg=`Olá, João Victor! Sou ${$("nome").value.trim()} e fiz o diagnóstico gratuito no seu site. Quero agendar o diagnóstico no Legado.`;
   h+=`<div class="cta" style="display:block"><p class="eyebrow" style="color:var(--amber)">Próximo passo</p><h3>Isto é só o começo da conversa.</h3>
   <p style="margin-bottom:18px">Na reunião de diagnóstico, montamos no Legado, a plataforma exclusiva da Evyan, o que um diagnóstico rápido não alcança:</p>
   <ul style="margin:0 0 24px;padding-left:18px;color:var(--mut);line-height:1.9;font-size:14.5px"><li>A sua meta de independência financeira, ano a ano</li><li>Proteção da família: seguros, reserva e lacunas</li><li>A carteira comparada ao alvo do seu perfil</li><li>A estrutura sucessória detalhada para o seu caso</li></ul>
