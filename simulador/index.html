@@ -113,6 +113,7 @@ h1{font-family:var(--serif);font-weight:500;letter-spacing:-.02em;font-size:clam
 .steps li{font-family:var(--mono);font-size:11px;letter-spacing:.1em;border-radius:10px;border-color:var(--line);color:var(--dim);background:rgba(15,33,49,.4)}
 .steps li.done{color:var(--mut);border-color:#2b4a66}
 .steps li.on{background:var(--teal);border-color:var(--teal);color:#041524;font-weight:500}
+.steps li.go{cursor:pointer;transition:border-color .2s,color .2s}.steps li.go:hover{border-color:var(--teal);color:var(--tx)}.steps li.go:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:40px}
 .panel h2{font-family:var(--serif);font-weight:500;font-size:30px;letter-spacing:-.01em}
 .panel .sub{color:var(--mut)}
@@ -371,7 +372,7 @@ function anaSuc(){
 
 /* ============ fluxo ============ */
 const LABEL = {perfil:"Perfil",trib:"Renda",suc:"Patrimônio",previa:"Prévia",contato:"Relatório",relatorio:"Resultado"};
-let flow=["perfil","trib","suc","previa","contato","relatorio"], cur=0, A={};
+let flow=["perfil","trib","suc","previa","contato","relatorio"], cur=0, A={}, maxR=0;
 const mods = () => [...document.querySelectorAll("#mods input:checked")].map(i=>i.value);
 function buildFlow(){ flow=["perfil",...["trib","suc"].filter(m=>mods().includes(m)),"previa","contato","relatorio"]; }
 const st = s => s>=75 ? ["Em bom nível","t-ok"] : s>=50 ? ["Ponto de atenção","t-at"] : ["Ponto crítico","t-cr"];
@@ -380,7 +381,7 @@ function render(){
   const s=flow[cur];
   document.querySelectorAll(".step").forEach(el=>el.classList.toggle("hide", el.dataset.step!==s));
   const vis = flow.filter(k=>k!=="relatorio");
-  $("steps").innerHTML = vis.map((k,i)=>`<li class="${i<cur?'done':i===cur?'on':''}">${LABEL[k]}</li>`).join("");
+  $("steps").innerHTML = vis.map((k,i)=>{ const go = i!==cur && i<=maxR; return `<li class="${i<cur?'done':i===cur?'on':''}${go?' go':''}"${go?` role="button" tabindex="0" data-i="${i}" aria-label="Ir para ${LABEL[k]}"`:(i===cur?' aria-current="step"':'')}>${LABEL[k]}</li>`; }).join("");
   $("steps").classList.toggle("hide", s==="relatorio");
   $("prev").style.visibility = cur===0 ? "hidden" : "visible";
   const n = $("next");
@@ -414,14 +415,26 @@ $("form").addEventListener("submit", e=>{
   e.preventDefault();
   const s=flow[cur], el=document.querySelector(`.step[data-step="${s}"]`);
   if(s!=="previa" && !validate(el)){ const b=el.querySelector(".bad input,.bad select"); if(b) b.focus(); return; }
-  if(s==="perfil") buildFlow();
-  cur++;
+  if(s==="perfil"){ const f0=flow.join(); buildFlow(); if(flow.join()!==f0) maxR=0; }
+  cur++; maxR=Math.max(maxR,cur);
   prefill(flow[cur]);
   if(flow[cur]==="previa") previa();
   if(flow[cur]==="relatorio"){ enviarLead(); relatorio(); }
   render();
 });
 $("prev").addEventListener("click",()=>{ if(cur>0){ cur--; render(); } });
+/* etapas do topo: volta livre; avanca so ate onde ja foi, validando cada etapa; nunca chega ao relatorio (envio) */
+function irPara(i){
+  const lim=flow.indexOf("contato"); if(isNaN(i)||i===cur||i<0||i>Math.min(maxR,lim)) return;
+  if(i<cur){ cur=i; render(); return; }
+  while(cur<i){ const s=flow[cur], el=document.querySelector(`.step[data-step="${s}"]`);
+    if(s!=="previa" && !validate(el)){ render(); const b=el.querySelector(".bad input,.bad select"); if(b) b.focus(); return; }
+    if(s==="perfil"){ const f0=flow.join(); buildFlow(); if(flow.join()!==f0){ maxR=cur; i=Math.min(i,cur+1); } }
+    cur++; prefill(flow[cur]); if(flow[cur]==="previa") previa(); }
+  render();
+}
+$("steps").addEventListener("click",e=>{ const li=e.target.closest("li[data-i]"); if(li) irPara(+li.dataset.i); });
+$("steps").addEventListener("keydown",e=>{ if(e.key!=="Enter"&&e.key!==" ") return; const li=e.target.closest("li[data-i]"); if(li){ e.preventDefault(); irPara(+li.dataset.i); } });
 document.querySelectorAll('input[data-type="money"]').forEach(i=>i.addEventListener("blur",()=>{ const n=num(i.id); if(!isNaN(n)) i.value=fmt(n); }));
 document.querySelectorAll("input,select").forEach(i=>i.addEventListener("input",()=>{ const f=i.closest(".f"); if(f) f.classList.remove("bad"); }));
 $("uf").innerHTML='<option value="">Selecione</option>'+UFS.map(u=>`<option>${u}</option>`).join("");
