@@ -4170,6 +4170,10 @@ html body .ctl .cv:focus{border-color:#4ea8f0 !important;background-color:#0c182
 /* Atuacao: "Na pratica" em negrito; no celular, texto maior no mesmo tamanho de card */
 .sp-perfis__sheet .sp-perfis__lbl{font-weight:700 !important}
 @media (max-width:760px){#atuacao .sp-perfis--at .sp-perfis__sheet{padding:16px 20px !important}#atuacao .sp-perfis--at .sp-perfis__comigo{font-size:clamp(15px,4.2vw,16px) !important;line-height:1.45 !important}}
+/* Para quem: mesma velocidade de animacao dos cards da Atuacao (folha um pouco mais alta, entao um pouco mais lenta) e o texto de baixo esmaece ao subir */
+#paraquem .sp-perfis__sheet{transition:transform .68s cubic-bezier(.65,0,.25,1)}
+#paraquem .sp-perfis__hoje{transition:opacity .35s}
+#paraquem .sp-perfis__card.is-on .sp-perfis__hoje{opacity:0}
 /* Rodape: selos de premiacao ao lado do Safra Invest */
 .lockup .lk-selos{display:flex;align-items:center;gap:clamp(10px,2vw,18px)}
 .lockup .lk-selo{display:block;width:clamp(54px,9vw,92px);height:auto;filter:drop-shadow(0 6px 16px rgba(0,0,0,.45))}
