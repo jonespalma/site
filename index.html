@@ -4191,8 +4191,9 @@ html.pt-entering.pt-reveal .jv-pt-center{animation-duration:180ms}
 html.pt-entering.pt-reveal .jv-pt-line{animation-duration:220ms;animation-delay:0ms}
 html.pt-entering.pt-reveal .jv-pt-top,html.pt-entering.pt-reveal .jv-pt-bot{animation-duration:620ms;animation-delay:110ms}
 html.pt-entering.pt-reveal #topo{animation-duration:620ms;animation-delay:130ms}
-/* Quem ja viu a abertura nesta visita: quase instantanea */
-html.pt-fast .jv-pt-center,html.pt-fast .jv-pt-line{display:none}
+/* Quem ja viu a abertura nesta visita: rapida, mas a logo ainda aparece */
+html.pt-fast.pt-entering.pt-intro-play:not(.pt-reveal) .jv-pt-center{animation-duration:160ms;animation-delay:0ms}
+html.pt-fast.pt-entering.pt-intro-play:not(.pt-reveal) .jv-pt-line{animation-duration:200ms}
 html.pt-fast.pt-entering.pt-reveal .jv-pt-top,html.pt-fast.pt-entering.pt-reveal .jv-pt-bot{animation-duration:380ms;animation-delay:0ms}
 html.pt-fast.pt-entering.pt-reveal #topo{animation-duration:380ms;animation-delay:0ms}
 </style>
@@ -4203,7 +4204,7 @@ html.pt-fast.pt-entering.pt-reveal #topo{animation-duration:380ms;animation-dela
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var seen = false;
   try { seen = sessionStorage.getItem('jv-pt-seen') === '1'; sessionStorage.setItem('jv-pt-seen', '1'); } catch (e) {}
-  var HOLD = seen ? 60 : (reduce ? 500 : 700); /* logo 0,7s na tela; quase instantanea quando a pessoa volta ao site */
+  var HOLD = seen ? 520 : (reduce ? 600 : 1000); /* logo inteira 0,7s na tela (depois de aparecer); mais rapida quando a pessoa volta ao site */
   var mounted = false, revealed = false, t1 = 0, t2 = 0;
   root.classList.add('pt-owns-opening', 'pt-entering', 'pt-intro');
   if (seen) root.classList.add('pt-fast');
@@ -4234,7 +4235,7 @@ html.pt-fast.pt-entering.pt-reveal #topo{animation-duration:380ms;animation-dela
         t1 = setTimeout(function () {
           root.classList.remove('pt-intro-play');
           root.classList.add('pt-reveal');
-          t2 = setTimeout(cleanup, seen ? 480 : 860);
+          t2 = setTimeout(cleanup, seen ? 520 : 860);
         }, HOLD);
       });
     });
