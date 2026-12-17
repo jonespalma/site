@@ -4206,7 +4206,6 @@ section.quote:not(.t-near) .bg{background-image:none !important}
   @keyframes tNudge{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
 
   /* 6. Legado: mais compacto e mais facil de usar com o dedo */
-  #legado figure>div>div:first-child{display:none !important}            /* barra falsa do navegador */
   #legado .lg-panel h4{margin-bottom:2px}
   #legado .ctl{padding:4px 0 !important}
   #legado .ctl input[type="range"]{height:8px !important;margin:14px 0 10px !important;touch-action:pan-y}
@@ -4225,8 +4224,7 @@ section.quote:not(.t-near) .bg{background-image:none !important}
   #legado .t-diag-moved .sp-diag__btn{background:transparent !important;color:#e0a952 !important;border:1px solid rgba(224,169,82,.6) !important;box-shadow:none !important;min-height:44px}
 
   #legado .wrap>div:first-child{margin-bottom:28px !important}
-  #legado .lg-top .lg-logo,#legado .lg-top .lg-cli{display:none !important}
-  #legado .lg-top{padding-top:8px !important;padding-bottom:8px !important;min-height:0 !important}
+  #legado .lg-top{padding-top:12px !important;padding-bottom:12px !important;min-height:0 !important}
   #legado .kp{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:6px !important}
   #legado .kp>div{padding:10px 8px !important;min-width:0}
   #legado .kp strong{font-size:15px !important;white-space:nowrap}

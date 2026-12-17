@@ -198,6 +198,7 @@ setTimeout(kick,400);setTimeout(kick,1500);
 var M=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
 function e(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 fetch('noticias.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(d){
+ if(d&&d.itens)d.itens=d.itens.filter(function(i){return /^https:\/\/oespecialista\.safra\.com\.br\//.test(String(i.link||''))});
  if(!d||!d.itens||d.itens.length<3)return; // mantém os cards estáticos
  g.innerHTML=d.itens.map(function(i){var t=new Date(i.data),dd=('0'+t.getDate()).slice(-2)+' '+M[t.getMonth()]+' '+t.getFullYear();
   var tag=i.tema?'<span class="nw-tag hot"><i></i>Em alta · '+e(i.tema)+'</span>':'<span class="nw-tag">Destaque Safra</span>';
