@@ -3364,7 +3364,19 @@ const FX_CONFIG = {
     function start(v) {
       if (!v || v.getAttribute('src')) return;
       v.setAttribute('src', v.getAttribute('data-src'));
-      try { v.load(); var p = v.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+      try { v.load(); if (!v._tOff) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } } catch (e) {}
+    }
+    /* video fora da tela fica pausado (no celular, decodificar video escondido trava a rolagem) */
+    if ('IntersectionObserver' in window) {
+      var vio = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          var v = e.target;
+          v._tOff = !e.isIntersecting;
+          if (v._tOff) { if (!v.paused) { v._tWas = true; v.pause(); } }
+          else if (v._tWas && v.getAttribute('src')) { v._tWas = false; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+        });
+      }, { threshold: 0 });
+      [].forEach.call(document.querySelectorAll('video[autoplay], video.hero-bgv, video.bgv'), function (v) { vio.observe(v); });
     }
     var hero = document.querySelector('video.hero-bgv[data-src]');
     if (hero) {

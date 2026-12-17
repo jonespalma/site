@@ -4243,4 +4243,16 @@ section.quote:not(.t-near) .bg{background-image:none !important}
 
   /* 8. Rodape: mais curto */
   footer .t-legal-wrap{padding-top:14px !important;padding-bottom:14px !important}
+
+  /* Rolagem lisa no celular: sem desfoque ao vivo, sem parallax e sem animacoes que repintam sem parar */
+  .ambient span{animation:none !important;will-change:auto !important}
+  #hdr,#hdr.scrolled,.card.glass,.sp-perfis__card,.hvid .live,.hphoto .live,.at-tag{-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+  #hdr.scrolled{background:rgba(7,16,23,.96) !important}
+  .fx-parallax{translate:none !important;will-change:auto !important}
+  #qbg{transform:none !important;will-change:auto !important}
+  .fx-media-frame{will-change:auto !important}
+  #topo:before,#cenario:before{transform:none !important}
+  #perguntas:before{transform:scaleX(-1) !important}
+  .hvid .live i,.hphoto .live i,.at-tag i,.nw-live i,.nw-tag.hot i{animation-iteration-count:3 !important}
+  .t-swipe b{animation-iteration-count:4}
 }
