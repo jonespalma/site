@@ -1923,7 +1923,9 @@ const FX_CONFIG = {
       const x = activeBtn.offsetLeft;
       const w = activeBtn.offsetWidth;
       if (w > 0) {
-        tabInd.style.translate = x.toFixed(1) + 'px 0';
+        const y = activeBtn.offsetTop - tabBtns[0].offsetTop;
+        tabInd.style.translate = x.toFixed(1) + 'px ' + y + 'px';
+        tabInd.style.height = activeBtn.offsetHeight + 'px';
         tabInd.style.width = w.toFixed(1) + 'px';
       }
     }
@@ -2877,25 +2879,43 @@ const FX_CONFIG = {
      16. INICIALIZAÇÃO SEGURA
      ======================================================================== */
   function boot() {
-    buildAccessibilityUI();
     const refs = scanDOM();
-    initBrandMicroCraft(refs.header);
-    if (root.classList.contains('fx-no-sim')) initSimulatorHidden();
-    initNav(refs.nav);
-    initLegadoWorkspace();
-    initPiecesConstellation();
-    initPollPhoneCrossReaction();
-    initScrollReveals();
-    initWordReveal();
-    initParallaxObserver();
-    initCards();
-    initButtons();
-    initFormsAndNumbers();
-    initAccordions();
-    initDialogs();
-    initTabsAndTooltips();
-    initOpening(refs);
+    const T = window.__fxT = [];
+    const steps = [
+      ['brand', () => initBrandMicroCraft(refs.header)],
+      ['nav', () => initNav(refs.nav)],
+      ['opening', () => initOpening(refs)],
+      ['reveals', () => initScrollReveals()],
+      ['words', () => initWordReveal()],
+      ['a11y', () => buildAccessibilityUI()],
+      ['sim', () => { if (root.classList.contains('fx-no-sim')) initSimulatorHidden(); }],
+      ['legado', () => initLegadoWorkspace()],
+      ['pieces', () => initPiecesConstellation()],
+      ['poll', () => initPollPhoneCrossReaction()],
+      ['parallax', () => initParallaxObserver()],
+      ['cards', () => initCards()],
+      ['buttons', () => initButtons()],
+      ['forms', () => initFormsAndNumbers()],
+      ['accordions', () => initAccordions()],
+      ['dialogs', () => initDialogs()],
+      ['tabs', () => initTabsAndTooltips()]
+    ];
+    let i = 0;
+    const yieldNext = (fn) => (window.scheduler && scheduler.postTask) ? scheduler.postTask(fn, { priority: 'user-visible' }) : setTimeout(fn, 0);
+    (function run() {
+      const t0 = performance.now();
+      /* faz pedacos de ate ~12ms e devolve a vez */
+      while (i < steps.length && performance.now() - t0 < 12) {
+        const st = steps[i++]; const a = performance.now();
+        try { st[1](); } catch (err) { root.classList.add('fx-failsafe'); if (console && console.warn) console.warn('[FX] ' + st[0], err); }
+        T.push([st[0], Math.round(performance.now() - a)]);
+      }
+      if (i < steps.length) { yieldNext(run); return; }
+      finishBoot();
+    })();
+  }
 
+  function finishBoot() {
     window.addEventListener('scroll', scheduleScrollUpdate, { passive: true });
     window.addEventListener('hashchange', scheduleScrollUpdate, { passive: true });
     window.addEventListener('resize', () => {
@@ -3450,7 +3470,13 @@ const FX_CONFIG = {
       clearTimeout(t);
       box.classList.add('t-away');
       if (!past) return;
-      t = setTimeout(function () { if ((window.scrollY || 0) > window.innerHeight * 0.85) box.classList.remove('t-away'); }, 650);
+      t = setTimeout(function () {
+        if ((window.scrollY || 0) <= window.innerHeight * 0.85) return;
+        /* na area de Contato e no rodape os mesmos botoes ja estao na tela: o chat fica escondido */
+        var c = document.getElementById('contato');
+        if (c && c.getBoundingClientRect().top < window.innerHeight) return;
+        box.classList.remove('t-away');
+      }, 1200);
     }
     if (mob.matches) box.classList.add('t-away');
     window.addEventListener('scroll', upd, { passive: true });
