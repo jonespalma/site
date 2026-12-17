@@ -3417,10 +3417,10 @@ const FX_CONFIG = {
     function upd() {
       if (!mob.matches) { box.classList.remove('t-away'); return; }
       var past = (window.scrollY || 0) > window.innerHeight * 0.85;
-      if (!past) { box.classList.add('t-away'); return; }
-      box.classList.add('t-away');
       clearTimeout(t);
-      t = setTimeout(function () { box.classList.remove('t-away'); }, 650);
+      box.classList.add('t-away');
+      if (!past) return;
+      t = setTimeout(function () { if ((window.scrollY || 0) > window.innerHeight * 0.85) box.classList.remove('t-away'); }, 650);
     }
     if (mob.matches) box.classList.add('t-away');
     window.addEventListener('scroll', upd, { passive: true });
@@ -3451,12 +3451,12 @@ const FX_CONFIG = {
       ctls.slice(2).forEach(function (c) { c.classList.add('t-extra'); });
       var b = document.createElement('button');
       b.type = 'button'; b.className = 't-more';
-      b.innerHTML = '<span>Mais ajustes: aporte, meta e renda</span><i aria-hidden="true">▾</i>';
+      b.innerHTML = '<span>Mais 3 ajustes</span><i aria-hidden="true">▾</i>';
       b.setAttribute('aria-expanded', 'false');
       b.addEventListener('click', function () {
         var on = panel.classList.toggle('t-all');
         b.setAttribute('aria-expanded', on ? 'true' : 'false');
-        b.firstChild.textContent = on ? 'Menos ajustes' : 'Mais ajustes: aporte, meta e renda';
+        b.firstChild.textContent = on ? 'Menos ajustes' : 'Mais 3 ajustes';
       });
       ctls[1].parentNode.insertBefore(b, ctls[2]);
     }

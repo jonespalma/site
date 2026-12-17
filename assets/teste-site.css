@@ -4217,6 +4217,16 @@ section.quote:not(.t-near) .bg{background-image:none !important}
   #legado .t-diag-moved .sp-diag__title{font-size:16px !important}
   #legado .t-diag-moved .sp-diag__btn{background:transparent !important;color:#e0a952 !important;border:1px solid rgba(224,169,82,.6) !important;box-shadow:none !important;min-height:44px}
 
+  #legado .wrap>div:first-child{margin-bottom:28px !important}
+  #legado .lg-top .lg-logo,#legado .lg-top .lg-cli{display:none !important}
+  #legado .lg-top{padding-top:8px !important;padding-bottom:8px !important;min-height:0 !important}
+  #legado .kp{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:6px !important}
+  #legado .kp>div{padding:10px 8px !important;min-width:0}
+  #legado .kp strong{font-size:15px !important;white-space:nowrap}
+  #legado .kp small{font-size:12px !important;line-height:1.25;display:block;min-height:30px}
+  #legado .t-diag-moved .sp-diag__note{display:none}
+  #legado .t-diag-moved{padding:14px 16px !important}
+
   /* 7. Etiquetas com no minimo 12px e mais claras */
   .eyebrow,p.eyebrow,.fx-eyebrow,.sp-diag__eyebrow{font-size:12px !important}
   #contato .eyebrow{color:#9fb4c4 !important}
