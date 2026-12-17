@@ -6430,7 +6430,7 @@ const FX_CONFIG = {
     ];
 
     let activeTab = 'geral';
-    let riskMode = 'auto'; // 'auto' | 'conservador' | 'moderado' | 'estrategico'
+    let riskMode = 'moderado'; // 'ultraconservador' | 'conservador' | 'moderado' | 'dinamico'
     let hoveredAlloc = -1;
     let itcmdRate = 0.04; // 0.04 (SP atual) | 0.08 (teto progressivo)
 
@@ -6499,20 +6499,19 @@ const FX_CONFIG = {
     }
 
     function getAllocation(st) {
-      const mode = riskMode === 'auto'
-        ? (st.horizon <= 7 ? 'conservador' : (st.horizon <= 16 ? 'moderado' : 'estrategico'))
-        : riskMode;
+      const mode = riskMode;
       const highPat = st.p >= 1500000;
       const presets = {
+        ultraconservador: highPat ? [58, 34, 2, 6] : [62, 34, 2, 2],
         conservador: highPat ? [38, 36, 10, 16] : [44, 36, 10, 10],
         moderado: highPat ? [20, 34, 24, 22] : [25, 35, 24, 16],
-        estrategico: highPat ? [14, 26, 32, 28] : [18, 28, 32, 22]
+        dinamico: highPat ? [10, 22, 38, 30] : [12, 24, 40, 24]
       };
       const w = presets[mode] || presets.moderado;
       return {
         mode,
         items: [
-          { name: 'Liquidez & Reserva (Pós-fixado)', role: 'Colchão imediato para evitar resgates fora de hora', pct: w[0], color: '#5fa4c4' },
+          { name: 'Liquidez & Reserva (Pós-fixado)', role: 'Colchão imediato para evitar resgates fora de hora', pct: w[0], color: '#7fc8a9' },
           { name: 'Inflação & Longo Prazo (IPCA+)', role: 'Proteção do poder de compra até a independência', pct: w[1], color: '#3b93d6' },
           { name: 'Multimercado & Renda Variável', role: 'Motor de crescimento real no horizonte de longo prazo', pct: w[2], color: '#8f9eb3' },
           { name: 'Internacional / Offshore (USD)', role: 'Diversificação cambial, tributária e sucessória em dólar', pct: w[3], color: '#e0a952' }
@@ -6640,9 +6639,9 @@ const FX_CONFIG = {
 
       if (activeTab === 'carteira') {
         const alloc = getAllocation(st);
-        const modeLabels = { conservador: 'Conservador', moderado: 'Moderado', estrategico: 'Estratégico' };
-        const segBtns = ['auto', 'conservador', 'moderado', 'estrategico'].map((k) => {
-          const lbl = k === 'auto' ? 'Auto (' + st.horizon + 'a)' : modeLabels[k];
+        const modeLabels = { ultraconservador: 'Ultraconservador', conservador: 'Conservador', moderado: 'Moderado', dinamico: 'Dinâmico' };
+        const segBtns = ['ultraconservador', 'conservador', 'moderado', 'dinamico'].map((k) => {
+          const lbl = modeLabels[k];
           return '<button type="button" class="fx-lg-seg-btn" data-fx-risk="' + k + '" aria-pressed="' + (riskMode === k ? 'true' : 'false') + '">' + lbl + '</button>';
         }).join('');
 
@@ -6670,7 +6669,7 @@ const FX_CONFIG = {
             '</div>' +
             '<div class="fx-lg-segbar" aria-hidden="true">' + slices + '</div>' +
             '<div class="fx-lg-alloc-list">' + rows + '</div>' +
-            '<p class="fx-lg-note" style="margin-top:12px">Exemplo educativo baseado no horizonte até a meta. Qualquer recomendação real exige análise de perfil de investidor (suitability).</p>' +
+            '<p class="fx-lg-note" style="margin-top:12px">Exemplo educativo conforme o perfil escolhido. Qualquer recomendação real exige análise de perfil de investidor (suitability).</p>' +
           '</div>';
 
         const applyAllocHighlight = () => {
