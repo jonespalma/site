@@ -4171,15 +4171,29 @@ html.pt-entering.pt-reveal #topo{animation:jv-pt-content-in 900ms cubic-bezier(.
 @keyframes jv-pt-open-bot{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,104%,0)}}
 @keyframes jv-pt-content-in{from{opacity:.35;transform:translate3d(0,14px,0)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.jv-pt-line{display:none}.jv-pt-center{opacity:1}html.pt-entering.pt-reveal .jv-pt{animation:jv-pt-center-out 400ms ease-out 60ms forwards}html.pt-entering.pt-reveal .jv-pt *,html.pt-entering.pt-reveal #topo{animation:none !important}}
+/* Abertura mais curta: logo 0,7s e cortinas mais rapidas */
+html.pt-entering.pt-intro-play:not(.pt-reveal) .jv-pt-line{animation-duration:340ms}
+html.pt-entering.pt-intro-play:not(.pt-reveal) .jv-pt-center{animation-duration:300ms;animation-delay:60ms}
+html.pt-entering.pt-reveal .jv-pt-center{animation-duration:180ms}
+html.pt-entering.pt-reveal .jv-pt-line{animation-duration:220ms;animation-delay:0ms}
+html.pt-entering.pt-reveal .jv-pt-top,html.pt-entering.pt-reveal .jv-pt-bot{animation-duration:620ms;animation-delay:110ms}
+html.pt-entering.pt-reveal #topo{animation-duration:620ms;animation-delay:130ms}
+/* Quem ja viu a abertura nesta visita: quase instantanea */
+html.pt-fast .jv-pt-center,html.pt-fast .jv-pt-line{display:none}
+html.pt-fast.pt-entering.pt-reveal .jv-pt-top,html.pt-fast.pt-entering.pt-reveal .jv-pt-bot{animation-duration:380ms;animation-delay:0ms}
+html.pt-fast.pt-entering.pt-reveal #topo{animation-duration:380ms;animation-delay:0ms}
 </style>
 <script>
 /* Abertura: cortina com o monograma JV */
 (function () {
   var root = document.documentElement;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var HOLD = reduce ? 600 : 1960; /* logo parado na tela (1s a mais que a versao original) */
+  var seen = false;
+  try { seen = sessionStorage.getItem('jv-pt-seen') === '1'; sessionStorage.setItem('jv-pt-seen', '1'); } catch (e) {}
+  var HOLD = seen ? 60 : (reduce ? 500 : 700); /* logo 0,7s na tela; quase instantanea quando a pessoa volta ao site */
   var mounted = false, revealed = false, t1 = 0, t2 = 0;
   root.classList.add('pt-owns-opening', 'pt-entering', 'pt-intro');
+  if (seen) root.classList.add('pt-fast');
   try { var pre = new Image(); pre.src = '/assets/jv-logo.png'; } catch (e) {}
   function cleanup() {
     clearTimeout(t1); clearTimeout(t2);
@@ -4207,7 +4221,7 @@ html.pt-entering.pt-reveal #topo{animation:jv-pt-content-in 900ms cubic-bezier(.
         t1 = setTimeout(function () {
           root.classList.remove('pt-intro-play');
           root.classList.add('pt-reveal');
-          t2 = setTimeout(cleanup, 1350);
+          t2 = setTimeout(cleanup, seen ? 480 : 860);
         }, HOLD);
       });
     });
@@ -4298,32 +4312,6 @@ html.pt-entering.pt-reveal #topo{animation:jv-pt-content-in 900ms cubic-bezier(.
 <p class="lead" style="margin-top:28px">Seja qual for a resposta, o caminho começa igual: uma fotografia completa e alguém acompanhando de perto. Veja um pouco de como é esse acompanhamento no dia a dia.</p>
 </div>
 <div><div class="phone" id="phone" aria-label="Celular recebendo notificações financeiras"><div class="screen"><div class="clock" id="clk">09:41</div><div class="date">quinta-feira, 10 de dezembro</div><div class="ntfs" id="ntfs"></div></div></div></div>
-</div>
-</section>
-
-<section id="cenario" class="sec" data-alt="1">
-<div class="wrap">
-<div class="ctx">
-<div>
-<p class="eyebrow">O cenário mudou</p>
-<h2 class="h2">Mais imposto sobre o que você ganha. E sobre o que você deixa.</h2>
-<p class="lead">A regra agora é clara: quem ganha mais, paga mais. As mudanças de 2026 aumentaram o imposto sobre as rendas mais altas — e o imposto sobre herança caminha no mesmo sentido. Sem reorganizar a estrutura, a conta fica maior em vida e na sucessão.</p>
-</div>
-<div class="ask" id="ask">
-<p class="q" id="askq" data-t="Na sua ausência, a sua família teria recursos — e orientação — para cuidar do patrimônio que você construiu?"></p>
-<ul>
-<li><i>!</i>Inventário, impostos e custos chegam ao mesmo tempo, no momento mais difícil.</li>
-<li><i>!</i>Sem liquidez, herdeiros podem precisar vender bens às pressas para pagar a conta.</li>
-<li><i>!</i>Sem orientação, decisões importantes ficam para quem nunca participou delas.</li>
-</ul>
-</div>
-</div>
-<p class="ctx-sub">Os números que mudaram</p>
-<div class="sp-perfis sp-perfis--ce" style="margin-top:28px">
-<div class="sp-perfis__card"><span class="sp-perfis__head"><span class="sp-perfis__top"><span class="sp-perfis__num"><span class="cnt" data-to="10">0</span>%</span><span class="sp-perfis__lbl" aria-hidden="true">01</span></span><span class="sp-perfis__title">Retenção sobre dividendos</span></span><span class="sp-perfis__hoje"><span class="sp-perfis__lbl">O QUE MUDOU</span><span class="sp-perfis__hoje-txt">Lucros acima de R$ 50 mil por mês, pagos por uma mesma empresa à mesma pessoa, passaram a ter imposto retido na fonte.</span><cite class="sp-perfis__cite">Lei nº 15.270/2025</cite></span></div>
-<div class="sp-perfis__card"><span class="sp-perfis__head"><span class="sp-perfis__top"><span class="sp-perfis__num"><small>R$</small> <span class="cnt" data-to="600">0</span><small> mil</small></span><span class="sp-perfis__lbl" aria-hidden="true">02</span></span><span class="sp-perfis__title">Imposto mínimo anual</span></span><span class="sp-perfis__hoje"><span class="sp-perfis__lbl">O QUE MUDOU</span><span class="sp-perfis__hoje-txt">Acima dessa renda por ano, passa a valer uma tributação mínima que considera inclusive rendimentos antes isentos.</span><cite class="sp-perfis__cite">Lei nº 15.270/2025</cite></span></div>
-<div class="sp-perfis__card"><span class="sp-perfis__head"><span class="sp-perfis__top"><span class="sp-perfis__num"><small>até</small> <span class="cnt" data-to="8">0</span>%</span><span class="sp-perfis__lbl" aria-hidden="true">03</span></span><span class="sp-perfis__title">ITCMD progressivo</span></span><span class="sp-perfis__hoje"><span class="sp-perfis__lbl">O QUE MUDOU</span><span class="sp-perfis__hoje-txt">A reforma tributária obriga os estados a cobrar o imposto sobre herança de forma progressiva, com teto de 8%. Em SP, ainda é 4% — por enquanto.</span><cite class="sp-perfis__cite">EC nº 132/2023 · Resolução do Senado nº 9/1992</cite></span></div>
-</div>
 </div>
 </section>
 
@@ -7633,53 +7621,64 @@ const FX_CONFIG = {
 })();
 </script>
 <script>
-/* Fichario: deslizar o dedo no quadro grande troca a frente (celular) */
+/* Fichario: deslizar o dedo no quadro grande troca a frente (celular), acompanhando o dedo */
 (function () {
   document.querySelectorAll('[data-sp-fichario]').forEach(function (root) {
     var sheet = root.querySelector('.sp-fichario__sheet');
     var countEl = root.querySelector('[data-sp-count]');
     if (!sheet || !countEl) return;
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var x0 = 0, y0 = 0, dx = 0, axis = null, active = false;
+    var x0 = 0, y0 = 0, dx = 0, t0 = 0, axis = null, active = false, busy = false, w = 1;
     function tabs() { return root.querySelectorAll('.sp-fichario__tab'); }
     function idx() { return parseInt(countEl.textContent, 10) - 1; }
-    function setX(x, anim) {
-      sheet.style.transition = anim ? 'translate .35s cubic-bezier(.2,.8,.2,1), border-radius .5s' : 'none';
+    function place(x, op, tr) {
+      sheet.style.transition = tr || 'none';
       sheet.style.translate = x ? x + 'px 0' : '';
+      sheet.style.opacity = op == null || op >= 1 ? '' : String(op);
     }
     sheet.addEventListener('touchstart', function (e) {
-      if (e.touches.length !== 1) return;
+      if (e.touches.length !== 1 || busy) return;
       x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; dx = 0; axis = null; active = true;
+      t0 = performance.now(); w = sheet.offsetWidth || 1;
+      sheet.style.willChange = 'translate, opacity';
       var cur = tabs()[idx()];
       if (cur) cur.dispatchEvent(new Event('mouseenter'));
     }, { passive: true });
     sheet.addEventListener('touchmove', function (e) {
       if (!active) return;
       var mx = e.touches[0].clientX - x0, my = e.touches[0].clientY - y0;
-      if (!axis) { if (Math.abs(mx) < 8 && Math.abs(my) < 8) return; axis = Math.abs(mx) > Math.abs(my) ? 'x' : 'y'; }
+      if (!axis) { if (Math.abs(mx) < 6 && Math.abs(my) < 6) return; axis = Math.abs(mx) > Math.abs(my) ? 'x' : 'y'; }
       if (axis !== 'x') { active = false; return; }
       if (e.cancelable) e.preventDefault();
       dx = mx;
+      if (reduce) return;
       var i = idx(), n = tabs().length;
       var edge = (dx > 0 && i === 0) || (dx < 0 && i === n - 1);
-      setX(reduce ? 0 : Math.round(edge ? dx * 0.25 : dx * 0.6), false);
+      var x = edge ? dx * 0.3 : dx;
+      place(Math.round(x), edge ? 1 : 1 - Math.min(0.35, Math.abs(x) / w * 0.5));
     }, { passive: false });
     function end() {
       if (!active) return;
       active = false;
-      if (axis !== 'x') return;
+      if (axis !== 'x') { sheet.style.willChange = ''; return; }
       var i = idx(), list = tabs(), n = list.length, go = i;
-      if (dx <= -45 && i < n - 1) go = i + 1;
-      else if (dx >= 45 && i > 0) go = i - 1;
-      if (go !== i) {
+      var speed = Math.abs(dx) / Math.max(1, performance.now() - t0);
+      var trig = Math.abs(dx) >= 40 || (Math.abs(dx) >= 16 && speed > 0.3);
+      if (trig && dx < 0 && i < n - 1) go = i + 1;
+      else if (trig && dx > 0 && i > 0) go = i - 1;
+      if (go === i) { place(0, 1, 'translate .32s cubic-bezier(.2,.8,.2,1), opacity .25s'); setTimeout(function () { sheet.style.willChange = ''; }, 340); return; }
+      if (reduce) { list[go].click(); place(0, 1); return; }
+      var dir = dx < 0 ? -1 : 1;
+      busy = true;
+      place(Math.round(dir * w * 0.55), 0, 'translate .17s cubic-bezier(.4,0,1,1), opacity .17s');
+      setTimeout(function () {
         list[go].click();
-        if (!reduce) {
-          setX(dx < 0 ? 40 : -40, false);
-          requestAnimationFrame(function () { requestAnimationFrame(function () { setX(0, true); }); });
-          return;
-        }
-      }
-      setX(0, true);
+        place(Math.round(-dir * w * 0.3), 0);
+        requestAnimationFrame(function () { requestAnimationFrame(function () {
+          place(0, 1, 'translate .36s cubic-bezier(.2,.8,.2,1), opacity .28s');
+          setTimeout(function () { sheet.style.transition = ''; sheet.style.willChange = ''; busy = false; }, 380);
+        }); });
+      }, 170);
     }
     sheet.addEventListener('touchend', end);
     sheet.addEventListener('touchcancel', end);
