@@ -4116,6 +4116,10 @@ html body #topo #spot{display:none !important}
 /* CTA final: Falar no WhatsApp igual ao Agendar conversa (dourado) */
 html body .cta-night .btn[href*="wa.me"]{background:var(--fx-gold) !important;color:var(--fx-gold-ink) !important;border:1px solid transparent !important;box-shadow:none !important}
 html body .cta-night .btn[href*="wa.me"]:hover{background:var(--fx-gold-bright) !important;color:var(--fx-gold-ink) !important}
+/* Rodape: selos de premiacao ao lado do Safra Invest */
+.lockup .lk-selos{display:flex;align-items:center;gap:clamp(10px,2vw,18px)}
+.lockup .lk-selo{display:block;width:clamp(54px,9vw,92px);height:auto;filter:drop-shadow(0 6px 16px rgba(0,0,0,.45))}
+@media (max-width:560px){.lockup{flex-wrap:wrap;row-gap:18px}.lockup .lk-selos{flex-basis:100%}}
 /* Rodape: Evyan e Safra Invest com link */
 .lockup .lk-evyan-link{display:inline-flex;text-decoration:none;transition:opacity .25s}
 .lockup .lk-evyan-link:hover{opacity:.8}
@@ -4468,7 +4472,7 @@ html.pt-fast.pt-entering.pt-reveal #topo{animation-duration:380ms;animation-dela
 <footer style="background: linear-gradient(180deg, rgba(6,14,20,0) 0, #060e14 120px)">
 <div class="wrap" style="padding-top: 56px; padding-bottom: 40px; display: flex; flex-wrap: wrap; gap: 24px 64px; align-items: center; justify-content: space-between">
 <div style="display: flex; align-items: center">
-<div class="lockup"><a class="lk-evyan-link" href="https://evyaninvest.com.br/" target="_blank" rel="noopener" aria-label="Evyan Investimentos: site do escritório"><img src="assets/evyan-logo.png" alt="Evyan Investimentos" class="lk-evyan"></a><span class="lk-sep" aria-hidden="true"></span><a class="lk-safra-link" href="https://www.safra.com.br/safra-invest/escritorios-credenciados.htm" target="_blank" rel="noopener" aria-label="Safra Invest: escritórios credenciados"><span class="lk-safra" aria-hidden="true"><b>Safra</b><i>Invest</i></span></a></div>
+<div class="lockup"><a class="lk-evyan-link" href="https://evyaninvest.com.br/" target="_blank" rel="noopener" aria-label="Evyan Investimentos: site do escritório"><img src="assets/evyan-logo.png" alt="Evyan Investimentos" class="lk-evyan"></a><span class="lk-sep" aria-hidden="true"></span><a class="lk-safra-link" href="https://www.safra.com.br/safra-invest/escritorios-credenciados.htm" target="_blank" rel="noopener" aria-label="Safra Invest: escritórios credenciados"><span class="lk-safra" aria-hidden="true"><b>Safra</b><i>Invest</i></span></a><span class="lk-selos"><img src="assets/selo-awards-revelacao.png" alt="Safra Invest Awards: Escritório Revelação, 2º lugar" class="lk-selo" width="250" height="250" loading="lazy"></span></div>
 </div>
 <p style="margin: 0; font-size: 14px; color: #9aa8b3; line-height: 1.6; text-align: right">Escritório de assessoria de investimentos<br>credenciado ao Safra Invest</p>
 </div>
