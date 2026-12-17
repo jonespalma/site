@@ -89,6 +89,8 @@ a:hover{color:var(--blue-hi)}
 header{background:rgba(7,16,23,.88);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line2)}
 header .wrap{min-height:76px}
 .brand b{font-family:var(--serif);font-weight:500;font-size:20px;letter-spacing:-.01em}
+/* Logo JV no topo, igual ao site */
+.brand::before{content:"";flex:none;width:40px;height:40px;box-sizing:border-box;padding:5px;border:1px solid #aeb8c2;border-radius:3px;background:url(../assets/jv-logo.png) center/contain no-repeat content-box}
 .brand>span>span{font-size:12px;color:var(--mut);letter-spacing:.04em}
 .back{font-family:var(--mono);font-size:13px;letter-spacing:.02em;color:var(--mut)}
 .back:hover{color:var(--tx)}
