@@ -7720,6 +7720,32 @@ const FX_CONFIG = {
     upd();
   });
 })();
+/* Celular: as fileiras de cards passam sozinhas quando estao na tela; param ao toque e voltam depois */
+(function () {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var mq = window.matchMedia('(max-width:760px)');
+  ['#paraquem .sp-perfis', '#atuacao .sp-perfis--at', '#leituras .nw-grid'].forEach(function (q, qi) {
+    var row = document.querySelector(q);
+    if (!row || row.children.length < 2 || !('IntersectionObserver' in window)) return;
+    var vis = false, hold = 0;
+    function pause(ms) { hold = Date.now() + ms; }
+    ['touchstart', 'pointerdown', 'wheel'].forEach(function (ev) {
+      row.addEventListener(ev, function () { pause(7000); }, { passive: true });
+    });
+    new IntersectionObserver(function (es) {
+      var was = vis; vis = es[0].isIntersecting;
+      if (vis && !was) hold = Math.max(hold, Date.now() + 2200);
+    }, { threshold: 0.55 }).observe(row);
+    function step() {
+      if (!mq.matches || !vis || document.hidden || Date.now() < hold) return;
+      var w = row.children[0].offsetWidth + 12, max = row.scrollWidth - row.clientWidth;
+      if (max < 8 || w < 20) return;
+      var next = row.scrollLeft >= max - 6 ? 0 : Math.min(max, (Math.round(row.scrollLeft / w) + 1) * w);
+      try { row.scrollTo({ left: next, behavior: 'smooth' }); } catch (e) { row.scrollLeft = next; }
+    }
+    setTimeout(function () { setInterval(step, 4600); }, qi * 700);
+  });
+})();
 </script>
 </body>
 </html>
