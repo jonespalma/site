@@ -16,6 +16,7 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -430,26 +431,6 @@ section[data-alt]{background:linear-gradient(180deg,rgba(12,27,36,0) 0%,rgba(12,
   root.setAttribute('data-fx-motion', 'on');
   root.classList.add('fx-js');
 
-  try {
-    var head = document.head || document.getElementsByTagName('head')[0];
-    if (head) {
-      var oldIcons = head.querySelectorAll('link[rel*="icon"]');
-      for (var i = 0; i < oldIcons.length; i++) {
-        oldIcons[i].parentNode.removeChild(oldIcons[i]);
-      }
-      var fav = document.createElement('link');
-      fav.rel = 'icon';
-      fav.type = 'image/png';
-      fav.sizes = '128x128';
-      fav.href = 'assets/jv-favicon.png?v=2';
-      head.appendChild(fav);
-
-      var appleFav = document.createElement('link');
-      appleFav.rel = 'apple-touch-icon';
-      appleFav.href = 'assets/jv-favicon.png?v=2';
-      head.appendChild(appleFav);
-    }
-  } catch (e) {}
 
   function ensureCurtain() {
     if (!document.body || document.getElementById('fx-curtain')) return Boolean(document.getElementById('fx-curtain'));
