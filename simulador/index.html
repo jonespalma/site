@@ -188,9 +188,9 @@ th{font-family:var(--mono);color:var(--dim)}
 <h2>Como você recebe hoje?</h2>
 <p class="sub">Comparamos a sua estrutura com as alternativas.</p>
 <div class="grid">
-<div class="f"><label class="l" for="ativ">Atividade</label><select id="ativ" required><option value="">Selecione</option><option value="MED">Serviços médicos (consultório ou clínica)</option><option value="MEDH">Serviços médicos com equiparação hospitalar</option><option value="CONS">Consultoria, gestão e serviços intelectuais</option><option value="III">Outros serviços</option><option value="IV">Advocacia e serviços do Anexo IV</option></select><span class="err">Selecione a atividade.</span></div>
+<div class="f"><label class="l" for="ativ">Atividade</label><select id="ativ" required><option value="">Selecione</option><option value="CONS">Serviços profissionais (saúde, consultoria, gestão, tecnologia, engenharia)</option><option value="MEDH">Saúde com equiparação hospitalar (cirurgias, exames, procedimentos)</option><option value="IV">Advocacia, construção civil, limpeza ou vigilância</option><option value="III">Outros serviços</option><option value="CONS">Não sei ou prefiro não informar</option></select><span class="err">Selecione a atividade.</span></div>
 <div class="f"><label class="l" for="atual">Forma de recebimento</label><select id="atual" required><option value="">Selecione</option><option value="PF">Como pessoa física (autônomo, carnê-leão)</option><option value="SN">Empresa no Simples Nacional</option><option value="LP">Empresa no Lucro Presumido</option><option value="LR">Empresa no Lucro Real</option></select><span class="err">Selecione uma opção.</span></div>
-<div class="f"><label class="l" for="fat">Faturamento bruto mensal</label><div class="money"><span>R$</span><input type="text" id="fat" inputmode="decimal" data-type="money" placeholder="40.000,00" required></div><span class="hint">O que você recebe de pacientes ou clientes, antes de impostos.</span><span class="err">Informe um valor, por exemplo 40.000,00.</span></div>
+<div class="f"><label class="l" for="fat">Faturamento bruto mensal</label><div class="money"><span>R$</span><input type="text" id="fat" inputmode="decimal" data-type="money" placeholder="40.000,00" required></div><span class="hint">O que você recebe pelo seu trabalho, antes de impostos.</span><span class="err">Informe um valor, por exemplo 40.000,00.</span></div>
 <div class="f"><label class="l" for="desp">Despesas mensais da atividade</label><div class="money"><span>R$</span><input type="text" id="desp" inputmode="decimal" data-type="money" placeholder="Opcional"></div><span class="hint">Aluguel, equipe, materiais. Em branco, zero.</span><span class="err">Valor inválido.</span></div>
 </div>
 </div>
@@ -391,7 +391,7 @@ function validate(stepEl){
   if(stepEl.dataset.step==="contato"){ const c=$("lgpd").checked; $("lgpdBox").classList.toggle("bad",!c); ok=ok&&c; }
   return ok;
 }
-function prefill(s){ if(s==="trib" && !$("ativ").value && $("atuacao").value==="MEDICO") $("ativ").value="MED"; }
+function prefill(s){ if(s==="trib" && !$("ativ").value && ["MEDICO","EXECUTIVO","LIBERAL"].includes($("atuacao").value)) $("ativ").value="CONS"; }
 
 $("form").addEventListener("submit", e=>{
   e.preventDefault();
