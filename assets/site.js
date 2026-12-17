@@ -3073,7 +3073,14 @@ const FX_CONFIG = {
       timer = setInterval(function () { if (!paused && !document.hidden) show((active + 1) % ITEMS.length); }, INTERVAL);
     }
 
-    show(0); start();
+    show(0);
+    if ('IntersectionObserver' in window) {
+      var fSeen = false;
+      new IntersectionObserver(function (es) {
+        if (es[0].isIntersecting) { if (!fSeen) { fSeen = true; show(0); } start(); }
+        else clearInterval(timer);
+      }, { threshold: 0.4 }).observe(root);
+    } else start();
     requestAnimationFrame(function () { requestAnimationFrame(function () { glider.classList.remove('no-anim'); }); });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () {
       glider.classList.add('no-anim'); moveGlider();
