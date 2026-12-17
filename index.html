@@ -23,7 +23,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="/assets/site.css?v=1">
+<link rel="stylesheet" href="/assets/site.css?v=3">
 <script id="fx-boot">
 (function(){
   var root = document.documentElement;
@@ -119,8 +119,7 @@
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var seen = false;
   try { seen = sessionStorage.getItem('jv-pt-seen') === '1'; sessionStorage.setItem('jv-pt-seen', '1'); } catch (e) {}
-  if (seen) { root.classList.add('pt-owns-opening'); return; } /* teste: sem abertura quando a pessoa volta */
-  var HOLD = 660; /* teste: logo aparece rapido e fica ~0,5s */
+  var HOLD = seen ? 520 : 660; /* logo ~0,5s; ao recarregar, abertura curta */
   var mounted = false, revealed = false, t1 = 0, t2 = 0;
   root.classList.add('pt-owns-opening', 'pt-entering', 'pt-intro');
   root.classList.add('pt-fast');
@@ -172,7 +171,7 @@
 
 <header style="position: sticky; top: 0; z-index: 10; background: rgba(9,21,29,0.72); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); transition: background .3s, box-shadow .3s" id="hdr">
 <div class="wrap" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; min-height: 76px">
-<a href="#topo" style="display: flex; flex-direction: column; gap: 2px; color: #eef2f4; line-height: 1.2"><span style="font-weight: 600; font-size: 18px; letter-spacing: .02em">João Victor Palma</span><span style="font-size: 12px; color: #9aa8b3; letter-spacing: .04em">Evyan Investimentos AI · Safra Invest</span></a>
+<a href="#topo" style="display: flex; flex-direction: column; gap: 2px; color: #eef2f4; line-height: 1.2"><span style="font-weight: 600; font-size: 18px; letter-spacing: .02em">João Victor Palma</span><span style="font-size: 12px; color: #9aa8b3; letter-spacing: .04em">Evyan Investimentos · Safra Invest</span></a>
 <nav class="nav" style="display: flex; flex-wrap: wrap; gap: 28px; font-size: 14px">
 <a href="#atuacao">Atuação</a><a href="#legado">Legado</a><a href="#leituras">Notícias</a><a href="#topo">Sobre</a><a href="#contato">Contato</a>
 </nav>
@@ -414,6 +413,6 @@
 <p class="jvb-disc">Respostas informativas e gerais. Não constituem recomendação de investimento.</p>
 </section>
 </div>
-<script src="/assets/site.js?v=1" defer></script>
+<script src="/assets/site.js?v=2" defer></script>
 </body>
 </html>
