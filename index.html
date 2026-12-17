@@ -4106,6 +4106,38 @@ html body #topo #spot{display:none !important}
 /* Legado: protecao e sucessao no mesmo card */
 #legado .fx-lg-suc-block{margin-top:22px;padding-top:20px;border-top:1px solid #1f3a52}
 .sp-fichario .sp-fichario__sheet{touch-action:pan-y}
+/* Cenario e Atuacao no padrao dos cards do Para quem */
+.sp-perfis__num{font-family:'Newsreader',Georgia,serif;font-size:44px;line-height:1;color:#4ea8f0;font-weight:500}
+.sp-perfis__num small{font-size:.5em;color:#8fa3b5;font-family:'IBM Plex Sans',system-ui,sans-serif}
+.sp-perfis__cite{font-style:normal;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.04em;color:#6f8597}
+/* Cenario: so a noticia, sem verso */
+#cenario .sp-perfis--ce .sp-perfis__card{height:auto;cursor:default;gap:28px;padding:24px;transition:border-color .3s}
+#cenario .sp-perfis--ce .sp-perfis__card:hover{border-color:rgba(214,232,247,.34)}
+#cenario .sp-perfis--ce .sp-perfis__head{gap:14px}
+#cenario .sp-perfis--ce .sp-perfis__cite{color:#e0a952}
+/* Atuacao: cards compactos e integrados ao fundo (formatacao do Para quem) */
+#atuacao .sp-perfis--at{margin-top:40px;gap:16px}
+#atuacao .sp-perfis--at .sp-perfis__card{height:272px;padding:24px;background:linear-gradient(180deg,rgba(12,26,36,.28),rgba(12,26,36,.5));border:1px solid rgba(186,212,234,.12);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#atuacao .sp-perfis--at .sp-perfis__card:hover{border-color:rgba(214,232,247,.3)}
+#atuacao .sp-perfis--at .sp-perfis__head{gap:16px}
+#atuacao .sp-perfis--at .sp-perfis__ic{width:34px;height:34px}
+#atuacao .sp-perfis--at .sp-perfis__title{font-size:21px}
+#atuacao .sp-perfis--at .sp-perfis__hoje{gap:10px;transition:opacity .35s}
+#atuacao .sp-perfis--at .sp-perfis__card.is-on .sp-perfis__hoje{opacity:0}
+#atuacao .sp-perfis--at .sp-perfis__hoje-txt{font-size:15.5px;line-height:1.5}
+#atuacao .sp-perfis--at .sp-perfis__sheet{height:154px;padding:18px 24px;gap:8px;background:#d6e8f7}
+#atuacao .sp-perfis--at .sp-perfis__comigo{font-size:14.5px;line-height:1.5}
+@media (max-width:1100px){#atuacao .sp-perfis--at .sp-perfis__card{height:330px}#atuacao .sp-perfis--at .sp-perfis__sheet{height:196px}}
+@media (max-width:900px){#atuacao .sp-perfis--at .sp-perfis__card{height:290px}#atuacao .sp-perfis--at .sp-perfis__sheet{height:160px}}
+/* Leituras: destaque das noticias em cinza */
+.nw-card::before{background:rgba(214,232,247,.55) !important}
+.nw-card:hover{border-color:rgba(214,232,247,.34) !important;box-shadow:0 24px 50px -26px rgba(0,0,0,.6) !important}
+/* CTA final: Falar no WhatsApp igual ao Agendar conversa (dourado) */
+html body .cta-night .btn[href*="wa.me"]{background:var(--fx-gold) !important;color:var(--fx-gold-ink) !important;border:1px solid transparent !important;box-shadow:none !important}
+html body .cta-night .btn[href*="wa.me"]:hover{background:var(--fx-gold-bright) !important;color:var(--fx-gold-ink) !important}
+/* Rodape: Safra Invest com link */
+.lockup .lk-safra-link{color:inherit;text-decoration:none;display:inline-flex;transition:opacity .25s}
+.lockup .lk-safra-link:hover{opacity:.8}
 
 
 
@@ -4287,10 +4319,10 @@ html.pt-entering.pt-reveal #topo{animation:jv-pt-content-in 900ms cubic-bezier(.
 </div>
 </div>
 <p class="ctx-sub">Os números que mudaram</p>
-<div class="stats" style="margin-top:28px">
-<div class="card stat lift"><div class="n"><span class="cnt" data-to="10">0</span>%</div><h3>Retenção sobre dividendos</h3><p>Lucros acima de R$ 50 mil por mês, pagos por uma mesma empresa à mesma pessoa, passaram a ter imposto retido na fonte.</p><cite>Lei nº 15.270/2025</cite></div>
-<div class="card stat lift"><div class="n"><small>R$</small> <span class="cnt" data-to="600">0</span><small> mil</small></div><h3>Imposto mínimo anual</h3><p>Acima dessa renda por ano, passa a valer uma tributação mínima que considera inclusive rendimentos antes isentos.</p><cite>Lei nº 15.270/2025</cite></div>
-<div class="card stat lift"><div class="n"><small>até</small> <span class="cnt" data-to="8">0</span>%</div><h3>ITCMD progressivo</h3><p>A reforma tributária obriga os estados a cobrar o imposto sobre herança de forma progressiva, com teto de 8%. Em SP, ainda é 4% — por enquanto.</p><cite>EC nº 132/2023 · Resolução do Senado nº 9/1992</cite></div>
+<div class="sp-perfis sp-perfis--ce" style="margin-top:28px">
+<div class="sp-perfis__card"><span class="sp-perfis__head"><span class="sp-perfis__top"><span class="sp-perfis__num"><span class="cnt" data-to="10">0</span>%</span><span class="sp-perfis__lbl" aria-hidden="true">01</span></span><span class="sp-perfis__title">Retenção sobre dividendos</span></span><span class="sp-perfis__hoje"><span class="sp-perfis__lbl">O QUE MUDOU</span><span class="sp-perfis__hoje-txt">Lucros acima de R$ 50 mil por mês, pagos por uma mesma empresa à mesma pessoa, passaram a ter imposto retido na fonte.</span><cite class="sp-perfis__cite">Lei nº 15.270/2025</cite></span></div>
+<div class="sp-perfis__card"><span class="sp-perfis__head"><span class="sp-perfis__top"><span class="sp-perfis__num"><small>R$</small> <span class="cnt" data-to="600">0</span><small> mil</small></span><span class="sp-perfis__lbl" aria-hidden="true">02</span></span><span class="sp-perfis__title">Imposto mínimo anual</span></span><span class="sp-perfis__hoje"><span class="sp-perfis__lbl">O QUE MUDOU</span><span class="sp-perfis__hoje-txt">Acima dessa renda por ano, passa a valer uma tributação mínima que considera inclusive rendimentos antes isentos.</span><cite class="sp-perfis__cite">Lei nº 15.270/2025</cite></span></div>
+<div class="sp-perfis__card"><span class="sp-perfis__head"><span class="sp-perfis__top"><span class="sp-perfis__num"><small>até</small> <span class="cnt" data-to="8">0</span>%</span><span class="sp-perfis__lbl" aria-hidden="true">03</span></span><span class="sp-perfis__title">ITCMD progressivo</span></span><span class="sp-perfis__hoje"><span class="sp-perfis__lbl">O QUE MUDOU</span><span class="sp-perfis__hoje-txt">A reforma tributária obriga os estados a cobrar o imposto sobre herança de forma progressiva, com teto de 8%. Em SP, ainda é 4% — por enquanto.</span><cite class="sp-perfis__cite">EC nº 132/2023 · Resolução do Senado nº 9/1992</cite></span></div>
 </div>
 </div>
 </section>
@@ -4304,14 +4336,15 @@ html.pt-entering.pt-reveal #topo{animation:jv-pt-content-in 900ms cubic-bezier(.
 <p class="lead">Tudo o que envolve o seu patrimônio, discutido numa mesma mesa — e conectado no mesmo plano.</p>
 <p class="at-tag"><i></i>Na prática: o dia a dia no escritório</p>
 </div>
-<div class="grid3 at-cards">
-<div class="card glass" style="display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; align-items: start"><p style="color: #3b93d6; font-size: 14px; margin: 0 0 12px">01</p><h3 style="font-size: 20px; font-weight: 500; margin: 0 0 10px">Alocação de investimentos</h3><p style="color: #9aa8b3; line-height: 1.65; margin: 0; font-size: 15px">Recomendações de investimento adequadas ao seu perfil e aos seus objetivos, acompanhadas com a disciplina do comitê de alocação.</p></div>
-<div class="card glass" style="display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; align-items: start"><p style="color: #3b93d6; font-size: 14px; margin: 0 0 12px">02</p><h3 style="font-size: 20px; font-weight: 500; margin: 0 0 10px">Organização de objetivos</h3><p style="color: #9aa8b3; line-height: 1.65; margin: 0; font-size: 15px">Independência financeira, imóvel, educação dos filhos: cada meta com prazo, valor e estratégia própria.</p></div>
-<div class="card glass" style="display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; align-items: start"><p style="color: #3b93d6; font-size: 14px; margin: 0 0 12px">03</p><h3 style="font-size: 20px; font-weight: 500; margin: 0 0 10px">Sucessão e proteção</h3><p style="color: #9aa8b3; line-height: 1.65; margin: 0; font-size: 15px">Previdência privada e seguros que podem tornar a transmissão do patrimônio mais simples, rápida e econômica, com o apoio de advogados parceiros.</p></div>
-<div class="card glass" style="display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; align-items: start"><p style="color: #3b93d6; font-size: 14px; margin: 0 0 12px">04</p><h3 style="font-size: 20px; font-weight: 500; margin: 0 0 10px">Estruturação patrimonial</h3><p style="color: #9aa8b3; line-height: 1.65; margin: 0; font-size: 15px">Holding e estrutura societária avaliadas por contadores e advogados parceiros e integradas à sua estratégia de investimentos.</p></div>
-<div class="card glass" style="display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; align-items: start"><p style="color: #3b93d6; font-size: 14px; margin: 0 0 12px">05</p><h3 style="font-size: 20px; font-weight: 500; margin: 0 0 10px">Investimentos offshore</h3><p style="color: #9aa8b3; line-height: 1.65; margin: 0; font-size: 15px">Diversificação em dólar com investimentos no exterior, considerando a tributação e a sucessão do patrimônio fora do Brasil.</p></div>
-<div class="card glass" style="display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; align-items: start"><p style="color: #3b93d6; font-size: 14px; margin: 0 0 12px">06</p><h3 style="font-size: 20px; font-weight: 500; margin: 0 0 10px">Alavancagem de objetivos</h3><p style="color: #9aa8b3; line-height: 1.65; margin: 0; font-size: 15px">Crédito e consórcio, por meio de instituições parceiras, usados com estratégia para antecipar conquistas sem desmontar a carteira.</p></div>
+<div class="sp-perfis sp-perfis--at" data-sp-perfis>
+<button class="sp-perfis__card" type="button" aria-pressed="false"><span class="sp-perfis__head"><span class="sp-perfis__top"><svg class="sp-perfis__ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M7 15l3-4 3 2 4-6"/></svg><span class="sp-perfis__lbl" aria-hidden="true">01</span></span><span class="sp-perfis__title">Alocação de investimentos</span></span><span class="sp-perfis__hoje"><span class="sp-perfis__lbl">O QUE É</span><span class="sp-perfis__hoje-txt">Onde e como o seu dinheiro está investido.</span></span><span class="sp-perfis__sheet"><span class="sp-perfis__lbl">NA PRÁTICA</span><span class="sp-perfis__comigo">Recomendações de investimento adequadas ao seu perfil e aos seus objetivos, acompanhadas com a disciplina do comitê de alocação.</span></span></button>
+<button class="sp-perfis__card" type="button" aria-pressed="false"><span class="sp-perfis__head"><span class="sp-perfis__top"><svg class="sp-perfis__ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18a9 9 0 1 0 0 18zM12 16a4 4 0 1 0 0-8a4 4 0 1 0 0 8z"/></svg><span class="sp-perfis__lbl" aria-hidden="true">02</span></span><span class="sp-perfis__title">Organização de objetivos</span></span><span class="sp-perfis__hoje"><span class="sp-perfis__lbl">O QUE É</span><span class="sp-perfis__hoje-txt">As metas da sua vida, cada uma com prazo e valor.</span></span><span class="sp-perfis__sheet"><span class="sp-perfis__lbl">NA PRÁTICA</span><span class="sp-perfis__comigo">Independência financeira, imóvel, educação dos filhos: cada meta com prazo, valor e estratégia própria.</span></span></button>
+<button class="sp-perfis__card" type="button" aria-pressed="false"><span class="sp-perfis__head"><span class="sp-perfis__top"><svg class="sp-perfis__ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg><span class="sp-perfis__lbl" aria-hidden="true">03</span></span><span class="sp-perfis__title">Sucessão e proteção</span></span><span class="sp-perfis__hoje"><span class="sp-perfis__lbl">O QUE É</span><span class="sp-perfis__hoje-txt">Como o patrimônio chega a quem você ama.</span></span><span class="sp-perfis__sheet"><span class="sp-perfis__lbl">NA PRÁTICA</span><span class="sp-perfis__comigo">Previdência privada e seguros que podem tornar a transmissão do patrimônio mais simples, rápida e econômica, com o apoio de advogados parceiros.</span></span></button>
+<button class="sp-perfis__card" type="button" aria-pressed="false"><span class="sp-perfis__head"><span class="sp-perfis__top"><svg class="sp-perfis__ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M4 10h16M12 3l8 5H4zM6 10v8M10 10v8M14 10v8M18 10v8"/></svg><span class="sp-perfis__lbl" aria-hidden="true">04</span></span><span class="sp-perfis__title">Estruturação patrimonial</span></span><span class="sp-perfis__hoje"><span class="sp-perfis__lbl">O QUE É</span><span class="sp-perfis__hoje-txt">A forma de organizar o patrimônio da família e da empresa.</span></span><span class="sp-perfis__sheet"><span class="sp-perfis__lbl">NA PRÁTICA</span><span class="sp-perfis__comigo">Holding e estrutura societária avaliadas por contadores e advogados parceiros e integradas à sua estratégia de investimentos.</span></span></button>
+<button class="sp-perfis__card" type="button" aria-pressed="false"><span class="sp-perfis__head"><span class="sp-perfis__top"><svg class="sp-perfis__ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18a9 9 0 1 0 0 18zM3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="sp-perfis__lbl" aria-hidden="true">05</span></span><span class="sp-perfis__title">Investimentos offshore</span></span><span class="sp-perfis__hoje"><span class="sp-perfis__lbl">O QUE É</span><span class="sp-perfis__hoje-txt">Parte do patrimônio em dólar, fora do Brasil.</span></span><span class="sp-perfis__sheet"><span class="sp-perfis__lbl">NA PRÁTICA</span><span class="sp-perfis__comigo">Diversificação em dólar com investimentos no exterior, considerando a tributação e a sucessão do patrimônio fora do Brasil.</span></span></button>
+<button class="sp-perfis__card" type="button" aria-pressed="false"><span class="sp-perfis__head"><span class="sp-perfis__top"><svg class="sp-perfis__ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M9 5h10v10"/></svg><span class="sp-perfis__lbl" aria-hidden="true">06</span></span><span class="sp-perfis__title">Alavancagem de objetivos</span></span><span class="sp-perfis__hoje"><span class="sp-perfis__lbl">O QUE É</span><span class="sp-perfis__hoje-txt">Crédito usado a favor dos seus planos.</span></span><span class="sp-perfis__sheet"><span class="sp-perfis__lbl">NA PRÁTICA</span><span class="sp-perfis__comigo">Crédito e consórcio, por meio de instituições parceiras, usados com estratégia para antecipar conquistas sem desmontar a carteira.</span></span></button>
 </div>
+<p class="pq-tip">Passe o mouse ou toque em cada frente para ver como funciona na prática.</p>
 </div>
 </section>
 
@@ -4427,14 +4460,14 @@ html.pt-entering.pt-reveal #topo{animation:jv-pt-content-in 900ms cubic-bezier(.
 <div><p class="eyebrow">Telefone</p><p style="margin: 0; font-size: 16px"><a href="https://wa.me/5519982563476?text=Ol%C3%A1%2C%20Jo%C3%A3o%20Victor%21%20Vim%20pelo%20seu%20site%20e%20gostaria%20de%20agendar%20uma%20conversa.">(19) 98256-3476</a></p></div>
 <div><p class="eyebrow">E-mail</p><p style="margin: 0; font-size: 16px; white-space: nowrap"><a href="mailto:joao.palma@evyaninvest.com.br">joao.palma@evyaninvest.com.br</a></p></div>
 <div><p class="eyebrow">Escritório</p><p style="margin: 0; font-size: 16px; line-height: 1.6"><a href="https://maps.google.com/?q=Av.+Bailarina+Selma+Parada,+201,+Campinas+SP" target="_blank" rel="noopener" style="color: #eef2f4">Av. Bailarina Selma Parada, 201<br>Bloco 3, Sala 303<br><span style="color: #9aa8b3">Galleria Office Park · Campinas — SP</span></a><br><a href="https://maps.google.com/?q=Av.+Bailarina+Selma+Parada,+201,+Campinas+SP" target="_blank" rel="noopener" style="font-size: 14px">Ver no mapa →</a></p></div>
-<div><p class="eyebrow">Redes</p><p style="margin: 0; font-size: 16px; display: flex; gap: 18px"><a href="https://www.linkedin.com/in/jo%C3%A3o-victor-palma-aai/" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"></rect><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"></path></svg>LinkedIn</a></p></div>
+<div><p class="eyebrow">Redes</p><p style="margin: 0; font-size: 16px; display: flex; flex-direction: column; align-items: flex-start; gap: 10px"><a href="https://www.linkedin.com/in/jo%C3%A3o-victor-palma-aai/" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"></rect><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"></path></svg>LinkedIn</a><a href="https://www.instagram.com/joaopalmaa_/" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><path d="M17.5 6.5v.01"></path></svg>Instagram</a></p></div>
 </div>
 </section>
 
 <footer style="background: linear-gradient(180deg, rgba(6,14,20,0) 0, #060e14 120px)">
 <div class="wrap" style="padding-top: 56px; padding-bottom: 40px; display: flex; flex-wrap: wrap; gap: 24px 64px; align-items: center; justify-content: space-between">
 <div style="display: flex; align-items: center">
-<div class="lockup" role="img" aria-label="Evyan Investimentos | Safra Invest"><img src="assets/evyan-logo.png" alt="" class="lk-evyan"><span class="lk-sep" aria-hidden="true"></span><span class="lk-safra" aria-hidden="true"><b>Safra</b><i>Invest</i></span></div>
+<div class="lockup"><img src="assets/evyan-logo.png" alt="Evyan Investimentos" class="lk-evyan"><span class="lk-sep" aria-hidden="true"></span><a class="lk-safra-link" href="https://www.safra.com.br/safra-invest/escritorios-credenciados.htm" target="_blank" rel="noopener" aria-label="Safra Invest: escritórios credenciados"><span class="lk-safra" aria-hidden="true"><b>Safra</b><i>Invest</i></span></a></div>
 </div>
 <p style="margin: 0; font-size: 14px; color: #9aa8b3; line-height: 1.6; text-align: right">Escritório de assessoria de investimentos<br>credenciado ao Safra Invest</p>
 </div>
@@ -4573,10 +4606,16 @@ $$('.flipc').forEach(function(c){
  c.addEventListener('click',function(){if(!hover)setOn(!c.classList.contains('on'))});
  c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();setOn(!c.classList.contains('on'))}});
 });
-/* pergunta digitada */
+/* pergunta digitada, palavra por palavra (reinicia ao voltar para a tela) */
 var q=$('#askq');if(q){var t=q.dataset.t,ask=$('#ask');
- var ao=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;ao.disconnect();if(RM){q.textContent=t;ask.classList.add('done');return}var i=0;q.innerHTML='<span></span><i class="cur"></i>';var sp=q.firstChild;
- (function ty(){sp.textContent=t.slice(0,++i);if(i<t.length)setTimeout(ty,t[i-1]===','||t[i-1]==='—'?220:32);else setTimeout(function(){ask.classList.add('done')},300)})()},{threshold:.6});ao.observe(q)}
+ if(RM){q.textContent=t;ask.classList.add('done')}else{
+ var W=t.split(' '),tm=0,on=false;
+ q.innerHTML='<span></span><i class="cur"></i><span aria-hidden="true" style="color:transparent"></span>';
+ var sa=q.firstChild,sb=q.lastChild;q.setAttribute('aria-label',t);
+ var put=function(k){sa.textContent=W.slice(0,k).join(' ');sb.textContent=k<W.length?(k?' ':'')+W.slice(k).join(' '):''};
+ put(0);
+ var run=function(){clearTimeout(tm);var k=0;ask.classList.remove('done');put(0);(function ty(){k++;put(k);var w=W[k-1];if(k<W.length)tm=setTimeout(ty,/[,?]$/.test(w)||w==='—'?420:140+Math.random()*120);else tm=setTimeout(function(){ask.classList.add('done')},350)})()};
+ var ao=new IntersectionObserver(function(es){var e=es[0];if(e.isIntersecting&&e.intersectionRatio>=.5){if(!on){on=true;tm=setTimeout(run,300)}}else if(!e.isIntersecting){on=false;clearTimeout(tm);put(0);ask.classList.remove('done')}},{threshold:[0,.5]});ao.observe(ask)}}
 })();
 </script>
 <script>
