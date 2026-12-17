@@ -5483,6 +5483,28 @@ const FX_CONFIG = {
         return;
       }
 
+      if (window.matchMedia && window.matchMedia('(max-width:760px), (hover:none) and (pointer:coarse)').matches) {
+        /* Celular: rolagem nativa do navegador (fluida no iPhone) e sem puxar o conteudo na chegada */
+        let settled = false;
+        const settle = () => {
+          if (settled) return;
+          settled = true;
+          window.removeEventListener('scrollend', settle);
+          const nowY = window.scrollY || 0;
+          const fixY = target.id === 'topo' ? 0 : Math.max(0, Math.round(nowY + target.getBoundingClientRect().top - offset));
+          if (Math.abs(fixY - nowY) > 3) {
+            try { window.scrollTo({ top: fixY, left: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, fixY); }
+          }
+          finishPin(420);
+          scheduleScrollUpdate();
+        };
+        stopScroll = () => {};
+        window.addEventListener('scrollend', settle, { once: true });
+        setTimeout(settle, 1500);
+        try { window.scrollTo({ top: targetY, left: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, targetY); settle(); }
+        return;
+      }
+
       const duration = Math.round(Math.min(1080, Math.max(620, 520 + Math.abs(diff) * 0.14)) * Math.min(speed, 1.1));
       let arrivePlayed = false;
       root.classList.add('fx-scrolling');
