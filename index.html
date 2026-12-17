@@ -4131,6 +4131,10 @@ html body .cta-night .btn[href*="wa.me"]:hover{background:var(--fx-gold-bright) 
 .sp-fichario .sp-fichario__tabs{overflow-x:hidden !important;--fl:0px;--fr:0px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--fl),#000 calc(100% - var(--fr)),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 var(--fl),#000 calc(100% - var(--fr)),transparent 100%)}
 .sp-fichario .sp-fichario__tabs.fade-l{--fl:26px}
 .sp-fichario .sp-fichario__tabs.fade-r{--fr:26px}
+/* aba ativa troca na hora: sem o instante em que duas abas ficam claras juntas */
+.sp-fichario .sp-fichario__tab,.sp-fichario .sp-fichario__tab::before,.sp-fichario .sp-fichario__num{transition:none !important}
+.sp-fichario .sp-fichario__tab:hover:not([aria-selected="true"]){color:var(--sp-muted)}
+.sp-fichario .sp-fichario__tab:hover:not([aria-selected="true"])::before{background:var(--sp-tab)}
 .sp-fichario .sp-fichario__current{transition:opacity .34s ease,transform .46s cubic-bezier(.2,.8,.2,1) !important;filter:none !important}
 .sp-fichario .sp-fichario__current.is-out{opacity:0;transform:translateX(-34px);filter:none !important;transition:opacity .16s ease-in,transform .16s ease-in !important}
 .sp-fichario .sp-fichario__current.is-in{opacity:0;transform:translateX(34px);filter:none !important;transition:none !important}
