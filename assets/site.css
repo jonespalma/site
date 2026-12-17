@@ -4174,6 +4174,9 @@ section.quote:not(.t-near) .bg{background-image:none !important}
 .cta-night .t-cta-sec a{color:#9fb4c4;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(159,180,196,.4)}
 .cta-night .t-cta-sec a:hover{color:#eef2f4}
 
+/* botao "Mais ajustes" do Legado: so no celular */
+.t-more{display:none}
+
 @media (max-width:760px){
 
   /* 3. Topo: some ao rolar para baixo e volta ao rolar para cima */
