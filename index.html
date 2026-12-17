@@ -23,7 +23,8 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="/assets/site.css?v=6">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=7">
 <script id="fx-boot">
 (function(){
   var root = document.documentElement;
@@ -120,7 +121,7 @@
   var seen = false;
   try { seen = sessionStorage.getItem('jv-pt-seen') === '1'; sessionStorage.setItem('jv-pt-seen', '1'); } catch (e) {}
   var HOLD = seen ? 520 : 660; /* logo ~0,5s; ao recarregar, abertura curta */
-  var mounted = false, revealed = false, t1 = 0, t2 = 0;
+  var mounted = false, revealed = false, t1 = 0, t2 = 0, T0 = Date.now();
   root.classList.add('pt-owns-opening', 'pt-entering', 'pt-intro');
   root.classList.add('pt-fast');
   try { var pre = new Image(); pre.src = '/assets/jv-logo.png'; } catch (e) {}
@@ -151,17 +152,16 @@
           root.classList.remove('pt-intro-play');
           root.classList.add('pt-reveal');
           t2 = setTimeout(cleanup, 520);
-        }, HOLD);
+        }, Math.max(120, HOLD - (Date.now() - T0)));
       });
     });
   }
   if (!mount() && typeof MutationObserver !== 'undefined') {
-    var obs = new MutationObserver(function () { if (mount()) obs.disconnect(); });
+    var obs = new MutationObserver(function () { if (mount()) { obs.disconnect(); reveal(); } });
     obs.observe(root, { childList: true });
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', reveal, { once: true });
-  else reveal();
-  setTimeout(cleanup, 6000); /* seguranca: nunca deixa a pagina coberta */
+  if (mounted || document.readyState !== 'loading') reveal(); else document.addEventListener('DOMContentLoaded', reveal, { once: true });
+  setTimeout(cleanup, 2200); /* seguranca: nunca deixa a pagina coberta mais que 2,2s */
 })();
 </script>
 </head>
@@ -184,7 +184,7 @@
 <div style="min-width: 0">
 <p class="eyebrow hero-in">Assessor de investimentos · Campinas e região</p>
 <h1 class="hero-in" style="font-size: clamp(38px,4.4vw,54px); text-wrap: balance; font-weight: 400; line-height: 1.08; margin: 0 0 24px">Seu patrimônio inteiro em um só plano. Com quem acompanha de perto.</h1>
-<p class="lead" style="max-width: 540px; margin-bottom: 26px">Sou João Victor Palma, assessor de investimentos e um dos sócios-fundadores da Evyan Investimentos AI, escritório credenciado ao Safra Invest. Organizo seus investimentos no Brasil e no exterior com tributação, proteção e sucessão no mesmo plano — tudo explicado em linguagem simples.</p>
+<p class="lead" style="max-width: 540px; margin-bottom: 26px">Sou João Victor Palma, assessor de investimentos e um dos sócios-fundadores da Evyan Investimentos, escritório credenciado ao Safra Invest. Organizo seus investimentos no Brasil e no exterior com tributação, proteção e sucessão no mesmo plano — tudo explicado em linguagem simples.</p>
 <ul class="creds"><li>Formado em Economia</li><li>Certificações ANCORD e SUSEP</li><li>Sócio-fundador Evyan</li><li>Comitê de alocação</li></ul>
 <div style="display: flex; flex-wrap: wrap; gap: 14px">
 <a class="btn" href="https://wa.me/5519982563476?text=Ol%C3%A1%2C%20Jo%C3%A3o%20Victor%21%20Vim%20pelo%20seu%20site%20e%20gostaria%20de%20agendar%20uma%20conversa." style="background: #3b93d6; color: #041524">Agendar reunião estratégica</a>
@@ -413,6 +413,6 @@
 <p class="jvb-disc">Respostas informativas e gerais. Não constituem recomendação de investimento.</p>
 </section>
 </div>
-<script src="/assets/site.js?v=5" defer></script>
+<script src="/assets/site.js?v=7" defer></script>
 </body>
 </html>
