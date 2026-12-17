@@ -4138,6 +4138,19 @@ html body .cta-night .btn[href*="wa.me"]:hover{background:var(--fx-gold-bright) 
 /* Rodape: Safra Invest com link */
 .lockup .lk-safra-link{color:inherit;text-decoration:none;display:inline-flex;transition:opacity .25s}
 .lockup .lk-safra-link:hover{opacity:.8}
+/* Celular: cards em fileira de deslizar (Para quem, Atuacao, Leituras) */
+@media (max-width:760px){
+  #paraquem .sp-perfis,#atuacao .sp-perfis--at,#leituras .nw-grid{display:flex !important;gap:12px !important;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;max-width:none !important;margin-left:-20px !important;margin-right:-20px !important;padding:4px 20px 8px !important;scroll-padding-inline:20px}
+  #paraquem .sp-perfis::-webkit-scrollbar,#atuacao .sp-perfis--at::-webkit-scrollbar,#leituras .nw-grid::-webkit-scrollbar{display:none}
+  #paraquem .sp-perfis>.sp-perfis__card,#atuacao .sp-perfis--at>.sp-perfis__card,#leituras .nw-grid>*{flex:0 0 84%;max-width:84%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always}
+  #leituras .nw-grid>*{width:auto !important}
+  .mob-dots{display:flex;justify-content:center;gap:6px;margin:14px 0 0}
+  .mob-dots i{width:6px;height:6px;border-radius:3px;background:rgba(214,232,247,.25);transition:width .3s cubic-bezier(.2,.8,.2,1),background .3s}
+  .mob-dots i.on{width:18px;background:#4ea8f0}
+  #atuacao{padding-top:110px !important;padding-bottom:80px !important}
+  #paraquem .pq-tip,#atuacao .pq-tip{display:none}
+}
+@media (min-width:761px){.mob-dots{display:none}}
 
 
 
@@ -7682,6 +7695,25 @@ const FX_CONFIG = {
     }
     sheet.addEventListener('touchend', end);
     sheet.addEventListener('touchcancel', end);
+  });
+})();
+/* Celular: bolinhas de posicao nas fileiras de deslizar */
+(function () {
+  ['#paraquem .sp-perfis', '#atuacao .sp-perfis--at', '#leituras .nw-grid'].forEach(function (q) {
+    var row = document.querySelector(q);
+    if (!row || !row.children.length) return;
+    var n = row.children.length, d = document.createElement('div');
+    d.className = 'mob-dots'; d.setAttribute('aria-hidden', 'true');
+    for (var k = 0; k < n; k++) d.appendChild(document.createElement('i'));
+    row.parentNode.insertBefore(d, row.nextSibling);
+    var pend = false;
+    function upd() {
+      pend = false;
+      var w = row.children[0].offsetWidth + 12, k = Math.min(n - 1, Math.round(row.scrollLeft / (w || 1)));
+      for (var j = 0; j < n; j++) d.children[j].classList.toggle('on', j === k);
+    }
+    row.addEventListener('scroll', function () { if (!pend) { pend = true; requestAnimationFrame(upd); } }, { passive: true });
+    upd();
   });
 })();
 </script>
