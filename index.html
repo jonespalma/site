@@ -4119,6 +4119,13 @@ html body #topo #spot{display:none !important}
 /* CTA final: Falar no WhatsApp igual ao Agendar conversa (dourado) */
 html body .cta-night .btn[href*="wa.me"]{background:var(--fx-gold) !important;color:var(--fx-gold-ink) !important;border:1px solid transparent !important;box-shadow:none !important}
 html body .cta-night .btn[href*="wa.me"]:hover{background:var(--fx-gold-bright) !important;color:var(--fx-gold-ink) !important}
+/* Cabecalho no celular: menu em uma segunda linha, abaixo do nome */
+@media (max-width:760px){
+#hdr .wrap{flex-wrap:wrap !important;row-gap:0 !important;min-height:64px !important;padding-top:10px}
+#hdr .nav{display:flex !important;order:3;flex:0 0 100%;flex-wrap:nowrap !important;justify-content:space-between;gap:14px !important;font-size:13.5px !important;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin:8px -4px 0;padding:6px 4px 8px;border-top:1px solid rgba(188,214,232,.08)}
+#hdr .nav::-webkit-scrollbar{display:none}
+#hdr .nav a{white-space:nowrap;padding:4px 0 6px !important}
+}
 /* Rodape: selos de premiacao ao lado do Safra Invest */
 .lockup .lk-selos{display:flex;align-items:center;gap:clamp(10px,2vw,18px)}
 .lockup .lk-selo{display:block;width:clamp(54px,9vw,92px);height:auto;filter:drop-shadow(0 6px 16px rgba(0,0,0,.45))}
