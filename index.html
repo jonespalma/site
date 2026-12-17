@@ -4198,6 +4198,16 @@ html.pt-fast.pt-entering.pt-reveal .jv-pt-top,html.pt-fast.pt-entering.pt-reveal
 html.pt-fast.pt-entering.pt-reveal #topo{animation-duration:380ms;animation-delay:0ms}
 </style>
 <script>
+/* Sempre abrir no inicio da pagina, nunca de onde a pessoa parou */
+(function () {
+  try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
+  try { if (location.hash) history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+  function top() { try { window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); } catch (e) { window.scrollTo(0, 0); } }
+  top();
+  document.addEventListener('DOMContentLoaded', top, { once: true });
+  window.addEventListener('load', function () { top(); setTimeout(top, 0); }, { once: true });
+  window.addEventListener('pageshow', function (e) { if (e.persisted) top(); });
+})();
 /* Abertura: cortina com o monograma JV */
 (function () {
   var root = document.documentElement;
