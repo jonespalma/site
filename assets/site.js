@@ -3080,6 +3080,11 @@ const FX_CONFIG = {
         if (es[0].isIntersecting) { if (!fSeen) { fSeen = true; show(0); } start(); }
         else clearInterval(timer);
       }, { threshold: 0.4 }).observe(root);
+      new IntersectionObserver(function (es) {
+        if (es[0].isIntersecting) return;
+        paused = false; show(0);
+        try { tabsEl.scrollTo({ left: 0, behavior: 'instant' }); } catch (e) { tabsEl.scrollLeft = 0; }
+      }, { threshold: 0 }).observe(root);
     } else start();
     requestAnimationFrame(function () { requestAnimationFrame(function () { glider.classList.remove('no-anim'); }); });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () {
@@ -3112,7 +3117,12 @@ const FX_CONFIG = {
     root.addEventListener('mouseleave', function () { paused = false; });
     root.addEventListener('focusout', function (e) { if (!root.contains(e.relatedTarget)) paused = false; });
     show(0);
-    if (!reduce) setInterval(function () { if (!paused && !document.hidden) show((active + 1) % cards.length); }, 2800);
+    var pVis = !('IntersectionObserver' in window), pDesk = window.matchMedia('(min-width:761px)');
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { pVis = es[0].isIntersecting; }, { threshold: 0.3 }).observe(root);
+      new IntersectionObserver(function (es) { if (!es[0].isIntersecting && pDesk.matches) { paused = false; show(0); } }, { threshold: 0 }).observe(root);
+    }
+    if (!reduce) setInterval(function () { if (pVis && !paused && !document.hidden) show((active + 1) % cards.length); }, 2800);
   });
 })();
 ;
@@ -3353,6 +3363,13 @@ const FX_CONFIG = {
       var was = vis; vis = es[0].isIntersecting;
       if (vis && !was) plan(); else if (!vis) clear();
     }, { threshold: 0.5 }).observe(row);
+    new IntersectionObserver(function (es) {
+      if (es[0].isIntersecting || !mq.matches) return;
+      clear(); clearTimeout(tSettle);
+      cards.forEach(function (c) { delete c.dataset.fechado; });
+      if (row.scrollLeft > 0) { try { row.scrollTo({ left: 0, behavior: 'instant' }); } catch (e) { row.scrollLeft = 0; } }
+      setOn(-1);
+    }, { threshold: 0 }).observe(row);
   });
 })();
 /* Cards Hoje x Comigo: tocar no card aberto volta para o conteudo anterior (ida e volta) */
@@ -3539,5 +3556,16 @@ const FX_CONFIG = {
   (function () {
     var d = document.querySelector('details.t-legal');
     if (d && !mob.matches) d.open = true;
+  })();
+
+  /* 9. Legado: ao sair da tela volta para a primeira aba */
+  (function () {
+    var lg = document.getElementById('legado');
+    if (!lg || !('IntersectionObserver' in window)) return;
+    new IntersectionObserver(function (es) {
+      if (es[0].isIntersecting) return;
+      var t = lg.querySelector('.fx-lg-tab');
+      if (t && t.getAttribute('aria-selected') !== 'true') t.click();
+    }, { threshold: 0 }).observe(lg);
   })();
 })();

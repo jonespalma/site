@@ -4266,12 +4266,8 @@ section.quote:not(.t-near) .bg{background-image:none !important}
   .cta-night .t-cta-sec a,#contato a.fx-link{display:inline-flex;align-items:center;min-height:44px}
   #contato a.fx-link-wrap{display:inline-block !important;padding:6px 0}
 
-  /* Faca o teste: so as notificacoes, sem a moldura do telefone */
-  #teste #phone{width:100% !important;max-width:360px;height:auto !important;padding:0 !important;margin:0 auto;background:none !important;border-radius:0 !important;box-shadow:none !important;translate:none !important}
-  #teste #phone .screen{height:auto !important;min-height:0 !important;padding:0 !important;background:none !important;border-radius:0 !important;overflow:visible !important}
-  #teste #phone .clock,#teste #phone .date,#teste #phone .screen::before,#teste #phone .screen::after{display:none !important}
-  #teste #phone .ntfs{min-height:250px}
-  #teste #phone .ntf:nth-last-child(n+4){display:none !important}
+  /* Faca o teste: o celular inteiro, so que menor */
+  #teste #phone{zoom:.78;translate:none !important;transform:none !important;margin:0 auto}
 
   /* Numeros do grafico do Legado legiveis */
   #legado svg text{font-size:12.5px !important}
