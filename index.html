@@ -4152,7 +4152,12 @@ html body .cta-night .btn[href*="wa.me"]:hover{background:var(--fx-gold-bright) 
   .sp-fichario .sp-fichario__sheet{-webkit-clip-path:inset(0 round 10px);clip-path:inset(0 round 10px)}
   .sp-fichario{grid-template-columns:minmax(0,1fr) !important}
   .sp-fichario .sp-fichario__sheet{min-width:0;max-width:100%}
+  /* iPhone: o arraste para o lado no quadro e do site (troca a frente); o Safari nao arrasta nem da zoom na pagina */
+  .sp-fichario .sp-fichario__sheet{touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  /* a pagina nunca fica mais larga que a tela */
+  html,body{overflow-x:clip}
 }
+@supports not (overflow:clip){@media (max-width:760px){html{overflow-x:hidden}}}
 @media (min-width:761px){.mob-dots{display:none}}
 
 
