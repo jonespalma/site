@@ -134,6 +134,9 @@ th{font-family:var(--mono);color:var(--dim)}
 .cta h3{font-family:var(--serif);font-weight:500;font-size:26px}
 .disc{color:var(--dim)}
 @media(max-width:560px){.panel{padding:26px 20px}.panel h2{font-size:26px}}
+/* Celular: topo numa linha so (logo, nome e Voltar ao site) */
+@media(max-width:560px){header .wrap{flex-wrap:nowrap;min-height:64px;padding:0 18px;gap:10px}.brand{gap:10px!important}.brand::before{width:36px;height:36px}.brand b{font-size:17px}.brand>span>span{white-space:nowrap;font-size:10px;letter-spacing:.02em}.back{font-size:11px;letter-spacing:0;white-space:nowrap}}
+@media(max-width:350px){header .wrap{flex-wrap:wrap;padding:10px 16px}}
 </style>
 <link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../apple-touch-icon.png"></head>
 <body>
