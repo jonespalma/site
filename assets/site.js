@@ -3555,8 +3555,7 @@ const FX_CONFIG = {
 
   /* 8. Texto legal: aberto no computador, recolhido no celular */
   (function () {
-    var d = document.querySelector('details.t-legal');
-    if (d && !mob.matches) d.open = true;
+    /* (o texto legal agora fica sempre aberto, por orientacao do compliance) */
   })();
 
   /* 9. Legado: ao sair da tela volta para a primeira aba */

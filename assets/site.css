@@ -4162,10 +4162,7 @@ section.quote:not(.t-near) .bg{background-image:none !important}
 /* 8. Texto legal recolhido (computador: aberto pelo script) */
 .t-swipe{display:none}
 .t-legal{margin:0}
-.t-legal>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;font-size:13px;font-weight:500;color:#cfd8de;letter-spacing:.01em}
-.t-legal>summary::-webkit-details-marker{display:none}
-.t-legal>summary:after{content:"+";font-size:20px;line-height:1;color:#7f8e99;transition:transform .25s}
-.t-legal[open]>summary:after{transform:rotate(45deg)}
+.t-legal-title{margin:0;font-size:13px;font-weight:500;color:#cfd8de;letter-spacing:.01em}
 .t-legal .t-legal-body{display:flex;flex-direction:column;gap:14px;padding-top:12px}
 
 /* 9. Uma chamada principal: e-mail e diagnostico viram opcoes secundarias */
