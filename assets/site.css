@@ -4177,8 +4177,9 @@ section.quote:not(.t-near) .bg{background-image:none !important}
 @media (max-width:760px){
 
   /* 3. Topo: some ao rolar para baixo e volta ao rolar para cima */
-  #hdr{transition:transform .3s cubic-bezier(.2,.8,.2,1),background .3s,box-shadow .3s !important;will-change:transform}
-  html.t-hdr-hide #hdr{transform:translate3d(0,-100%,0)}
+  /* a linha do nome e do Agendar fica sempre; so a linha do menu recolhe */
+  #hdr .nav{max-height:52px;overflow-y:hidden;transition:max-height .3s cubic-bezier(.2,.8,.2,1),opacity .22s,margin .3s !important}
+  html.t-hdr-hide #hdr .nav{max-height:0 !important;opacity:0;margin-top:0 !important;pointer-events:none}
   /* areas de toque de 44px no menu */
   #hdr .nav{padding:0 4px !important;margin-top:4px !important}
   #hdr .nav a{display:inline-flex !important;align-items:center;min-height:44px;padding:0 2px !important}
