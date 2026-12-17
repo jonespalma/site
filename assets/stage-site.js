@@ -1923,7 +1923,9 @@ const FX_CONFIG = {
       const x = activeBtn.offsetLeft;
       const w = activeBtn.offsetWidth;
       if (w > 0) {
-        tabInd.style.translate = x.toFixed(1) + 'px 0';
+        const y = activeBtn.offsetTop - tabBtns[0].offsetTop;
+        tabInd.style.translate = x.toFixed(1) + 'px ' + y + 'px';
+        tabInd.style.height = activeBtn.offsetHeight + 'px';
         tabInd.style.width = w.toFixed(1) + 'px';
       }
     }

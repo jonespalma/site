@@ -4259,8 +4259,9 @@ section.quote:not(.t-near) .bg{background-image:none !important}
   .t-swipe b{animation-iteration-count:4}
 
   /* Areas de toque: abas do Legado e links do fim da pagina */
-  #legado .lg-tabs{gap:4px !important;padding-right:16px !important;scroll-padding-inline:16px;-webkit-overflow-scrolling:touch}
-  #legado .fx-lg-tab{min-height:40px !important;padding-top:0 !important;padding-bottom:0 !important;display:inline-flex !important;align-items:center;flex:0 0 auto}
+  #legado .fx-lg-tabs{display:grid !important;grid-template-columns:1fr 1fr;gap:4px !important;padding:4px !important;overflow:visible !important}
+  #legado .fx-lg-tab{min-height:40px !important;padding:0 8px !important;display:flex !important;align-items:center;justify-content:center;white-space:nowrap}
+  #legado .fx-lg-tab-ind{bottom:auto !important}
   .cta-night .t-cta-sec{gap:2px 18px !important}
   .cta-night .t-cta-sec a,#contato a.fx-link,#contato a.fx-link-wrap{display:inline-flex;align-items:center;min-height:44px}
   #contato a.fx-link-wrap{min-height:44px}
@@ -4268,7 +4269,7 @@ section.quote:not(.t-near) .bg{background-image:none !important}
   /* Faca o teste: so as notificacoes, sem a moldura do telefone */
   #teste #phone{width:100% !important;max-width:360px;height:auto !important;padding:0 !important;margin:0 auto;background:none !important;border-radius:0 !important;box-shadow:none !important;translate:none !important}
   #teste #phone .screen{height:auto !important;min-height:0 !important;padding:0 !important;background:none !important;border-radius:0 !important;overflow:visible !important}
-  #teste #phone .clock,#teste #phone .date{display:none !important}
+  #teste #phone .clock,#teste #phone .date,#teste #phone .screen::before,#teste #phone .screen::after{display:none !important}
   #teste #phone .ntfs{min-height:250px}
   #teste #phone .ntf:nth-last-child(n+4){display:none !important}
 
