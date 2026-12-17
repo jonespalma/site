@@ -7687,7 +7687,7 @@ const FX_CONFIG = {
       t0 = performance.now(); w = sheet.offsetWidth || 1;
       cur.style.willChange = 'translate, opacity';
       var c = tabs()[idx()];
-      if (c) c.dispatchEvent(new Event('mouseenter'));
+      if (c) c.dispatchEvent(new Event('focus'));
     }, { passive: true });
     sheet.addEventListener('touchmove', function (e) {
       if (!active) return;
