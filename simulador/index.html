@@ -188,10 +188,10 @@ th{font-family:var(--mono);color:var(--dim)}
 <h2>Como você recebe hoje?</h2>
 <p class="sub">Comparamos a sua estrutura com as alternativas.</p>
 <div class="grid">
-<div class="f"><label class="l" for="ativ">Atividade</label><select id="ativ" required><option value="">Selecione</option><option value="CONS">Serviços profissionais (saúde, consultoria, gestão, tecnologia, engenharia)</option><option value="MEDH">Saúde com equiparação hospitalar (cirurgias, exames, procedimentos)</option><option value="IV">Advocacia, construção civil, limpeza ou vigilância</option><option value="III">Outros serviços</option><option value="CONS">Não sei ou prefiro não informar</option></select><span class="err">Selecione a atividade.</span></div>
-<div class="f"><label class="l" for="atual">Forma de recebimento</label><select id="atual" required><option value="">Selecione</option><option value="PF">Como pessoa física (autônomo, carnê-leão)</option><option value="SN">Empresa no Simples Nacional</option><option value="LP">Empresa no Lucro Presumido</option><option value="LR">Empresa no Lucro Real</option></select><span class="err">Selecione uma opção.</span></div>
-<div class="f"><label class="l" for="fat">Faturamento bruto mensal</label><div class="money"><span>R$</span><input type="text" id="fat" inputmode="decimal" data-type="money" placeholder="40.000,00" required></div><span class="hint">O que você recebe pelo seu trabalho, antes de impostos.</span><span class="err">Informe um valor, por exemplo 40.000,00.</span></div>
-<div class="f"><label class="l" for="desp">Despesas mensais da atividade</label><div class="money"><span>R$</span><input type="text" id="desp" inputmode="decimal" data-type="money" placeholder="Opcional"></div><span class="hint">Aluguel, equipe, materiais. Em branco, zero.</span><span class="err">Valor inválido.</span></div>
+<div class="f" id="fAtiv"><label class="l" for="ativ">Atividade</label><select id="ativ" required><option value="">Selecione</option><option value="CONS">Serviços profissionais (saúde, consultoria, gestão, tecnologia, engenharia)</option><option value="MEDH">Saúde com equiparação hospitalar (cirurgias, exames, procedimentos)</option><option value="IV">Advocacia, construção civil, limpeza ou vigilância</option><option value="III">Outros serviços</option><option value="CONS">Não sei ou prefiro não informar</option></select><span class="err">Selecione a atividade.</span></div>
+<div class="f"><label class="l" for="atual">Forma de recebimento</label><select id="atual" required><option value="">Selecione</option><option value="CLT">Salário com carteira assinada (CLT)</option><option value="PF">Como pessoa física (autônomo, carnê-leão)</option><option value="SN">Empresa no Simples Nacional</option><option value="LP">Empresa no Lucro Presumido</option><option value="LR">Empresa no Lucro Real</option></select><span class="err">Selecione uma opção.</span></div>
+<div class="f"><label class="l" for="fat" id="fatLbl">Faturamento bruto mensal</label><div class="money"><span>R$</span><input type="text" id="fat" inputmode="decimal" data-type="money" placeholder="40.000,00" required></div><span class="hint" id="fatHint">O que você recebe pelo seu trabalho, antes de impostos.</span><span class="err">Informe um valor, por exemplo 40.000,00.</span></div>
+<div class="f" id="fDesp"><label class="l" for="desp">Despesas mensais da atividade</label><div class="money"><span>R$</span><input type="text" id="desp" inputmode="decimal" data-type="money" placeholder="Opcional"></div><span class="hint">Aluguel, equipe, materiais. Em branco, zero.</span><span class="err">Valor inválido.</span></div>
 </div>
 </div>
 
@@ -317,6 +317,15 @@ function pessoaJuridica(fat, desp, regime, ativ, plUser, issPct, credPis, dep){
   const carga = imp + patronal + t.inss + t.ir + irDiv + extra;
   return {ok, motivo, pl, imp, patronal, inss:t.inss, ir:t.ir, divid, irDiv, extra, liquido, carga, det};
 }
+/* assalariado (CLT): INSS progressivo do empregado e IR retido; PGBL deduz ate 12% da renda tributavel */
+const INSS_EMP = [[1621.00,.075],[2902.84,.09],[4354.27,.12],[8475.55,.14]];
+function inssEmpregado(sal){ let ant=0, t=0; for(const [lim,a] of INSS_EMP){ if(sal>ant) t += (Math.min(sal,lim)-ant)*a; ant=lim; } return t; }
+function irCLT(sal, deducaoExtra){ const inss=inssEmpregado(sal); const base=Math.min(sal-inss-deducaoExtra, sal-P.descSimplMes); return irComRedutor(sal, Math.max(0,base)); }
+function assalariado(sal){
+  const inss=inssEmpregado(sal), ir=irCLT(sal,0), extra=irpfmExtra(sal*12, ir*12)/12;
+  const pgbl=sal*.12, irPgbl=irCLT(sal,pgbl), extraPgbl=irpfmExtra(sal*12, irPgbl*12)/12;
+  return {ok:true, inss, ir, extra, liquido: sal-inss-ir-extra, carga: inss+ir+extra, pgbl, impAno:(ir+extra)*12, impAnoPgbl:(irPgbl+extraPgbl)*12};
+}
 function pessoaFisica(fat, desp, dep){
   const inss = Math.min(fat-desp, P.tetoINSS)*.20;
   const renda = Math.max(0, fat - desp);
@@ -334,6 +343,12 @@ function pessoaFisica(fat, desp, dep){
 /* ============ análises ============ */
 function anaTrib(){
   const fat=val("fat"), desp=val("desp"), ativ=$("ativ").value, atual=$("atual").value;
+  if(atual==="CLT"){
+    const c=assalariado(fat), ganhoAno=Math.max(0,c.impAno-c.impAnoPgbl), rel=c.liquido>0? ganhoAno/(c.liquido*12) : 0;
+    const score = ganhoAno<=1000 ? 90 : rel<.02 ? 75 : rel<.05 ? 55 : 35;
+    const head = ganhoAno>1000 ? `Com um plano PGBL, você pode deixar de pagar ${faixa(ganhoAno*.85, ganhoAno*1.15)} de imposto por ano.` : "Pelo informado, a tributação do seu salário já está bem ajustada.";
+    return {clt:true, score, head, c, ganhoAno, nome:"Imposto sobre a renda"};
+  }
   const regs = [["PF","Pessoa física"],["SN","Simples Nacional"],["LP","Lucro Presumido"],["LR","Lucro Real"]];
   const res = regs.map(([k,n])=>({k,n,r: k==="PF" ? pessoaFisica(fat,desp,0) : pessoaJuridica(fat,desp,k,ativ,null,P.issPadrao,0,0)})).filter(x=>x.r.ok);
   res.sort((a,b)=>b.r.liquido-a.r.liquido);
@@ -391,6 +406,8 @@ function validate(stepEl){
   if(stepEl.dataset.step==="contato"){ const c=$("lgpd").checked; $("lgpdBox").classList.toggle("bad",!c); ok=ok&&c; }
   return ok;
 }
+function ajustaCLT(){ const clt=$("atual").value==="CLT"; $("fAtiv").classList.toggle("hide",clt); $("ativ").required=!clt; $("fDesp").classList.toggle("hide",clt); if(clt) $("desp").value=""; $("fatLbl").textContent= clt ? "Salário bruto mensal" : "Faturamento bruto mensal"; $("fatHint").textContent= clt ? "O valor do holerite, antes dos descontos." : "O que você recebe pelo seu trabalho, antes de impostos."; }
+$("atual").addEventListener("change", ajustaCLT);
 function prefill(s){ if(s==="trib" && !$("ativ").value && ["MEDICO","EXECUTIVO","LIBERAL"].includes($("atuacao").value)) $("ativ").value="CONS"; }
 
 $("form").addEventListener("submit", e=>{
@@ -422,7 +439,7 @@ function previa(){
   if(m.includes("suc")) A.suc=anaSuc();
   const L=Object.values(A), score=Math.round(L.reduce((a,b)=>a+b.score,0)/L.length);
   A.score=score;
-  const locked = {trib:["Comparação entre pessoa física, Simples, Presumido e Real","Renda líquida mensal em cada estrutura","Qual estrutura faz mais sentido para o seu caso"], suc:["Custo detalhado: ITCMD, honorários e custas","Quanto uma organização sucessória economizaria","O que já fica fora do inventário"]};
+  const locked = {trib: A.trib&&A.trib.clt ? ["Imposto por ano hoje e com PGBL","Quanto aplicar no PGBL para o benefício máximo","Outras deduções que você pode usar"] : ["Comparação entre pessoa física, Simples, Presumido e Real","Renda líquida mensal em cada estrutura","Qual estrutura faz mais sentido para o seu caso"], suc:["Custo detalhado: ITCMD, honorários e custas","Quanto uma organização sucessória economizaria","O que já fica fora do inventário"]};
   $("previa").innerHTML = `<h2>Sua prévia está pronta</h2><p class="sub">Veja o que encontramos. O detalhamento fica no relatório completo.</p>
   ${scoreBlock(score,"Eficiência patrimonial")}
   ${Object.entries(A).filter(([k])=>k!=="score").map(([k,a])=>{ const [l,c]=st(a.score); return `<div class="pillar"><span class="tag ${c}">${l}</span><h3>${a.nome}</h3><p style="color:var(--tx);font-size:16px">${a.head}</p>
@@ -433,7 +450,11 @@ function previa(){
 function relatorio(){
   const nome=$("nome").value.trim().split(" ")[0];
   let h=`<h2>${esc(nome)}, aqui está o seu relatório</h2><p class="sub">Valores aproximados, em ordem de grandeza.</p>${scoreBlock(A.score,"Eficiência patrimonial")}`;
-  if(A.trib){ const t=A.trib, top=t.res[0].r.liquido;
+  if(A.trib && A.trib.clt){ const t=A.trib, c=t.c;
+    h+=`<div class="pillar"><span class="tag ${st(t.score)[1]}">${st(t.score)[0]}</span><h3>Imposto sobre a renda</h3><p style="color:var(--tx);font-size:16px">${t.head}</p>
+    <div class="kv"><div><small>Salário líquido hoje</small><b>~${mil(nice(c.liquido))}/mês</b></div><div><small>Imposto de renda por ano hoje</small><b>~${mil(nice(c.impAno))}</b></div><div><small>Com PGBL de ~${mil(nice(c.pgbl))}/mês</small><b>~${mil(nice(c.impAnoPgbl))}</b></div></div>
+    <p class="prem">Considera INSS do empregado, IRPF 2026 com a Lei 15.270/2025 e a dedução do PGBL de até 12% da renda tributável na declaração completa. O valor aplicado no PGBL continua sendo seu, investido para a aposentadoria. Não considera 13º, férias, dependentes nem outras deduções.</p></div>`; }
+  else if(A.trib){ const t=A.trib, top=t.res[0].r.liquido;
     h+=`<div class="pillar"><span class="tag ${st(t.score)[1]}">${st(t.score)[0]}</span><h3>Imposto sobre a renda</h3><p style="color:var(--tx);font-size:16px">${t.head}</p>
     <div style="display:flex;flex-direction:column;gap:12px;margin-top:20px">${t.res.map(x=>`<div><div style="display:flex;justify-content:space-between;gap:12px;font-size:14px;margin-bottom:6px"><span>${x.n}${x.k===t.now.k?' <span style="color:var(--dim)">· sua estrutura</span>':''}</span><span style="color:${x===t.res[0]?'var(--teal)':'var(--mut)'}">~${mil(nice(x.r.liquido))}/mês líquidos</span></div><div style="height:8px;border-radius:99px;background:#22323f"><div style="height:100%;width:${Math.max(4,x.r.liquido/top*100)}%;border-radius:99px;background:${x===t.res[0]?'var(--teal)':x.k===t.now.k?'var(--amber)':'#3a4b58'}"></div></div></div>`).join("")}</div>
     <p class="prem">Considera IRPF 2026 com a Lei 15.270/2025, pró-labore pela regra de cada regime, ISS de 5% e a tributação de dividendos acima de R$ 50 mil por mês. A escolha da estrutura depende também de custos de contabilidade, da sua atividade e de validação com um contador.</p></div>`; }
@@ -473,7 +494,7 @@ function enviarLead(){
     idade:val("idade",""), atuacao:txt("atuacao"), faixa:txt("faixa"), uf:$("uf")?$("uf").value:"",
     diagnosticos:[m.includes("trib")?"Renda":"",m.includes("suc")?"Sucessão":""].filter(Boolean).join(" + "),
     faturamento:m.includes("trib")?val("fat",""):"", despesas:m.includes("trib")?val("desp",""):"",
-    atividade:m.includes("trib")?txt("ativ"):"", recebimento:m.includes("trib")?txt("atual"):"",
+    atividade:m.includes("trib")&&$("atual").value!=="CLT"?txt("ativ"):"", recebimento:m.includes("trib")?txt("atual"):"",
     patrimonio:m.includes("suc")?val("pat",""):"", previdencia:m.includes("suc")?val("patPrev",""):"",
     regime:m.includes("suc")?(radio("meacao")==="1"?"Com meação":"Sem meação"):"",
     score:A.score, renda:A.trib?A.trib.head:"", sucessao:A.suc?A.suc.head:"",
