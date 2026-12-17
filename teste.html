@@ -4142,6 +4142,14 @@ html body .cta-night .btn[href*="wa.me"]:hover{background:var(--fx-gold-bright) 
 .sp-fichario .sp-fichario__current.is-out{opacity:0;transform:translateX(-34px);filter:none !important;transition:opacity .16s ease-in,transform .16s ease-in !important}
 .sp-fichario .sp-fichario__current.is-in{opacity:0;transform:translateX(34px);filter:none !important;transition:none !important}
 }
+/* Celular: menos espaco entre as partes da pagina */
+@media (max-width:760px){
+html body .sec{padding-top:48px !important;padding-bottom:48px !important}
+html body #topo.sec,html body #topo{padding-bottom:48px !important}
+html body #atuacao{padding-top:72px !important;padding-bottom:56px !important}
+html body section.quote{min-height:0 !important;height:auto !important;padding:84px 0 !important}
+html body .cta-night{padding-top:96px !important;padding-bottom:96px !important}
+}
 /* Rodape: selos de premiacao ao lado do Safra Invest */
 .lockup .lk-selos{display:flex;align-items:center;gap:clamp(10px,2vw,18px)}
 .lockup .lk-selo{display:block;width:clamp(54px,9vw,92px);height:auto;filter:drop-shadow(0 6px 16px rgba(0,0,0,.45))}
