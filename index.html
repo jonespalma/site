@@ -4126,6 +4126,15 @@ html body .cta-night .btn[href*="wa.me"]:hover{background:var(--fx-gold-bright) 
 #hdr .nav::-webkit-scrollbar{display:none}
 #hdr .nav a{white-space:nowrap;padding:4px 0 6px !important}
 }
+/* Fichario no celular: troca deslizando para o lado, sem desfoque; abas esmaecem so do lado com mais abas */
+@media (max-width:760px){
+.sp-fichario .sp-fichario__tabs{overflow-x:hidden !important;--fl:0px;--fr:0px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--fl),#000 calc(100% - var(--fr)),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 var(--fl),#000 calc(100% - var(--fr)),transparent 100%)}
+.sp-fichario .sp-fichario__tabs.fade-l{--fl:26px}
+.sp-fichario .sp-fichario__tabs.fade-r{--fr:26px}
+.sp-fichario .sp-fichario__current{transition:opacity .34s ease,transform .46s cubic-bezier(.2,.8,.2,1) !important;filter:none !important}
+.sp-fichario .sp-fichario__current.is-out{opacity:0;transform:translateX(-34px);filter:none !important;transition:opacity .16s ease-in,transform .16s ease-in !important}
+.sp-fichario .sp-fichario__current.is-in{opacity:0;transform:translateX(34px);filter:none !important;transition:none !important}
+}
 /* Rodape: selos de premiacao ao lado do Safra Invest */
 .lockup .lk-selos{display:flex;align-items:center;gap:clamp(10px,2vw,18px)}
 .lockup .lk-selo{display:block;width:clamp(54px,9vw,92px);height:auto;filter:drop-shadow(0 6px 16px rgba(0,0,0,.45))}
@@ -7448,7 +7457,7 @@ const FX_CONFIG = {
     { label: 'Previdência', d: 'M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6' },
     { label: 'Família',     d: 'M9 11a3 3 0 1 0 0-6a3 3 0 1 0 0 6zM3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M16 5.5a2.5 2.5 0 0 1 0 5M17 14c2.4.3 4 2.4 4 5' }
   ];
-  var INTERVAL = 1900;
+  var INTERVAL = window.matchMedia('(max-width:760px)').matches ? 2600 : 1900;
 
   document.querySelectorAll('[data-sp-fichario]').forEach(function (root) {
     var tabsEl = root.querySelector('[data-sp-tabs]');
@@ -7717,6 +7726,30 @@ const FX_CONFIG = {
     sheet.addEventListener('touchend', end);
     sheet.addEventListener('touchcancel', end);
     document.addEventListener('visibilitychange', function () { if (document.hidden) { active = false; reset(); } });
+  });
+})();
+/* Fichario no celular: depois de um toque, volta a passar sozinho; esmaecimento das abas conforme a posicao */
+(function () {
+  var mq = window.matchMedia('(max-width:760px)');
+  document.querySelectorAll('[data-sp-fichario]').forEach(function (root) {
+    var tabsEl = root.querySelector('[data-sp-tabs]');
+    if (!tabsEl) return;
+    var rt = null;
+    function resume() {
+      if (!mq.matches) return;
+      clearTimeout(rt);
+      rt = setTimeout(function () { tabsEl.dispatchEvent(new Event('mouseleave')); }, 4000);
+    }
+    root.addEventListener('touchend', resume, { passive: true });
+    root.addEventListener('touchcancel', resume, { passive: true });
+    function edges() {
+      var max = tabsEl.scrollWidth - tabsEl.clientWidth;
+      tabsEl.classList.toggle('fade-l', tabsEl.scrollLeft > 2);
+      tabsEl.classList.toggle('fade-r', tabsEl.scrollLeft < max - 2);
+    }
+    tabsEl.addEventListener('scroll', edges, { passive: true });
+    window.addEventListener('resize', edges);
+    edges();
   });
 })();
 /* Celular: bolinhas de posicao nas fileiras de deslizar */
