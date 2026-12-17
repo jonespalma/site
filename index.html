@@ -4126,6 +4126,8 @@ html body .cta-night .btn[href*="wa.me"]:hover{background:var(--fx-gold-bright) 
 #hdr .nav::-webkit-scrollbar{display:none}
 #hdr .nav a{white-space:nowrap;padding:4px 0 6px !important}
 }
+/* Fichario: sem a onda de clique dos botoes (vazava por cima das abas vizinhas ao deslizar) */
+.sp-fichario .fx-ripple{display:none !important}
 /* Fichario no celular: troca deslizando para o lado, sem desfoque; abas esmaecem so do lado com mais abas */
 @media (max-width:760px){
 .sp-fichario .sp-fichario__tabs{overflow-x:hidden !important;--fl:0px;--fr:0px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--fl),#000 calc(100% - var(--fr)),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 var(--fl),#000 calc(100% - var(--fr)),transparent 100%)}
