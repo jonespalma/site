@@ -1,33 +1,32 @@
 {
- "atualizado": "2026-12-17T16:53:05.517Z",
+ "atualizado": "2026-12-18T16:28:44.697Z",
  "calor": {
-  "Inflação": 4,
-  "Juros e Copom": 3,
-  "Dólar e câmbio": 2,
-  "Tributação": 2,
+  "Crédito e consumo": 3,
+  "China": 1,
   "Commodities": 1,
-  "Herança": 1
+  "Dividendos": 1,
+  "Tributação": 2
  },
  "itens": [
   {
-   "titulo": "Juros altos e inflação teimosa: o que esperar de 2027",
-   "link": "https://oespecialista.safra.com.br/pib-2027-bc-projecao-inflacao-juros-investidor/",
-   "data": "Thu, 17 Dec 2026 15:57:09 +0000",
-   "tema": "Inflação",
+   "titulo": "Reforma tributária: o que muda para empresas e consumidores",
+   "link": "https://oespecialista.safra.com.br/reforma-tributaria-o-que-muda/",
+   "data": "Thu, 17 Dec 2026 18:03:04 +0000",
+   "tema": "Tributação",
    "analise": false
   },
   {
-   "titulo": "Copom mantém juros em 13,75% para Natal e início de 2027",
-   "link": "https://oespecialista.safra.com.br/juros-natal-2026-selic-1375-cenario-2027/",
-   "data": "Wed, 09 Dec 2026 22:00:49 +0000",
-   "tema": "Juros e Copom",
+   "titulo": "IBS: o que é e como funciona o novo imposto sobre consumo",
+   "link": "https://oespecialista.safra.com.br/ibs-o-que-e-como-funciona/",
+   "data": "Thu, 17 Dec 2026 14:32:21 +0000",
+   "tema": "Crédito e consumo",
    "analise": false
   },
   {
-   "titulo": "O que é patrimônio líquido e como calcular o patrimônio pessoal",
-   "link": "https://oespecialista.safra.com.br/patrimonio-liquido-pessoal-como-calcular/",
-   "data": "Tue, 15 Dec 2026 19:31:07 +0000",
-   "tema": "Herança",
+   "titulo": "IBGE incorpora nova pesquisa de gastos ao IPCA a partir de janeiro de 2027",
+   "link": "https://oespecialista.safra.com.br/ibge-nova-estrutura-ipca/",
+   "data": "Fri, 18 Dec 2026 15:51:21 +0000",
+   "tema": null,
    "analise": false
   }
  ]
