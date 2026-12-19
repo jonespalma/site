@@ -1,32 +1,32 @@
 {
- "atualizado": "2026-12-18T16:28:44.697Z",
+ "atualizado": "2026-12-19T15:35:05.984Z",
  "calor": {
-  "Crédito e consumo": 3,
   "China": 1,
-  "Commodities": 1,
-  "Dividendos": 1,
-  "Tributação": 2
+  "Crédito e consumo": 1,
+  "Pacote fiscal": 1,
+  "Dólar e câmbio": 2,
+  "Dividendos": 2
  },
  "itens": [
+  {
+   "titulo": "Juros altos e inflação teimosa: o que esperar de 2027",
+   "link": "https://oespecialista.safra.com.br/pib-2027-bc-projecao-inflacao-juros-investidor/",
+   "data": "Thu, 17 Dec 2026 15:57:09 +0000",
+   "tema": "Dólar e câmbio",
+   "analise": false
+  },
+  {
+   "titulo": "Fundos imobiliários enfrentam nova tributação de forma gradual e desigual",
+   "link": "https://oespecialista.safra.com.br/tributacao-fundos-imobiliarios-impacto-gradual/",
+   "data": "Fri, 18 Dec 2026 18:43:56 +0000",
+   "tema": "Pacote fiscal",
+   "analise": false
+  },
   {
    "titulo": "Reforma tributária: o que muda para empresas e consumidores",
    "link": "https://oespecialista.safra.com.br/reforma-tributaria-o-que-muda/",
    "data": "Thu, 17 Dec 2026 18:03:04 +0000",
-   "tema": "Tributação",
-   "analise": false
-  },
-  {
-   "titulo": "IBS: o que é e como funciona o novo imposto sobre consumo",
-   "link": "https://oespecialista.safra.com.br/ibs-o-que-e-como-funciona/",
-   "data": "Thu, 17 Dec 2026 14:32:21 +0000",
    "tema": "Crédito e consumo",
-   "analise": false
-  },
-  {
-   "titulo": "IBGE incorpora nova pesquisa de gastos ao IPCA a partir de janeiro de 2027",
-   "link": "https://oespecialista.safra.com.br/ibge-nova-estrutura-ipca/",
-   "data": "Fri, 18 Dec 2026 15:51:21 +0000",
-   "tema": null,
    "analise": false
   }
  ]
