@@ -1,32 +1,34 @@
 {
- "atualizado": "2026-12-19T15:35:05.984Z",
+ "atualizado": "2026-12-20T15:47:58.658Z",
  "calor": {
-  "China": 1,
-  "Crédito e consumo": 1,
-  "Pacote fiscal": 1,
-  "Dólar e câmbio": 2,
-  "Dividendos": 2
+  "Herança": 1,
+  "Inflação": 1,
+  "Dividendos": 1,
+  "Tributação": 3,
+  "Juros e Copom": 1,
+  "Dólar e câmbio": 1,
+  "Crédito e consumo": 1
  },
  "itens": [
-  {
-   "titulo": "Juros altos e inflação teimosa: o que esperar de 2027",
-   "link": "https://oespecialista.safra.com.br/pib-2027-bc-projecao-inflacao-juros-investidor/",
-   "data": "Thu, 17 Dec 2026 15:57:09 +0000",
-   "tema": "Dólar e câmbio",
-   "analise": false
-  },
-  {
-   "titulo": "Fundos imobiliários enfrentam nova tributação de forma gradual e desigual",
-   "link": "https://oespecialista.safra.com.br/tributacao-fundos-imobiliarios-impacto-gradual/",
-   "data": "Fri, 18 Dec 2026 18:43:56 +0000",
-   "tema": "Pacote fiscal",
-   "analise": false
-  },
   {
    "titulo": "Reforma tributária: o que muda para empresas e consumidores",
    "link": "https://oespecialista.safra.com.br/reforma-tributaria-o-que-muda/",
    "data": "Thu, 17 Dec 2026 18:03:04 +0000",
-   "tema": "Crédito e consumo",
+   "tema": "Tributação",
+   "analise": false
+  },
+  {
+   "titulo": "Juros altos e inflação teimosa: o que esperar de 2027",
+   "link": "https://oespecialista.safra.com.br/pib-2027-bc-projecao-inflacao-juros-investidor/",
+   "data": "Thu, 17 Dec 2026 15:57:09 +0000",
+   "tema": "Juros e Copom",
+   "analise": false
+  },
+  {
+   "titulo": "O que é patrimônio líquido e como calcular o patrimônio pessoal",
+   "link": "https://oespecialista.safra.com.br/patrimonio-liquido-pessoal-como-calcular/",
+   "data": "Tue, 15 Dec 2026 19:31:07 +0000",
+   "tema": "Herança",
    "analise": false
   }
  ]
