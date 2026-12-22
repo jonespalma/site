@@ -1,18 +1,20 @@
 {
- "atualizado": "2026-12-21T19:55:44.067Z",
+ "atualizado": "2026-12-22T17:39:22.421Z",
  "calor": {
-  "Juros e Copom": 1,
-  "Tributação": 2,
-  "Crédito e consumo": 1,
+  "Crédito e consumo": 3,
+  "Commodities": 2,
+  "Inflação": 3,
+  "Juros e Copom": 2,
+  "Tributação": 3,
   "Dólar e câmbio": 1,
-  "Inflação": 1
+  "Dividendos": 1
  },
  "itens": [
   {
    "titulo": "Juros altos e inflação teimosa: o que esperar de 2027",
    "link": "https://oespecialista.safra.com.br/pib-2027-bc-projecao-inflacao-juros-investidor/",
    "data": "Thu, 17 Dec 2026 15:57:09 +0000",
-   "tema": "Juros e Copom",
+   "tema": "Inflação",
    "analise": false
   },
   {
@@ -23,10 +25,10 @@
    "analise": false
   },
   {
-   "titulo": "Galípolo reitera compromisso com meta de inflação e dólar cai 1,72%",
-   "link": "https://oespecialista.safra.com.br/dolar-cai-galipolo-meta-inflacao-pessoas-expostas/",
-   "data": "Thu, 17 Dec 2026 20:54:25 +0000",
-   "tema": "Inflação",
+   "titulo": "Como calcular quanto a compra parcelada no cartão custa em juros",
+   "link": "https://oespecialista.safra.com.br/juros-cartao-parcelado-como-calcular/",
+   "data": "Mon, 21 Dec 2026 20:06:04 +0000",
+   "tema": "Juros e Copom",
    "analise": false
   }
  ]
