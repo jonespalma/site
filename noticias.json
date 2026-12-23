@@ -1,27 +1,16 @@
 {
- "atualizado": "2026-12-22T17:39:22.421Z",
+ "atualizado": "2026-12-23T17:31:51.046Z",
  "calor": {
-  "Crédito e consumo": 3,
   "Commodities": 2,
-  "Inflação": 3,
-  "Juros e Copom": 2,
-  "Tributação": 3,
-  "Dólar e câmbio": 1,
-  "Dividendos": 1
+  "Juros e Copom": 3,
+  "Inflação": 6
  },
  "itens": [
   {
-   "titulo": "Juros altos e inflação teimosa: o que esperar de 2027",
-   "link": "https://oespecialista.safra.com.br/pib-2027-bc-projecao-inflacao-juros-investidor/",
-   "data": "Thu, 17 Dec 2026 15:57:09 +0000",
+   "titulo": "Prévia da inflação: alta de 0,67% em dezembro mantém pressão sobre o Copom",
+   "link": "https://oespecialista.safra.com.br/ipca-15-dezembro-2026-resultado-perspectivas/",
+   "data": "Wed, 23 Dec 2026 14:34:39 +0000",
    "tema": "Inflação",
-   "analise": false
-  },
-  {
-   "titulo": "Reforma tributária: o que muda para empresas e consumidores",
-   "link": "https://oespecialista.safra.com.br/reforma-tributaria-o-que-muda/",
-   "data": "Thu, 17 Dec 2026 18:03:04 +0000",
-   "tema": "Tributação",
    "analise": false
   },
   {
@@ -29,6 +18,13 @@
    "link": "https://oespecialista.safra.com.br/juros-cartao-parcelado-como-calcular/",
    "data": "Mon, 21 Dec 2026 20:06:04 +0000",
    "tema": "Juros e Copom",
+   "analise": false
+  },
+  {
+   "titulo": "El Niño atrasa plantio e Bahia concentra o risco da safra 2026/27",
+   "link": "https://oespecialista.safra.com.br/plantio-soja-milho-algodao-el-nino-bahia-safra-2026-27/",
+   "data": "Tue, 22 Dec 2026 21:15:48 +0000",
+   "tema": "Commodities",
    "analise": false
   }
  ]
