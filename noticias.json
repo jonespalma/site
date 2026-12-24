@@ -1,29 +1,30 @@
 {
- "atualizado": "2026-12-23T17:31:51.046Z",
+ "atualizado": "2026-12-24T17:26:04.583Z",
  "calor": {
-  "Commodities": 2,
-  "Juros e Copom": 3,
-  "Inflação": 6
+  "China": 2,
+  "Dividendos": 3,
+  "Tributação": 1,
+  "Commodities": 1
  },
  "itens": [
+  {
+   "titulo": "O que são proventos e como o investidor recebe o pagamento",
+   "link": "https://oespecialista.safra.com.br/o-que-sao-proventos/",
+   "data": "Tue, 22 Dec 2026 19:43:44 +0000",
+   "tema": "Dividendos",
+   "analise": false
+  },
+  {
+   "titulo": "Reforma tributária reduz imposto de aluguel em shoppings e melhora caixa",
+   "link": "https://oespecialista.safra.com.br/reforma-tributaria-aluguel-shoppings/",
+   "data": "Wed, 23 Dec 2026 20:29:47 +0000",
+   "tema": "Tributação",
+   "analise": false
+  },
   {
    "titulo": "Prévia da inflação: alta de 0,67% em dezembro mantém pressão sobre o Copom",
    "link": "https://oespecialista.safra.com.br/ipca-15-dezembro-2026-resultado-perspectivas/",
    "data": "Wed, 23 Dec 2026 14:34:39 +0000",
-   "tema": "Inflação",
-   "analise": false
-  },
-  {
-   "titulo": "Como calcular quanto a compra parcelada no cartão custa em juros",
-   "link": "https://oespecialista.safra.com.br/juros-cartao-parcelado-como-calcular/",
-   "data": "Mon, 21 Dec 2026 20:06:04 +0000",
-   "tema": "Juros e Copom",
-   "analise": false
-  },
-  {
-   "titulo": "El Niño atrasa plantio e Bahia concentra o risco da safra 2026/27",
-   "link": "https://oespecialista.safra.com.br/plantio-soja-milho-algodao-el-nino-bahia-safra-2026-27/",
-   "data": "Tue, 22 Dec 2026 21:15:48 +0000",
    "tema": "Commodities",
    "analise": false
   }
