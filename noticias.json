@@ -1,11 +1,9 @@
 {
- "atualizado": "2026-12-25T17:22:46.383Z",
+ "atualizado": "2026-12-26T16:37:16.241Z",
  "calor": {
+  "Inflação": 1,
   "China": 2,
-  "Dividendos": 2,
-  "Tributação": 1,
-  "Commodities": 1,
-  "Crédito e consumo": 1
+  "Tributação": 1
  },
  "itens": [
   {
@@ -16,17 +14,17 @@
    "analise": false
   },
   {
-   "titulo": "O que são proventos e como o investidor recebe o pagamento",
-   "link": "https://oespecialista.safra.com.br/o-que-sao-proventos/",
-   "data": "Tue, 22 Dec 2026 19:43:44 +0000",
-   "tema": "Dividendos",
-   "analise": false
-  },
-  {
    "titulo": "Prévia da inflação: alta de 0,67% em dezembro mantém pressão sobre o Copom",
    "link": "https://oespecialista.safra.com.br/ipca-15-dezembro-2026-resultado-perspectivas/",
    "data": "Wed, 23 Dec 2026 14:34:39 +0000",
-   "tema": "Commodities",
+   "tema": "Inflação",
+   "analise": false
+  },
+  {
+   "titulo": "O que avaliar antes de contratar private banking para planejamento sucessório",
+   "link": "https://oespecialista.safra.com.br/planejamento-sucessorio-private-banking-o-que-avaliar/",
+   "data": "Wed, 23 Dec 2026 19:31:26 +0000",
+   "tema": null,
    "analise": false
   }
  ]
