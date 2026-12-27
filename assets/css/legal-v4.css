@@ -1,3 +1,6 @@
+/* Georgia no iPhone e no computador (nada a baixar); no Android, Gelasio, com as mesmas medidas. */
+@font-face{font-family:"Titulos JV";font-style:normal;font-weight:400;font-display:swap;src:local("Georgia"),url(../fonts/titulos-normal.woff2) format("woff2")}
+@font-face{font-family:"Titulos JV";font-style:italic;font-weight:400;font-display:swap;src:local("Georgia Italic"),url(../fonts/titulos-italic.woff2) format("woff2")}
 :root {
   color-scheme: light;
   --legal-paper:#f1efe9;
@@ -6,7 +9,7 @@
   --legal-muted:#52636a;
   --legal-copper:#764f10;
   --legal-rule:#b9c5c9;
-  --legal-serif:Georgia,"Times New Roman",serif;
+  --legal-serif:"Titulos JV",Georgia,"Times New Roman",serif;
   --legal-sans:"Aptos","Segoe UI",system-ui,sans-serif;
   --legal-mono:"Cascadia Mono",Consolas,monospace;
   --legal-ease:cubic-bezier(.22,1,.36,1);

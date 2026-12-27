@@ -11,6 +11,8 @@
   // No primeiro carregamento, o cabeçalho já é transparente.
   // A restauração da rolagem chega pelo evento pageshow ou pelo próprio scroll.
   window.addEventListener('pageshow', () => requestAnimationFrame(syncMasthead));
+  // Economia de dados ligada no celular: fica a foto e o filme não é baixado.
+  if (navigator.connection?.saveData) document.querySelectorAll('[data-motion-video]').forEach((video) => video.removeAttribute('data-motion-video'));
   const sceneVideos = [...document.querySelectorAll('[data-motion-video]')];
   const visibleVideos = new Set();
 
@@ -19,8 +21,13 @@
     for (const video of sceneVideos) {
       const play = visibleVideos.has(video) && !document.hidden && !root.classList.contains('quiet');
       if (!play) video.pause();
-      else if (video.paused) video.play().catch(() => {});
+      else if (video.paused) video.play().catch(waitForTouch);
     }
+  }
+
+  // Com pouca energia, o iPhone recusa o filme automático: ele começa no primeiro toque.
+  function waitForTouch(error) {
+    if (error?.name === 'NotAllowedError') document.addEventListener('touchend', syncSceneVideos, { once: true, passive: true });
   }
 
   if (sceneVideos.length && 'IntersectionObserver' in window) {
@@ -38,6 +45,8 @@
   if (!window.CSS?.supports?.('mask-image', 'radial-gradient(#000,#fff)') && !window.CSS?.supports?.('-webkit-mask-image', 'radial-gradient(#000,#fff)')) root.classList.add('no-mask');
 
   // Abertura com o monograma: a cada página aberta e também na volta.
+  // No celular, só na primeira visita do dia (a página já marcou a data).
+  const skipOpening = () => matchMedia('(max-width: 600px)').matches;
   let openingTimer = 0;
   function finishOpening() {
     clearTimeout(openingTimer);
@@ -45,7 +54,7 @@
     if (opening) opening.hidden = true;
   }
   function playOpening() {
-    if (!opening) return;
+    if (!opening || skipOpening()) return;
     opening.hidden = true;
     void opening.offsetWidth;
     opening.hidden = false;
@@ -58,7 +67,7 @@
     });
     openingTimer = setTimeout(finishOpening, 2600);
     // O navegador pode guardar a página pronta: ela já fica coberta para a volta.
-    window.addEventListener('pagehide', () => { opening.hidden = false; });
+    window.addEventListener('pagehide', () => { if (!skipOpening()) opening.hidden = false; });
     window.addEventListener('pageshow', (event) => { if (event.persisted) playOpening(); });
     window.jvAbertura = playOpening;
   }
@@ -889,20 +898,8 @@
     v.addEventListener('timeupdate',played);
     v.addEventListener('ended',played);
   }
-  const motion=$('.motion');
-  function setMotion(flag,initial=false){
-    root.classList.toggle('quiet',flag);
-    motion.setAttribute('aria-pressed',String(flag));
-    motion.textContent=flag?'Restaurar movimento':'Reduzir movimento';
-    if(flag) document.querySelectorAll('video').forEach(v=>v.pause());
-    else if(!initial) document.querySelectorAll('[data-motion-video]').forEach(v=>{
-      const r=v.getBoundingClientRect();
-      if(r.bottom>0&&r.top<innerHeight&&!v.closest('.quiet')) v.play().catch(()=>{});
-    });
-    if(!initial) update();
-  }
-  motion.onclick=()=>{setMotion(!limited());try{localStorage.setItem('jv-motion',limited()?'quiet':'full')}catch{}};
-  try{setMotion(localStorage.getItem('jv-motion')==='quiet',true)}catch{}
+  // O botão "Reduzir movimento" saiu: quem o usou antes volta a ver os filmes.
+  try{localStorage.removeItem('jv-motion')}catch{}
   const stopped=new Set();
   document.addEventListener('visibilitychange',()=>{
     if(document.hidden) document.querySelectorAll('video').forEach(v=>{if(!v.paused){stopped.add(v);v.pause()}});
@@ -1115,6 +1112,43 @@
   showControls(false);
   small.addEventListener('change', () => showControls(controls.contains(document.activeElement)));
   more.addEventListener('click', () => showControls(controls.hidden));
+
+  // Celular: o Legado mostra o resultado e o gráfico; o resto abre com um toque.
+  const phone = matchMedia('(max-width: 600px)');
+  const display = $('.legacy-display');
+  const diagnosis = $('.legacy-diagnosis');
+  const details = $('.legacy-details');
+  const topics = $('.legacy-mais');
+  function showDetails(open) {
+    const short = phone.matches && !open;
+    if (short) $('#legacy-tab-overview').click();
+    display.classList.toggle('is-short', short);
+    topics.hidden = !short;
+    details.hidden = !phone.matches || short;
+  }
+  function fitPhone() {
+    if (phone.matches) $('.legacy-disclaimer').after(diagnosis);
+    else $('.legacy-controls').append(diagnosis);
+    showDetails(false);
+  }
+  fitPhone();
+  phone.addEventListener('change', fitPhone);
+  // Cada assunto abre direto na sua aba; "Menos detalhes" volta ao resumo.
+  const showDisplay = () => scrollTo({ top: display.getBoundingClientRect().top + scrollY - 84, behavior: 'instant' });
+  topics.addEventListener('click', (event) => {
+    const topic = event.target.closest('button');
+    if (!topic) return;
+    showDetails(true);
+    const tab = $('#legacy-tab-' + topic.dataset.legacyOpen);
+    tab.click();
+    tab.focus({ preventScroll: true });
+    showDisplay();
+  });
+  details.addEventListener('click', () => {
+    showDetails(false);
+    topics.firstElementChild.focus({ preventScroll: true });
+    showDisplay();
+  });
 
   const shortcut = $('#portraitHelp');
   const nav = $('#siteNav');

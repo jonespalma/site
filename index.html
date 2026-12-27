@@ -86,7 +86,7 @@ html.menu-open{overflow: hidden;}
 .eyebrow__mark{width: 24px;height: 1px;background: var(--copper);transform-origin: left center;}
 .hero .eyebrow__mark{flex: 0 0 auto;background: var(--copper);}
 h1, h2, h3, p, figure{margin-top: 0px;}
-.hero h1{margin: 0px 0px clamp(17px, 2.5vh, 24px);max-width: none;color: var(--paper);font: 400 clamp(46px, min(4.45vw, 7.4vh), 72px) / 1.04 Georgia, "Times New Roman", serif;letter-spacing: -0.04em;}
+.hero h1{margin: 0px 0px clamp(17px, 2.5vh, 24px);max-width: none;color: var(--paper);font: 400 clamp(46px, min(4.45vw, 7.4vh), 72px) / 1.04 "Titulos JV",Georgia, "Times New Roman", serif;letter-spacing: -0.04em;}
 .hero h1 .hero__line{display: block;overflow: hidden;width: auto;max-width: 100%;padding: 0.07em 0px 0.14em;margin: -0.07em 0px -0.14em;}
 .hero h1 .hero__line i{display: block;font-style: normal;transform: translateY(112%);animation: line-up 1000ms var(--ease-settle) both;}
 .hero h1 .hero__line:nth-child(1) i{animation-delay: 880ms;}
@@ -137,8 +137,11 @@ html:not(.menu-ready) .profile-hint{display: none;}
 @keyframes ledger-reveal{
   100%{opacity: 1;clip-path: inset(0px);}
 }
+/* Georgia no iPhone e no computador (nada a baixar); no Android, Gelasio, com as mesmas medidas. */
+@font-face{font-family:"Titulos JV";font-style:normal;font-weight:400;font-display:swap;src:local("Georgia"),url(assets/fonts/titulos-normal.woff2) format("woff2")}
+@font-face{font-family:"Titulos JV";font-style:italic;font-weight:400;font-display:swap;src:local("Georgia Italic"),url(assets/fonts/titulos-italic.woff2) format("woff2")}
 .abertura{position:fixed;inset:0;z-index:100;overflow:hidden;pointer-events:none;contain:layout style paint}
-.abertura[hidden]{display:none}
+.abertura[hidden],.sem-abertura .abertura{display:none}
 .abertura__painel{position:absolute;left:0;right:0;height:50.8%;backface-visibility:hidden}
 .abertura__painel--cima{top:0;background:linear-gradient(180deg,#040a10,#07121b);animation:abertura-cima 620ms cubic-bezier(.22,1,.36,1) 1190ms both}
 .abertura__painel--baixo{bottom:0;background:linear-gradient(0deg,#040a10,#07121b);animation:abertura-baixo 620ms cubic-bezier(.22,1,.36,1) 1190ms both}
@@ -243,7 +246,7 @@ body:has(dialog[open], .site-nav.is-open) .portrait-help{visibility: hidden;}
 .scene .eyebrow::before{content: "";width: 20px;height: 1px;display: inline-block;background: var(--copper);margin-right: 12px;vertical-align: middle;}
 .hero .eyebrow::before, .scene .eyebrow:has(.eyebrow__mark)::before{display: none;}
 @media (min-width: 1061px){#siteNav [href="#leituras"]{display: none;}}
-body{--g: max(6vw,(100vw - 1280px)/2);--metal: #e0a952;--type: Georgia,'Times New Roman',serif;}
+body{--g: max(6vw,(100vw - 1280px)/2);--metal: #e0a952;--type: 'Titulos JV',Georgia,'Times New Roman',serif;}
 @media (max-width: 900px){body{--g: 7vw;}}
 .b{--curve: cubic-bezier(.22,1,.36,1);}
 .b .hero__bg{opacity: var(--portrait,1);}
@@ -275,6 +278,15 @@ body{--g: max(6vw,(100vw - 1280px)/2);--metal: #e0a952;--type: Georgia,'Times Ne
   <script defer>
     const rootPage = document.documentElement;
     rootPage.classList.add('menu-ready', 'intro-active');
+    // No celular, a abertura aparece só na primeira visita do dia.
+    try {
+      const today = new Date().toDateString();
+      if (matchMedia('(max-width:600px)').matches && localStorage.getItem('jv-abertura') === today) {
+        rootPage.classList.add('sem-abertura');
+        rootPage.classList.remove('intro-active');
+      }
+      localStorage.setItem('jv-abertura', today);
+    } catch {}
     document.addEventListener('DOMContentLoaded', () => {
       if (!document.getElementById('menuToggle')?.hasAttribute('data-ready')) rootPage.classList.remove('menu-ready');
     }, { once: true });
@@ -470,6 +482,12 @@ body{--g: max(6vw,(100vw - 1280px)/2);--metal: #e0a952;--type: Georgia,'Times Ne
                 </div>
               </section>
             </div>
+            <div class="legacy-mais" hidden>
+              <button type="button" data-legacy-open="projection"><b>Projeção</b><small>Cenários e renda mensal em cada marco</small></button>
+              <button type="button" data-legacy-open="portfolio"><b>Carteira</b><small>Alocação ilustrativa para cada perfil</small></button>
+              <button type="button" data-legacy-open="protection"><b>Proteção &amp; sucessão</b><small>Pilares da família e custos estimados</small></button>
+            </div>
+            <button type="button" class="legacy-details" hidden>Menos detalhes</button>
           </div>
         </div>
         <p class="legacy-disclaimer">Simulação educativa e ilustrativa, com retorno real hipotético de 4% a.a. Não é promessa de resultado nem recomendação de investimento.</p>
@@ -571,7 +589,7 @@ body{--g: max(6vw,(100vw - 1280px)/2);--metal: #e0a952;--type: Georgia,'Times Ne
       <div class="page-wrap" data-reveal>
         <h2 id="ctaTitle">Vamos montar o seu plano?</h2>
         <p>Uma primeira conversa, sem compromisso, para entender onde você está e onde quer chegar.</p>
-        <div><a class="action action--primary" href="https://wa.me/5519982563476?text=Ol%C3%A1%2C%20Jo%C3%A3o%20Victor%21%20Vim%20pelo%20seu%20site%20e%20gostaria%20de%20agendar%20uma%20conversa.">Agendar conversa no WhatsApp <span aria-hidden="true">↗</span></a><a class="action action--quiet" href="simulador/index.html">ou faça o diagnóstico gratuito (3 min)</a><a class="action action--quiet" href="mailto:joao.palma@evyaninvest.com.br">Enviar e-mail <span aria-hidden="true">↗</span></a></div>
+        <div><a class="action action--primary" href="https://wa.me/5519982563476?text=Ol%C3%A1%2C%20Jo%C3%A3o%20Victor%21%20Vim%20pelo%20seu%20site%20e%20gostaria%20de%20agendar%20uma%20conversa.">Agendar conversa no WhatsApp <span aria-hidden="true">↗</span></a><a class="action action--quiet" href="simulador/index.html">ou faça o diagnóstico gratuito (3 min)</a><a class="action action--quiet cta-email" href="mailto:joao.palma@evyaninvest.com.br">Enviar e-mail <span aria-hidden="true">↗</span></a></div>
       </div>
     </section>
 
@@ -595,7 +613,7 @@ body{--g: max(6vw,(100vw - 1280px)/2);--metal: #e0a952;--type: Georgia,'Times Ne
 <div class="footer-links">
 <div class="page-wrap">
 <span>© 2026 João Victor Palma · Evyan Investimentos</span>
-<span><a href="simulador/index.html">Diagnóstico gratuito</a><a href="privacidade.html">Política de privacidade</a></span><button class="motion" type="button" aria-pressed="false">Reduzir movimento</button>
+<span><a href="simulador/index.html">Diagnóstico gratuito</a><a href="privacidade.html">Política de privacidade</a></span>
 </div>
 </div>
 <div>

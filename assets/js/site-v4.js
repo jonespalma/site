@@ -11,6 +11,8 @@
   // No primeiro carregamento, o cabeçalho já é transparente.
   // A restauração da rolagem chega pelo evento pageshow ou pelo próprio scroll.
   window.addEventListener('pageshow', () => requestAnimationFrame(syncMasthead));
+  // Economia de dados ligada no celular: fica a foto e o filme não é baixado.
+  if (navigator.connection?.saveData) document.querySelectorAll('[data-motion-video]').forEach((video) => video.removeAttribute('data-motion-video'));
   const sceneVideos = [...document.querySelectorAll('[data-motion-video]')];
   const visibleVideos = new Set();
 
@@ -19,8 +21,13 @@
     for (const video of sceneVideos) {
       const play = visibleVideos.has(video) && !document.hidden && !root.classList.contains('quiet');
       if (!play) video.pause();
-      else if (video.paused) video.play().catch(() => {});
+      else if (video.paused) video.play().catch(waitForTouch);
     }
+  }
+
+  // Com pouca energia, o iPhone recusa o filme automático: ele começa no primeiro toque.
+  function waitForTouch(error) {
+    if (error?.name === 'NotAllowedError') document.addEventListener('touchend', syncSceneVideos, { once: true, passive: true });
   }
 
   if (sceneVideos.length && 'IntersectionObserver' in window) {
@@ -38,6 +45,8 @@
   if (!window.CSS?.supports?.('mask-image', 'radial-gradient(#000,#fff)') && !window.CSS?.supports?.('-webkit-mask-image', 'radial-gradient(#000,#fff)')) root.classList.add('no-mask');
 
   // Abertura com o monograma: a cada página aberta e também na volta.
+  // No celular, só na primeira visita do dia (a página já marcou a data).
+  const skipOpening = () => matchMedia('(max-width: 600px)').matches;
   let openingTimer = 0;
   function finishOpening() {
     clearTimeout(openingTimer);
@@ -45,7 +54,7 @@
     if (opening) opening.hidden = true;
   }
   function playOpening() {
-    if (!opening) return;
+    if (!opening || skipOpening()) return;
     opening.hidden = true;
     void opening.offsetWidth;
     opening.hidden = false;
@@ -58,7 +67,7 @@
     });
     openingTimer = setTimeout(finishOpening, 2600);
     // O navegador pode guardar a página pronta: ela já fica coberta para a volta.
-    window.addEventListener('pagehide', () => { opening.hidden = false; });
+    window.addEventListener('pagehide', () => { if (!skipOpening()) opening.hidden = false; });
     window.addEventListener('pageshow', (event) => { if (event.persisted) playOpening(); });
     window.jvAbertura = playOpening;
   }

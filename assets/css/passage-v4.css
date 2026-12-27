@@ -1,6 +1,6 @@
 /* Abertura com o monograma, igual à do site publicado. */
 .abertura{position:fixed;inset:0;z-index:100;overflow:hidden;pointer-events:none;contain:layout style paint}
-.abertura[hidden]{display:none}
+.abertura[hidden],.sem-abertura .abertura{display:none}
 .abertura__painel{position:absolute;left:0;right:0;height:50.8%;backface-visibility:hidden}
 .abertura__painel--cima{top:0;background:linear-gradient(180deg,#040a10,#07121b);animation:abertura-cima 620ms cubic-bezier(.22,1,.36,1) 1190ms both}
 .abertura__painel--baixo{bottom:0;background:linear-gradient(0deg,#040a10,#07121b);animation:abertura-baixo 620ms cubic-bezier(.22,1,.36,1) 1190ms both}
