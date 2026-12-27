@@ -1,0 +1,20 @@
+/* Abertura com o monograma, igual à do site publicado. */
+.abertura{position:fixed;inset:0;z-index:100;overflow:hidden;pointer-events:none;contain:layout style paint}
+.abertura[hidden]{display:none}
+.abertura__painel{position:absolute;left:0;right:0;height:50.8%;backface-visibility:hidden}
+.abertura__painel--cima{top:0;background:linear-gradient(180deg,#040a10,#07121b);animation:abertura-cima 620ms cubic-bezier(.22,1,.36,1) 1190ms both}
+.abertura__painel--baixo{bottom:0;background:linear-gradient(0deg,#040a10,#07121b);animation:abertura-baixo 620ms cubic-bezier(.22,1,.36,1) 1190ms both}
+.abertura__linha{position:absolute;left:6%;right:6%;top:50%;height:1px;margin-top:-.5px;background:linear-gradient(90deg,transparent,rgba(59,147,214,.55) 26%,rgba(102,179,239,.92) 50%,rgba(59,147,214,.55) 74%,transparent);box-shadow:0 0 18px rgba(59,147,214,.35);animation:abertura-linha 480ms cubic-bezier(.22,1,.36,1) backwards,abertura-some 280ms ease-out 890ms forwards}
+.abertura__marca{box-sizing:border-box;position:absolute;inset:0;margin:auto;width:96px;height:96px;max-width:none;padding:14px;border:1px solid #fff;border-radius:4px;background:#07121b;box-shadow:0 18px 44px rgba(0,0,0,.55);object-fit:contain;animation:abertura-marca 400ms cubic-bezier(.22,1,.36,1) 120ms backwards,abertura-some 280ms cubic-bezier(.4,0,1,1) 900ms forwards}
+@media(max-width:600px){.abertura__marca{width:84px;height:84px;padding:12px}}
+@keyframes abertura-cima{from{transform:none}to{transform:translate3d(0,-104%,0)}}
+@keyframes abertura-baixo{from{transform:none}to{transform:translate3d(0,104%,0)}}
+@keyframes abertura-linha{from{transform:scaleX(0);opacity:0}}
+@keyframes abertura-marca{from{opacity:0}}
+@keyframes abertura-some{to{opacity:0}}
+@media(prefers-reduced-motion:reduce){.abertura{animation:abertura-some 400ms ease-out 900ms forwards}.abertura *{animation:none}.abertura__linha{display:none}}
+
+/* Continuidade da margem da home nas páginas de leitura e diagnóstico. */
+body:not(:has(.spine)) main { position: relative; }
+body:not(:has(.spine)) main::before { content: ""; position: absolute; left: clamp(-34px,-2.6vw,-10px); top: 0; bottom: 0; width: 1px; pointer-events: none; background: #cd9338; opacity: .6; transform-origin: top; animation: page-rule 1200ms cubic-bezier(.22,1,.36,1) both; }
+@keyframes page-rule { from { transform: scaleY(0); } to { transform: scaleY(1); } }
