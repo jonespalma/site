@@ -53,18 +53,20 @@
         photo.src = video.poster;
         Object.assign(photo.style, { objectPosition, filter });
         video.after(photo);
-        let last = 0;
-        let moving = 0;
-        const watch = () => {
-          if (video.paused) return;
-          moving = video.currentTime > last ? moving + 1 : 0;
-          last = video.currentTime;
-          if (moving > 5) photo.classList.add('is-gone');
-          else requestAnimationFrame(watch);
-        };
-        video.addEventListener('playing', () => { last = video.currentTime; moving = 0; watch(); });
+        // A foto sai quando o relógio do filme anda. No iPhone esse relógio anda em degraus,
+        // então basta ter avançado; e, se ele não avisar, a foto sai assim mesmo logo depois de começar.
+        let from = 0;
+        let timer = 0;
+        const reveal = () => { if (!video.paused) photo.classList.add('is-gone'); };
+        video.addEventListener('playing', () => {
+          from = video.currentTime;
+          clearTimeout(timer);
+          timer = setTimeout(reveal, 600);
+        });
+        video.addEventListener('timeupdate', () => { if (video.currentTime > from + .05) reveal(); });
         // Longe da tela, o filme volta ao começo, já com a foto por cima.
         video.addEventListener('pause', () => {
+          clearTimeout(timer);
           if (visibleVideos.has(video) || document.hidden) return;
           photo.classList.remove('is-gone');
           video.currentTime = 0;
@@ -101,6 +103,10 @@
         ahead.observe(scene);
         near.observe(scene);
       }
+      // Se o navegador recusar ou interromper o começo, tenta de novo sozinho enquanto o filme está na tela.
+      setInterval(() => {
+        if (visibleVideos.size && [...visibleVideos].some((video) => video.paused)) syncSceneVideos();
+      }, 400);
       const first = () => prepare(sceneVideos[0]);
       const start = () => {
         // As fotos de capa são leves: ficam prontas para quem pula direto pelo menu.
