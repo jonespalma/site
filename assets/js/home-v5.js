@@ -39,6 +39,30 @@
       syncSceneVideos();
     }, { threshold: .16 });
     for (const video of sceneVideos) videoObserver.observe(video);
+
+    // No celular, o filme é baixado antes de a pessoa chegar nele, para já aparecer rodando:
+    // o primeiro assim que ela começa a rolar, os outros a três telas de distância.
+    if (matchMedia('(max-width: 900px)').matches) {
+      const prepare = (video) => {
+        if (video.dataset.ready) return;
+        video.dataset.ready = '1';
+        video.loading = 'eager';
+        video.removeAttribute('loading');
+        video.preload = 'auto';
+        // O iPhone só baixa de verdade quando o filme é mandado rodar.
+        video.play().then(() => { if (!visibleVideos.has(video)) video.pause(); }).catch(() => {});
+      };
+      const ahead = new IntersectionObserver((entries) => {
+        for (const entry of entries) if (entry.isIntersecting) {
+          ahead.unobserve(entry.target);
+          entry.target.querySelectorAll('[data-motion-video]').forEach(prepare);
+        }
+      }, { rootMargin: '300% 0px' });
+      for (const video of sceneVideos) ahead.observe(video.closest('section') || video);
+      const first = () => prepare(sceneVideos[0]);
+      const start = () => { if (window.scrollY > 8) first(); else window.addEventListener('scroll', first, { once: true, passive: true }); };
+      if (document.readyState === 'complete') start(); else window.addEventListener('load', start, { once: true });
+    }
   }
 
   // A foto do início usa máscara; sem suporte, o CSS troca por um corte simples.
