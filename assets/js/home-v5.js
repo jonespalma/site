@@ -15,11 +15,12 @@
   if (navigator.connection?.saveData) document.querySelectorAll('[data-motion-video]').forEach((video) => video.removeAttribute('data-motion-video'));
   const sceneVideos = [...document.querySelectorAll('[data-motion-video]')];
   const visibleVideos = new Set();
+  const nearVideos = new Set();
 
   // Os filmes repetem sem fim enquanto estão à vista.
   function syncSceneVideos() {
     for (const video of sceneVideos) {
-      const play = visibleVideos.has(video) && !document.hidden && !root.classList.contains('quiet');
+      const play = (visibleVideos.has(video) || nearVideos.has(video)) && !document.hidden && !root.classList.contains('quiet');
       if (!play) video.pause();
       else if (video.paused) video.play().catch(waitForTouch);
     }
@@ -40,17 +41,46 @@
     }, { threshold: .16 });
     for (const video of sceneVideos) videoObserver.observe(video);
 
-    // No celular, o filme é baixado antes de a pessoa chegar nele, para já aparecer rodando:
-    // o primeiro assim que ela começa a rolar, os outros a três telas de distância.
+    // No celular, o filme é baixado antes de a pessoa chegar nele e já entra na tela em movimento.
+    // Por cima fica a foto de capa, que só se dissolve quando o filme está mesmo rodando:
+    // assim não aparece nem a troca da foto pelo filme, nem a espera do primeiro quadro.
     if (matchMedia('(max-width: 900px)').matches) {
+      const cover = (video) => {
+        const photo = new Image();
+        const { objectPosition, filter } = getComputedStyle(video);
+        photo.className = 'filme-capa';
+        photo.alt = '';
+        photo.src = video.poster;
+        Object.assign(photo.style, { objectPosition, filter });
+        video.after(photo);
+        let last = 0;
+        let moving = 0;
+        const watch = () => {
+          if (video.paused) return;
+          moving = video.currentTime > last ? moving + 1 : 0;
+          last = video.currentTime;
+          if (moving > 5) photo.classList.add('is-gone');
+          else requestAnimationFrame(watch);
+        };
+        video.addEventListener('playing', () => { last = video.currentTime; moving = 0; watch(); });
+        // Longe da tela, o filme volta ao começo, já com a foto por cima.
+        video.addEventListener('pause', () => {
+          if (visibleVideos.has(video) || document.hidden) return;
+          photo.classList.remove('is-gone');
+          video.currentTime = 0;
+        });
+      };
       const prepare = (video) => {
         if (video.dataset.ready) return;
         video.dataset.ready = '1';
+        const scene = video.closest('section');
+        if (scene) scene.style.contentVisibility = 'visible';
+        cover(video);
         video.loading = 'eager';
         video.removeAttribute('loading');
         video.preload = 'auto';
         // O iPhone só baixa de verdade quando o filme é mandado rodar.
-        video.play().then(() => { if (!visibleVideos.has(video)) video.pause(); }).catch(() => {});
+        video.play().then(() => { if (!visibleVideos.has(video) && !nearVideos.has(video)) video.pause(); }).catch(() => {});
       };
       const ahead = new IntersectionObserver((entries) => {
         for (const entry of entries) if (entry.isIntersecting) {
@@ -58,9 +88,25 @@
           entry.target.querySelectorAll('[data-motion-video]').forEach(prepare);
         }
       }, { rootMargin: '300% 0px' });
-      for (const video of sceneVideos) ahead.observe(video.closest('section') || video);
+      const near = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          for (const video of entry.target.querySelectorAll('[data-motion-video]')) {
+            if (entry.isIntersecting) { prepare(video); nearVideos.add(video); } else nearVideos.delete(video);
+          }
+        }
+        syncSceneVideos();
+      }, { rootMargin: '100% 0px' });
+      for (const video of sceneVideos) {
+        const scene = video.closest('section') || video.parentElement;
+        ahead.observe(scene);
+        near.observe(scene);
+      }
       const first = () => prepare(sceneVideos[0]);
-      const start = () => { if (window.scrollY > 8) first(); else window.addEventListener('scroll', first, { once: true, passive: true }); };
+      const start = () => {
+        // As fotos de capa são leves: ficam prontas para quem pula direto pelo menu.
+        for (const video of sceneVideos) new Image().src = video.poster;
+        if (window.scrollY > 8) first(); else window.addEventListener('scroll', first, { once: true, passive: true });
+      };
       if (document.readyState === 'complete') start(); else window.addEventListener('load', start, { once: true });
     }
   }
