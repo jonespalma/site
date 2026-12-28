@@ -16,3 +16,11 @@
  .bio .guia-topo{background:linear-gradient(rgba(8,19,26,.85),transparent);padding-bottom:26px}
  .bio .guia-abre{padding-top:clamp(132px,40vw,330px);padding-bottom:30px}
 }
+.bio .guia-fim{border-top:0}
+@media(min-width:861px){
+ .bio{position:relative;isolation:isolate;display:flex;flex-direction:column;min-height:100vh}
+ .bio .guia-tela{position:static;isolation:auto;overflow:visible;flex:1}
+ .bio .guia-abre{padding-bottom:28px}
+ .bio .guia-fim{padding-top:0}
+ .bio .guia-fim{max-width:calc(var(--margem)*2 + min(600px,46vw))}
+}
