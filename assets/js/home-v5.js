@@ -1119,6 +1119,8 @@
   const diagnosis = $('.legacy-diagnosis');
   const details = $('.legacy-details');
   const topics = $('.legacy-mais');
+  const legalText = $('#legalTexto');
+  const legalMore = $('.legal-mais');
   function showDetails(open) {
     const short = phone.matches && !open;
     if (short) $('#legacy-tab-overview').click();
@@ -1126,10 +1128,18 @@
     topics.hidden = !short;
     details.hidden = !phone.matches || short;
   }
+  function showLegal(open) {
+    const short = phone.matches && !open;
+    legalText.classList.toggle('is-short', short);
+    legalMore.hidden = !phone.matches;
+    legalMore.setAttribute('aria-expanded', String(!short));
+    legalMore.textContent = short ? 'Ler o texto legal completo' : 'Recolher o texto legal';
+  }
   function fitPhone() {
     if (phone.matches) $('.legacy-disclaimer').after(diagnosis);
     else $('.legacy-controls').append(diagnosis);
     showDetails(false);
+    showLegal(false);
   }
   fitPhone();
   phone.addEventListener('change', fitPhone);
@@ -1149,6 +1159,9 @@
     topics.firstElementChild.focus({ preventScroll: true });
     showDisplay();
   });
+
+  legalMore.addEventListener('click', () => showLegal(legalText.classList.contains('is-short')));
+  legalText.addEventListener('focusin', () => showLegal(true));
 
   const shortcut = $('#portraitHelp');
   const nav = $('#siteNav');
