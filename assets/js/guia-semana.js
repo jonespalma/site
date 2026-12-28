@@ -1,4 +1,4 @@
-// Guia da semana na página da bio (/instagram). Acompanha o post principal de segunda.
+// Guia da semana na página da bio (/instagram). Acompanha o post principal da semana.
 // Para mudar: edite a lista. Vale a última linha com data já alcançada, no horário de Brasília.
 // O texto do index.html (checklist) é o que aparece antes da primeira data.
 const guias = {
@@ -9,7 +9,7 @@ const guias = {
   imposto: 'Imposto mínimo em 2027: faça a conta'
 };
 const semanas = [
-  ['2027-01-11', 'dolar'],
+  ['2027-01-06', 'dolar'],
   ['2027-01-25', 'selic'],
   ['2027-02-08', 'checklist'],
   ['2027-02-15', 'erros'],
