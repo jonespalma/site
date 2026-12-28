@@ -1,20 +1,20 @@
 /* Página da bio do Instagram (/instagram). Usa a base de guia.css. */
 .bio .guia-texto>p:not([class]){margin:12px 0 20px}
-.bio-links{display:grid;gap:10px}
-.bio-links a{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:66px;padding:10px 18px;border:1px solid #5a7079;color:var(--papel);text-decoration:none}
+.bio-links{display:grid;gap:8px}
+.bio-links a{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;padding:8px 18px;border:1px solid #5a7079;color:var(--papel);text-decoration:none}
 .bio-links span{display:grid;gap:3px}
 .bio-links b{font-size:17px;font-weight:600;line-height:1.25}
 .bio-links small{color:#a8bac2;font-size:14px;line-height:1.3}
 .bio-links i{color:var(--amarelo);font-size:20px;font-style:normal}
-.bio-links .bio-principal{min-height:74px;border-color:var(--amarelo);background:var(--amarelo);color:#1a1206}
+.bio-links .bio-principal{min-height:68px;border-color:var(--amarelo);background:var(--amarelo);color:#1a1206}
 .bio-links .bio-principal small{color:#3d2c0c}
 .bio-links .bio-principal i{color:inherit}
 @media(hover:hover){.bio-links a:hover{border-color:var(--amarelo)}.bio-links .bio-principal:hover{background:#efc275}}
 @media(max-width:860px){
  .bio .guia-tela{position:relative;isolation:isolate}
- .bio .guia-foto{display:block;position:absolute;z-index:-1;inset:0 0 auto;width:100%;height:clamp(290px,90vw,560px);object-fit:cover;object-position:50% 12%;-webkit-mask-image:linear-gradient(#000 52%,transparent);mask-image:linear-gradient(#000 52%,transparent)}
+ .bio .guia-foto{display:block;position:absolute;z-index:-1;inset:0 0 auto;width:100%;height:clamp(290px,84vw,560px);object-fit:cover;object-position:50% 12%;-webkit-mask-image:linear-gradient(#000 52%,transparent);mask-image:linear-gradient(#000 52%,transparent)}
  .bio .guia-topo{background:linear-gradient(rgba(8,19,26,.85),transparent);padding-bottom:26px}
- .bio .guia-abre{padding-top:clamp(132px,40vw,330px);padding-bottom:30px}
+ .bio .guia-abre{padding-top:clamp(112px,33vw,330px);padding-bottom:30px}
 }
 .bio .guia-fim{border-top:0}
 @media(min-width:861px){
