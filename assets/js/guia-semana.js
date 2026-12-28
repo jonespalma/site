@@ -9,8 +9,8 @@ const guias = {
   imposto: 'Imposto mínimo em 2027: faça a conta'
 };
 const semanas = [
-  ['2027-01-04', 'dolar'],
-  ['2027-01-18', 'selic'],
+  ['2027-01-11', 'dolar'],
+  ['2027-01-25', 'selic'],
   ['2027-02-08', 'checklist'],
   ['2027-02-15', 'erros'],
   ['2027-02-22', 'imposto']
