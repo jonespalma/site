@@ -1,31 +1,31 @@
 {
- "atualizado": "2026-12-27T17:04:41.146Z",
+ "atualizado": "2026-12-28T21:04:55.100Z",
  "calor": {
-  "China": 2,
-  "Pacote fiscal": 1,
-  "Inflação": 2,
-  "Dividendos": 1
+  "Dólar e câmbio": 3,
+  "Commodities": 1,
+  "Juros e Copom": 1,
+  "Tributação": 1
  },
  "itens": [
   {
    "titulo": "Prévia da inflação: alta de 0,67% em dezembro mantém pressão sobre o Copom",
    "link": "https://oespecialista.safra.com.br/ipca-15-dezembro-2026-resultado-perspectivas/",
    "data": "Wed, 23 Dec 2026 14:34:39 +0000",
-   "tema": "Inflação",
+   "tema": "Juros e Copom",
    "analise": false
   },
   {
-   "titulo": "O que são proventos e como o investidor recebe o pagamento",
-   "link": "https://oespecialista.safra.com.br/o-que-sao-proventos/",
-   "data": "Tue, 22 Dec 2026 19:43:44 +0000",
-   "tema": "Dividendos",
+   "titulo": "Risco-país do Brasil cai para 141 pontos em contratos de cinco anos",
+   "link": "https://oespecialista.safra.com.br/risco-pais-brasil-cds-cinco-anos/",
+   "data": "Mon, 28 Dec 2026 18:16:51 +0000",
+   "tema": "Dólar e câmbio",
    "analise": false
   },
   {
-   "titulo": "Reforma tributária reduz imposto de aluguel em shoppings e melhora caixa",
-   "link": "https://oespecialista.safra.com.br/reforma-tributaria-aluguel-shoppings/",
-   "data": "Wed, 23 Dec 2026 20:29:47 +0000",
-   "tema": null,
+   "titulo": "Estados vencem 70% das decisões sobre o imposto sobre imposto da reforma",
+   "link": "https://oespecialista.safra.com.br/decisoes-justica-ibs-cbs-base-icms/",
+   "data": "Mon, 28 Dec 2026 18:36:41 +0000",
+   "tema": "Tributação",
    "analise": false
   }
  ]
