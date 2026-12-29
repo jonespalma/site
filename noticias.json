@@ -1,31 +1,30 @@
 {
- "atualizado": "2026-12-28T21:04:55.100Z",
+ "atualizado": "2026-12-29T18:16:01.438Z",
  "calor": {
-  "Dólar e câmbio": 3,
-  "Commodities": 1,
   "Juros e Copom": 1,
-  "Tributação": 1
+  "Inflação": 2,
+  "Herança": 1
  },
  "itens": [
   {
-   "titulo": "Prévia da inflação: alta de 0,67% em dezembro mantém pressão sobre o Copom",
-   "link": "https://oespecialista.safra.com.br/ipca-15-dezembro-2026-resultado-perspectivas/",
-   "data": "Wed, 23 Dec 2026 14:34:39 +0000",
+   "titulo": "Como ler a agenda de indicadores econômicos que move a bolsa e os juros",
+   "link": "https://oespecialista.safra.com.br/como-ler-agenda-indicadores-economicos/",
+   "data": "Tue, 29 Dec 2026 17:19:47 +0000",
    "tema": "Juros e Copom",
    "analise": false
   },
   {
-   "titulo": "Risco-país do Brasil cai para 141 pontos em contratos de cinco anos",
-   "link": "https://oespecialista.safra.com.br/risco-pais-brasil-cds-cinco-anos/",
-   "data": "Mon, 28 Dec 2026 18:16:51 +0000",
-   "tema": "Dólar e câmbio",
+   "titulo": "Prévia da inflação: alta de 0,67% em dezembro mantém pressão sobre o Copom",
+   "link": "https://oespecialista.safra.com.br/ipca-15-dezembro-2026-resultado-perspectivas/",
+   "data": "Wed, 23 Dec 2026 14:34:39 +0000",
+   "tema": "Inflação",
    "analise": false
   },
   {
-   "titulo": "Estados vencem 70% das decisões sobre o imposto sobre imposto da reforma",
-   "link": "https://oespecialista.safra.com.br/decisoes-justica-ibs-cbs-base-icms/",
-   "data": "Mon, 28 Dec 2026 18:36:41 +0000",
-   "tema": "Tributação",
+   "titulo": "O que avaliar antes de contratar consultoria financeira para alta renda",
+   "link": "https://oespecialista.safra.com.br/consultoria-financeira-alta-renda/",
+   "data": "Tue, 29 Dec 2026 17:56:11 +0000",
+   "tema": "Herança",
    "analise": false
   }
  ]
