@@ -1,30 +1,32 @@
 {
- "atualizado": "2026-12-29T18:16:01.438Z",
+ "atualizado": "2026-12-30T17:56:40.397Z",
  "calor": {
-  "Juros e Copom": 1,
-  "Inflação": 2,
-  "Herança": 1
+  "China": 1,
+  "Juros e Copom": 2,
+  "Commodities": 1,
+  "Crédito e consumo": 1,
+  "Dividendos": 1
  },
  "itens": [
   {
-   "titulo": "Como ler a agenda de indicadores econômicos que move a bolsa e os juros",
-   "link": "https://oespecialista.safra.com.br/como-ler-agenda-indicadores-economicos/",
-   "data": "Tue, 29 Dec 2026 17:19:47 +0000",
+   "titulo": "Financiamento de veículos: 2027 tem demanda, mas juros limitam avanço",
+   "link": "https://oespecialista.safra.com.br/financiamento-veiculos-2027-juros-inadimplencia/",
+   "data": "Tue, 29 Dec 2026 17:31:02 +0000",
    "tema": "Juros e Copom",
    "analise": false
   },
   {
-   "titulo": "Prévia da inflação: alta de 0,67% em dezembro mantém pressão sobre o Copom",
-   "link": "https://oespecialista.safra.com.br/ipca-15-dezembro-2026-resultado-perspectivas/",
-   "data": "Wed, 23 Dec 2026 14:34:39 +0000",
-   "tema": "Inflação",
+   "titulo": "Crédito em 2027: cenário de cautela com desaceleração e inadimplência",
+   "link": "https://oespecialista.safra.com.br/bancos-2027-ciclo-credito-inadimplencia-safra/",
+   "data": "Tue, 29 Dec 2026 17:13:19 +0000",
+   "tema": "Crédito e consumo",
    "analise": false
   },
   {
-   "titulo": "O que avaliar antes de contratar consultoria financeira para alta renda",
-   "link": "https://oespecialista.safra.com.br/consultoria-financeira-alta-renda/",
-   "data": "Tue, 29 Dec 2026 17:56:11 +0000",
-   "tema": "Herança",
+   "titulo": "LCI e LCA passam a pagar IR em 2027",
+   "link": "https://oespecialista.safra.com.br/lci-lca-com-ir-em-2027/",
+   "data": "Wed, 30 Dec 2026 13:49:17 +0000",
+   "tema": null,
    "analise": false
   }
  ]
