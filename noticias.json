@@ -1,32 +1,32 @@
 {
- "atualizado": "2026-12-30T17:56:40.397Z",
+ "atualizado": "2026-12-31T18:04:41.953Z",
  "calor": {
-  "China": 1,
-  "Juros e Copom": 2,
+  "Tributação": 1,
+  "Juros e Copom": 1,
+  "Herança": 1,
   "Commodities": 1,
-  "Crédito e consumo": 1,
   "Dividendos": 1
  },
  "itens": [
   {
-   "titulo": "Financiamento de veículos: 2027 tem demanda, mas juros limitam avanço",
-   "link": "https://oespecialista.safra.com.br/financiamento-veiculos-2027-juros-inadimplencia/",
-   "data": "Tue, 29 Dec 2026 17:31:02 +0000",
-   "tema": "Juros e Copom",
-   "analise": false
-  },
-  {
-   "titulo": "Crédito em 2027: cenário de cautela com desaceleração e inadimplência",
-   "link": "https://oespecialista.safra.com.br/bancos-2027-ciclo-credito-inadimplencia-safra/",
-   "data": "Tue, 29 Dec 2026 17:13:19 +0000",
-   "tema": "Crédito e consumo",
+   "titulo": "Crédito para grandes patrimônios com imóvel residencial",
+   "link": "https://oespecialista.safra.com.br/como-funciona-credito-grandes-patrimonios/",
+   "data": "Wed, 30 Dec 2026 19:47:13 +0000",
+   "tema": "Herança",
    "analise": false
   },
   {
    "titulo": "LCI e LCA passam a pagar IR em 2027",
    "link": "https://oespecialista.safra.com.br/lci-lca-com-ir-em-2027/",
    "data": "Wed, 30 Dec 2026 13:49:17 +0000",
-   "tema": null,
+   "tema": "Tributação",
+   "analise": false
+  },
+  {
+   "titulo": "Financiamento de veículos: 2027 tem demanda, mas juros limitam avanço",
+   "link": "https://oespecialista.safra.com.br/financiamento-veiculos-2027-juros-inadimplencia/",
+   "data": "Tue, 29 Dec 2026 17:31:02 +0000",
+   "tema": "Juros e Copom",
    "analise": false
   }
  ]
