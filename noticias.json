@@ -1,32 +1,31 @@
 {
- "atualizado": "2026-12-31T18:04:41.953Z",
+ "atualizado": "2027-01-01T18:27:56.152Z",
  "calor": {
-  "Tributação": 1,
-  "Juros e Copom": 1,
-  "Herança": 1,
+  "Crédito e consumo": 1,
+  "China": 2,
   "Commodities": 1,
-  "Dividendos": 1
+  "Pacote fiscal": 1
  },
  "itens": [
   {
    "titulo": "Crédito para grandes patrimônios com imóvel residencial",
    "link": "https://oespecialista.safra.com.br/como-funciona-credito-grandes-patrimonios/",
    "data": "Wed, 30 Dec 2026 19:47:13 +0000",
-   "tema": "Herança",
+   "tema": "Crédito e consumo",
    "analise": false
   },
   {
    "titulo": "LCI e LCA passam a pagar IR em 2027",
    "link": "https://oespecialista.safra.com.br/lci-lca-com-ir-em-2027/",
    "data": "Wed, 30 Dec 2026 13:49:17 +0000",
-   "tema": "Tributação",
+   "tema": null,
    "analise": false
   },
   {
-   "titulo": "Financiamento de veículos: 2027 tem demanda, mas juros limitam avanço",
-   "link": "https://oespecialista.safra.com.br/financiamento-veiculos-2027-juros-inadimplencia/",
-   "data": "Tue, 29 Dec 2026 17:31:02 +0000",
-   "tema": "Juros e Copom",
+   "titulo": "O que avaliar antes de contratar consultoria financeira para alta renda",
+   "link": "https://oespecialista.safra.com.br/consultoria-financeira-alta-renda/",
+   "data": "Tue, 29 Dec 2026 17:56:11 +0000",
+   "tema": null,
    "analise": false
   }
  ]
